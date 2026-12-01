@@ -218,6 +218,7 @@ const testi = {
         'The Lavezzi islands, water and granite',
         'Boats at anchor in a cove of the Lavezzi',
         'Crossing to Corsica',
+        'Bonifacio, the old town on the cliffs',
       ],
     },
     programma: [

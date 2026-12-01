@@ -289,6 +289,7 @@ export const escursioni = [
         'Le isole Lavezzi, acqua e granito',
         'Barche all\'ancora in una cala delle Lavezzi',
         'La traversata verso la Corsica',
+        'Bonifacio, la città vecchia sulle scogliere',
       ],
     },
     mappa: false,

@@ -216,6 +216,7 @@ const testi = {
         'Les îles Lavezzi, eau et granit',
         'Bateaux au mouillage dans une crique des Lavezzi',
         'La traversée vers la Corse',
+        'Bonifacio, la vieille ville sur les falaises',
       ],
     },
     programma: [

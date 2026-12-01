@@ -216,6 +216,7 @@ const testi = {
         'Las islas Lavezzi, agua y granito',
         'Barcos fondeados en una cala de las Lavezzi',
         'La travesía hacia Córcega',
+        'Bonifacio, el casco antiguo sobre los acantilados',
       ],
     },
     programma: [

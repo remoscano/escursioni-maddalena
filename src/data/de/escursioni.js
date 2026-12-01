@@ -216,6 +216,7 @@ const testi = {
         'Die Lavezzi-Inseln, Wasser und Granit',
         'Boote vor Anker in einer Bucht der Lavezzi',
         'Die Überfahrt nach Korsika',
+        'Bonifacio, die Altstadt auf den Klippen',
       ],
     },
     programma: [
