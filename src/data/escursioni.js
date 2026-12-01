@@ -298,9 +298,9 @@ export const escursioni = [
       { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena; se ti è più comodo, il gommone viene a prenderti a Palau alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]}.` },
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Piana', luogo: 'Bocche di Bonifacio · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: un isolotto basso con acqua bassa e trasparente, dove fermarsi per il primo bagno." },
-      { tipo: 'sosta', n: '2', titolo: 'Isole Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il cuore della riserva naturale delle Bocche di Bonifacio: graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
-      // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): sosta facoltativa per il pranzo.
-      { tipo: 'sosta', n: '3', titolo: 'Bonifacio', luogo: 'Pranzo · se vuoi', testo: "Se vuoi, a pranzo si va a Bonifacio, la città vecchia sulle scogliere bianche, con il porto in fondo a una lunga insenatura. Il ristorante è a carico tuo; se preferisci il pranzo al sacco, lo skipper sceglie una cala dove mangiare a bordo." },
+      // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Piana e Lavezzi.
+      { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pausa pranzo', testo: "Se vuoi, a pranzo si va a Bonifacio, la città vecchia sulle scogliere bianche, con il porto in fondo a una lunga insenatura. Il ristorante è a carico tuo; se preferisci il pranzo al sacco, lo skipper sceglie una cala dove mangiare a bordo." },
+      { tipo: 'sosta', n: '3', titolo: 'Isole Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il cuore della riserva naturale delle Bocche di Bonifacio: graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       { tipo: 'rientro', titolo: 'Rientro', testo: `Si scende dove si è saliti: alle ${rientroCorsica} a La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[1]} a Palau.` },
     ],
     incluso: ['Il gommone in esclusiva, con lo skipper', 'Bevande a bordo', 'Prosecco per il brindisi: una bottiglia ogni 6 persone', sito.tagliere, 'Ticket del Parco', 'Eventuali tasse di sbarco'],

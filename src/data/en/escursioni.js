@@ -224,8 +224,8 @@ const testi = {
     programma: [
       { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Departure from ${daDove('corsica')}`, luogo: 'You choose where to board', testo: `At ${partenzaCorsica} from La Maddalena; if it suits you better, the RIB picks you up in Palau at ${ore(corsica.orariImbarco.palau)[0]}.` },
       { tipo: 'sosta', n: '1', titolo: 'Piana island', luogo: 'Strait of Bonifacio · swim', testo: 'The first taste of Corsica, just across the Strait: a low islet with shallow, clear water, perfect for the first swim.' },
-      { tipo: 'sosta', n: '2', titolo: 'Lavezzi islands', luogo: 'Nature reserve · swim', testo: 'The heart of the Bonifacio Strait nature reserve: wind-smoothed granite, little coves and turquoise water. The skipper picks the most sheltered cove of the day.' },
-      { tipo: 'sosta', n: '3', titolo: 'Bonifacio', luogo: 'Lunch · if you like', testo: 'If you like, we go to Bonifacio for lunch: the old town on white cliffs, with its harbour at the end of a long inlet. The restaurant is at your expense; if you prefer a packed lunch, the skipper picks a cove where you can eat on board.' },
+      { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Lunch break', testo: 'If you like, we go to Bonifacio for lunch: the old town on white cliffs, with its harbour at the end of a long inlet. The restaurant is at your expense; if you prefer a packed lunch, the skipper picks a cove where you can eat on board.' },
+      { tipo: 'sosta', n: '3', titolo: 'Lavezzi islands', luogo: 'Nature reserve · swim', testo: 'The heart of the Bonifacio Strait nature reserve: wind-smoothed granite, little coves and turquoise water. The skipper picks the most sheltered cove of the day.' },
       { tipo: 'rientro', titolo: 'Return', testo: `You get off where you boarded: at ${rientroCorsica} in La Maddalena, at ${ore(corsica.orariImbarco.palau)[1]} in Palau.` },
     ],
     incluso: ['The private RIB, with skipper', 'Drinks on board', 'Prosecco for a toast: one bottle per 6 people', sito.tagliere, 'National Park fee', 'Any landing fees'],
