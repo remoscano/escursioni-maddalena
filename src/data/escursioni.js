@@ -14,6 +14,12 @@ const da = (slug) => prezzoDa(slug) ?? {};
 // La Maddalena (Remo, 18 novembre 2026).
 const daDove = (slug) => {
   const id = imbarchiPer(slug).map((i) => i.id);
+  // Esclusive (tour privato, Corsica): si parte da uno solo dei porti, scelto dal cliente, quindi
+  // "La Maddalena o Palau" e non "passaggio a Palau" (Remo, 1 dicembre 2026).
+  if (offerte[slug]?.tipo === 'esclusiva') {
+    const nomi = [id.includes('maddalena') && 'La Maddalena', id.includes('palau') && 'Palau', id.includes('cannigione') && 'Cannigione'].filter(Boolean);
+    return nomi.length > 1 ? `${nomi.slice(0, -1).join(', ')} o ${nomi.at(-1)}` : nomi.join('');
+  }
   const porti = [id.includes('maddalena') && `La Maddalena${id.includes('palau') ? ' (passaggio a Palau)' : ''}`, id.includes('cannigione') && 'Cannigione'].filter(Boolean);
   return porti.join(' o ');
 };
@@ -295,7 +301,7 @@ export const escursioni = [
     mappa: false,
     numeri: [],
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena; se ti è più comodo, il gommone viene a prenderti a Palau alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]}.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau: scegli tu il porto più comodo.` },
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: il cuore della riserva naturale delle Bocche di Bonifacio, con graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Lavezzi e Piana.

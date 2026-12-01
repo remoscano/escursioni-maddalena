@@ -34,6 +34,11 @@ export const minimoGruppo = offerte['tour-7-isole'].minimo;
 // "La Maddalena (passaggio a Palau) o Cannigione" nella lingua giusta: Palau mai prima di La Maddalena.
 export const daDoveIn = (passaggio, o) => (slug) => {
   const id = imbarchiPer(slug).map((i) => i.id);
+  // Esclusive: "La Maddalena o Palau", senza "passaggio" (Remo, 1 dicembre 2026), come daDove in escursioni.js.
+  if (offerte[slug]?.tipo === 'esclusiva') {
+    const nomi = [id.includes('maddalena') && 'La Maddalena', id.includes('palau') && 'Palau', id.includes('cannigione') && 'Cannigione'].filter(Boolean);
+    return nomi.length > 1 ? `${nomi.slice(0, -1).join(', ')} ${o} ${nomi.at(-1)}` : nomi.join('');
+  }
   const porti = [id.includes('maddalena') && `La Maddalena${id.includes('palau') ? ` (${passaggio})` : ''}`, id.includes('cannigione') && 'Cannigione'].filter(Boolean);
   return porti.join(` ${o} `);
 };

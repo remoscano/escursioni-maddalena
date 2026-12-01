@@ -222,7 +222,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Departure from ${daDove('corsica')}`, luogo: 'You choose where to board', testo: `At ${partenzaCorsica} from La Maddalena; if it suits you better, the RIB picks you up in Palau at ${ore(corsica.orariImbarco.palau)[0]}.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Departure from ${daDove('corsica')}`, luogo: 'You choose where to board', testo: `At ${partenzaCorsica} from La Maddalena or at ${ore(corsica.orariImbarco.palau)[0]} from Palau: you choose the most convenient port.` },
       { tipo: 'sosta', n: '1', titolo: 'Lavezzi island', luogo: 'Nature reserve · swim', testo: "The first taste of Corsica, just across the Strait: the heart of the Bonifacio Strait nature reserve, with wind-smoothed granite, little coves and turquoise water. The skipper picks the most sheltered cove of the day." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Lunch break', testo: 'If you like, we go to Bonifacio for lunch: the old town on white cliffs, with its harbour at the end of a long inlet. The restaurant is at your expense; if you prefer a packed lunch, the skipper picks a cove where you can eat on board.' },
       { tipo: 'sosta', n: '3', titolo: 'Piana island', luogo: 'Strait of Bonifacio · swim', testo: "A low islet with shallow, clear water, where we stop for a last swim before crossing back." },

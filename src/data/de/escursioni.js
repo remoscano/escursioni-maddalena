@@ -220,7 +220,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Abfahrt ab ${daDove('corsica')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Um ${partenzaCorsica} Uhr ab La Maddalena; wenn es Ihnen besser passt, holt Sie das Boot um ${ore(corsica.orariImbarco.palau)[0]} Uhr in Palau ab.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Abfahrt ab ${daDove('corsica')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Um ${partenzaCorsica} Uhr ab La Maddalena oder um ${ore(corsica.orariImbarco.palau)[0]} Uhr ab Palau: Sie wählen den bequemsten Hafen.` },
       { tipo: 'sosta', n: '1', titolo: 'Insel Lavezzi', luogo: 'Naturschutzgebiet · Baden', testo: "Der erste Eindruck von Korsika, gleich nach der Überfahrt: das Herz des Naturschutzgebiets der Straße von Bonifacio, mit vom Wind geschliffenem Granit, kleinen Buchten und türkisfarbenem Wasser. Der Skipper wählt die geschützteste Bucht des Tages." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Mittagspause', testo: 'Wenn Sie möchten, fahren wir zum Mittagessen nach Bonifacio: die Altstadt auf weißen Klippen, mit dem Hafen am Ende einer langen Bucht. Das Restaurant zahlen Sie selbst; wenn Sie lieber ein Picknick mitbringen, wählt der Skipper eine Bucht, in der Sie an Bord essen.' },
       { tipo: 'sosta', n: '3', titolo: 'Insel Piana', luogo: 'Straße von Bonifacio · Baden', testo: "Eine flache Insel mit seichtem, klarem Wasser, wo wir vor der Rückfahrt ein letztes Mal baden." },

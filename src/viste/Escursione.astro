@@ -221,7 +221,7 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
           <p>{T.pratiche.portoPrincipale}</p>
         </div>
         <div class="box">
-          <h3>{T.pratiche.passaggioPalau}</h3>
+          <h3>{esclusiva ? T.pratiche.partenzaPalau : T.pratiche.passaggioPalau}</h3>
           <p>{esclusiva ? T.pratiche.palauEsclusiva : T.pratiche.palauGruppo}</p>
           <p><Dato v={imbarchi.palau.molo} e={T.pratiche.moloIndirizzo} />, {T.pratiche.ritrovo(regole.anticipoRitrovo.palau)}{orarioRitrovo && <Fragment>{` (${T.pratiche.alle} `}<Dato v={imbarchi.palau.ritrovo} e="ora" />{` ${T.pratiche.usciteMattino})`}</Fragment>}.</p>
           <p>{T.pratiche.comodoPalau}{!serale && T.pratiche.daFuori(palauMattina)}.</p>
