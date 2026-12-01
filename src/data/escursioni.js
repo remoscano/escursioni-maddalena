@@ -269,11 +269,11 @@ export const escursioni = [
     nomeLink: 'Escursione in Corsica', // testo dei link interni: le parole delle ricerche
     titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
     titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
-    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Piana, isola Lavezzi e pranzo a Bonifacio, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
+    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Lavezzi, pranzo a Bonifacio e isola Piana, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
     etichette: ['Esclusiva', 'Giornata intera'],
-    breve: "Gommone in esclusiva, giornata intera con l'isola Piana, l'isola Lavezzi e, se vuoi, il pranzo a Bonifacio.",
+    breve: "Gommone in esclusiva, giornata intera: isola Lavezzi, pranzo a Bonifacio (se vuoi) e isola Piana.",
     intro:
-      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire l'isola Piana, le acque trasparenti dell'isola Lavezzi e, se vuoi, Bonifacio per il pranzo.",
+      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire le acque trasparenti dell'isola Lavezzi, Bonifacio per il pranzo, se vuoi, e l'isola Piana.",
     durata: 'Giornata intera',
     orari: `${breveOrario(offerte['corsica'].turni[0].orario)} (da Palau ${breveOrario(offerte['corsica'].turni[0].orariImbarco.palau)})`,
     ore: '7',
