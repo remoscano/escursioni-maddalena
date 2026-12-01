@@ -269,11 +269,11 @@ export const escursioni = [
     nomeLink: 'Escursione in Corsica', // testo dei link interni: le parole delle ricerche
     titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
     titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
-    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Piana, isole Lavezzi e pranzo a Bonifacio, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
+    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Piana, isola Lavezzi e pranzo a Bonifacio, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
     etichette: ['Esclusiva', 'Giornata intera'],
-    breve: "Gommone in esclusiva, giornata intera con l'isola Piana, le Lavezzi e, se vuoi, il pranzo a Bonifacio.",
+    breve: "Gommone in esclusiva, giornata intera con l'isola Piana, l'isola Lavezzi e, se vuoi, il pranzo a Bonifacio.",
     intro:
-      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire l'isola Piana, le acque trasparenti delle isole Lavezzi e, se vuoi, Bonifacio per il pranzo.",
+      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire l'isola Piana, le acque trasparenti dell'isola Lavezzi e, se vuoi, Bonifacio per il pranzo.",
     durata: 'Giornata intera',
     orari: `${breveOrario(offerte['corsica'].turni[0].orario)} (da Palau ${breveOrario(offerte['corsica'].turni[0].orariImbarco.palau)})`,
     ore: '7',
@@ -283,11 +283,11 @@ export const escursioni = [
     postiMax: posti('corsica'),
     fatti: ['Gommone in esclusiva', `Imbarco a ${daDove('corsica')}`, "Serve un documento valido per l'espatrio"],
     foto: {
-      copertina: 'Le isole Lavezzi viste dal mare',
+      copertina: "L'isola Lavezzi vista dal mare",
       galleria: [
         "L'isola Piana vista dall'alto",
-        'Le isole Lavezzi, acqua e granito',
-        'Barche all\'ancora in una cala delle Lavezzi',
+        "L'isola Lavezzi, acqua e granito",
+        "Barche all'ancora in una cala dell'isola Lavezzi",
         'La traversata verso la Corsica',
         'Bonifacio, la città vecchia sulle scogliere',
       ],
@@ -300,7 +300,7 @@ export const escursioni = [
       { tipo: 'sosta', n: '1', titolo: 'Isola Piana', luogo: 'Bocche di Bonifacio · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: un isolotto basso con acqua bassa e trasparente, dove fermarsi per il primo bagno." },
       // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Piana e Lavezzi.
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pausa pranzo', testo: "Se vuoi, a pranzo si va a Bonifacio, la città vecchia sulle scogliere bianche, con il porto in fondo a una lunga insenatura. Il ristorante è a carico tuo; se preferisci il pranzo al sacco, lo skipper sceglie una cala dove mangiare a bordo." },
-      { tipo: 'sosta', n: '3', titolo: 'Isole Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il cuore della riserva naturale delle Bocche di Bonifacio: graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
+      { tipo: 'sosta', n: '3', titolo: 'Isola Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il cuore della riserva naturale delle Bocche di Bonifacio: graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       { tipo: 'rientro', titolo: 'Rientro', testo: `Si scende dove si è saliti: alle ${rientroCorsica} a La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[1]} a Palau.` },
     ],
     incluso: ['Il gommone in esclusiva, con lo skipper', 'Bevande a bordo', 'Prosecco per il brindisi: una bottiglia ogni 6 persone', sito.tagliere, 'Ticket del Parco', 'Eventuali tasse di sbarco'],
