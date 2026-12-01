@@ -46,7 +46,6 @@ const porti = [
             {p.prima && <p>{p.prima}</p>}
             <p><strong>{T.molo}:</strong> <Dato v={imbarchi[p.id].molo} e={T.moloIndirizzo} /></p>
             <p><strong>{T.ritrovo}:</strong> {T.ritrovoTesto(regole.anticipoRitrovo[p.id])} ({T.alle} <Dato v={imbarchi[p.id].ritrovo} e="ora" /> {T.usciteMattino}).</p>
-            {p.id === 'palau' && <p><strong>{T.parcheggio}:</strong> <Dato v={imbarchi.palau.parcheggio} e={T.parcheggioSegnaposto} /></p>}
             <p>{p.dopo}</p>
             {imbarchi[p.id].mappa
               ? <a href={imbarchi[p.id].mappa} class="link-freccia" rel="noopener">{T.apriMaps}<Icona nome="destra" size={18} /></a>

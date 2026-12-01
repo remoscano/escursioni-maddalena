@@ -9,11 +9,6 @@ const testi = {
   contatti: {
     orariRisposta: 'every day from 7:30 am to 10:30 pm, from 1 May to 31 October',
   },
-  imbarchi: {
-    // Where to park in Palau: still to be provided by the client. When the Italian text arrives
-    // (sito.imbarchi.palau.parcheggio), write the English version here.
-    palau: { parcheggio: '' },
-  },
   // La Maddalena is the main port; Palau is a pick-up only, never before La Maddalena (Remo, 18 November 2026).
   partenze: {
     breve: 'La Maddalena (pick-up in Palau) and Cannigione',

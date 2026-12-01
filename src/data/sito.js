@@ -35,10 +35,9 @@ export const sito = {
   imbarchi: {
     palau: {
       nome: 'Palau',
-      molo: '', // es. 'Porto turistico, banchina ...'
+      molo: 'Porto di Palau, molo 5, Piazza del Molo, 07020 Palau (SS)', // Remo, 1 dicembre 2026: il molo numero 5 del porto, davanti al bar
       ritrovo: '10:45', // uscite di gruppo del mattino: il gommone passa alle 11:00 (Remo, 16 novembre 2026)
-      parcheggio: '',
-      mappa: '', // link Google Maps del punto di ritrovo
+      mappa: 'https://www.google.com/maps/search/?api=1&query=Piazza+del+Molo+07020+Palau+SS', // ricerca su Google Maps; si può sostituire con il link "Condividi" del punto preciso
     },
     // Cannigione: molo del quarto gommone (Honda 9.50): mezze giornate, tramonto ed esclusive.
     cannigione: {

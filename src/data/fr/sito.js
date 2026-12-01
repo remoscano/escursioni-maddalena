@@ -5,7 +5,6 @@ import { sitoTradotto } from '../traduzioni.js';
 
 const testi = {
   contatti: { orariRisposta: 'tous les jours de 7h30 à 22h30, du 1er mai au 31 octobre' },
-  imbarchi: { palau: { parcheggio: '' } }, // dove parcheggiare a Palau: da tradurre quando arriva il testo italiano
   partenze: {
     breve: 'La Maddalena (passage à Palau) et Cannigione',
     frase: 'départ de La Maddalena, avec passage à Palau, et de Cannigione',

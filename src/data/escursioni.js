@@ -267,13 +267,13 @@ export const escursioni = [
     titolo: 'Corsica',
     indirizzo: 'escursione-corsica-da-la-maddalena',
     nomeLink: 'Escursione in Corsica', // testo dei link interni: le parole delle ricerche
-    titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Cavallo',
-    titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Cavallo',
-    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Piana, isole Lavezzi e Cavallo, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
+    titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
+    titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
+    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Piana, isole Lavezzi e pranzo a Bonifacio, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
     etichette: ['Esclusiva', 'Giornata intera'],
-    breve: "Gommone in esclusiva, giornata intera con visita all'isola Piana, Lavezzi e isola di Cavallo.",
+    breve: "Gommone in esclusiva, giornata intera con l'isola Piana, le Lavezzi e, se vuoi, il pranzo a Bonifacio.",
     intro:
-      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire l'isola Piana, le acque trasparenti delle isole Lavezzi e l'isola di Cavallo.",
+      "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire l'isola Piana, le acque trasparenti delle isole Lavezzi e, se vuoi, Bonifacio per il pranzo.",
     durata: 'Giornata intera',
     orari: `${breveOrario(offerte['corsica'].turni[0].orario)} (da Palau ${breveOrario(offerte['corsica'].turni[0].orariImbarco.palau)})`,
     ore: '7',
@@ -288,7 +288,6 @@ export const escursioni = [
         "L'isola Piana vista dall'alto",
         'Le isole Lavezzi, acqua e granito',
         'Barche all\'ancora in una cala delle Lavezzi',
-        "L'isola di Cavallo dal mare",
         'La traversata verso la Corsica',
       ],
     },
@@ -299,12 +298,13 @@ export const escursioni = [
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Piana', luogo: 'Bocche di Bonifacio · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: un isolotto basso con acqua bassa e trasparente, dove fermarsi per il primo bagno." },
       { tipo: 'sosta', n: '2', titolo: 'Isole Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il cuore della riserva naturale delle Bocche di Bonifacio: graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
-      { tipo: 'sosta', n: '3', titolo: 'Isola di Cavallo', luogo: 'Dal mare · bagno', testo: "Accanto alle Lavezzi, tra ville nascoste nella macchia e piccoli approdi: la si costeggia e ci si ferma per un ultimo tuffo prima della traversata di ritorno." },
+      // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): sosta facoltativa per il pranzo.
+      { tipo: 'sosta', n: '3', titolo: 'Bonifacio', luogo: 'Pranzo · se vuoi', testo: "Se vuoi, a pranzo si va a Bonifacio, la città vecchia sulle scogliere bianche, con il porto in fondo a una lunga insenatura. Il ristorante è a carico tuo; se preferisci il pranzo al sacco, lo skipper sceglie una cala dove mangiare a bordo." },
       { tipo: 'rientro', titolo: 'Rientro', testo: `Si scende dove si è saliti: alle ${rientroCorsica} a La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[1]} a Palau.` },
     ],
     incluso: ['Il gommone in esclusiva, con lo skipper', 'Bevande a bordo', 'Prosecco per il brindisi: una bottiglia ogni 6 persone', sito.tagliere, 'Ticket del Parco', 'Eventuali tasse di sbarco'],
     inclusoMancante: null,
-    nonIncluso: [`Carburante: ${regole.carburante}`, 'Pranzo: al sacco oppure al ristorante, scegli tu', 'Altre bottiglie di prosecco, se le chiedete: si pagano a parte', 'Maschere e boccagli: per igiene portali tu (a bordo ne teniamo qualcuno)'],
+    nonIncluso: [`Carburante: ${regole.carburante}`, 'Pranzo: al sacco oppure al ristorante, anche a Bonifacio: scegli tu', 'Altre bottiglie di prosecco, se le chiedete: si pagano a parte', 'Maschere e boccagli: per igiene portali tu (a bordo ne teniamo qualcuno)'],
     nonInclusoMancante: null,
     note: [
       "Si entra in Francia: ognuno deve avere con sé carta d'identità valida per l'espatrio o passaporto, anche i bambini.",

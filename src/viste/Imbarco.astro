@@ -36,7 +36,6 @@ const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
         <ul class="fatti">
           <li><Icona nome="ancora" size={18} />{T.imbarco}: <Dato v={p.molo.molo} e={T.moloIndirizzo} />{p.molo.mappa && <Fragment>{' · '}<a href={p.molo.mappa} target="_blank" rel="noopener">{T.apriMaps}</a></Fragment>}</li>
           <li><Icona nome="orologio" size={18} />{T.ritrovo(p.molo.ritrovo)}</li>
-          {p.id === 'palau' && <li><Icona nome="auto" size={18} />{T.parcheggio}: <Dato v={p.molo.parcheggio} e={T.parcheggioSegnaposto} /></li>}
         </ul>
       </div>
     </div>
