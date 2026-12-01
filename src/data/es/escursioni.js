@@ -221,9 +221,9 @@ const testi = {
     },
     programma: [
       { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Salida desde ${daDove('corsica')}`, luogo: 'Tú eliges desde dónde salir', testo: `A las ${partenzaCorsica} desde La Maddalena; si te viene mejor, la neumática te recoge en Palau a las ${ore(corsica.orariImbarco.palau)[0]}.` },
-      { tipo: 'sosta', n: '1', titolo: 'Isla Piana', luogo: 'Bocas de Bonifacio · baño', testo: 'El primer contacto con Córcega, nada más cruzar las Bocas: un islote bajo con agua poco profunda y transparente, perfecto para el primer baño.' },
+      { tipo: 'sosta', n: '1', titolo: 'Isla Lavezzi', luogo: 'Reserva natural · baño', testo: "El primer contacto con Córcega, nada más cruzar las Bocas: el corazón de la reserva natural de las Bocas de Bonifacio, con granito pulido por el viento, calitas y agua turquesa. El patrón elige la cala más resguardada del día." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pausa para comer', testo: 'Si quieres, a la hora de comer vamos a Bonifacio: el casco antiguo sobre acantilados blancos, con el puerto al fondo de una larga ensenada. El restaurante corre de tu cuenta; si prefieres comida para llevar, el patrón elige una cala para comer a bordo.' },
-      { tipo: 'sosta', n: '3', titolo: 'Isla Lavezzi', luogo: 'Reserva natural · baño', testo: 'El corazón de la reserva natural de las Bocas de Bonifacio: granito pulido por el viento, calitas y agua turquesa. El patrón elige la cala más resguardada del día.' },
+      { tipo: 'sosta', n: '3', titolo: 'Isla Piana', luogo: 'Bocas de Bonifacio · baño', testo: "Un islote bajo con agua poco profunda y transparente, donde paramos para un último baño antes de la travesía de vuelta." },
       { tipo: 'rientro', titolo: 'Vuelta', testo: `Bajas donde subiste: a las ${rientroCorsica} en La Maddalena, a las ${ore(corsica.orariImbarco.palau)[1]} en Palau.` },
     ],
     incluso: ['La neumática en exclusiva, con patrón', 'Bebidas a bordo', 'Prosecco para el brindis: una botella cada 6 personas', sito.tagliere, 'Tasa del Parque Nacional', 'Posibles tasas de desembarco'],

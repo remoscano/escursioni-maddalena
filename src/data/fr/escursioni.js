@@ -221,9 +221,9 @@ const testi = {
     },
     programma: [
       { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Départ de ${daDove('corsica')}`, luogo: "Vous choisissez d'où partir", testo: `À ${partenzaCorsica} depuis La Maddalena ; si c'est plus pratique pour vous, le semi-rigide vient vous chercher à Palau à ${ore(corsica.orariImbarco.palau)[0]}.` },
-      { tipo: 'sosta', n: '1', titolo: 'Île Piana', luogo: 'Bouches de Bonifacio · baignade', testo: "Le premier avant-goût de la Corse, juste après la traversée des Bouches : un îlot bas avec une eau peu profonde et transparente, idéal pour la première baignade." },
+      { tipo: 'sosta', n: '1', titolo: 'Île Lavezzi', luogo: 'Réserve naturelle · baignade', testo: "Le premier avant-goût de la Corse, juste après la traversée des Bouches : le cœur de la réserve naturelle des Bouches de Bonifacio, avec son granit poli par le vent, ses petites criques et son eau turquoise. Le skipper choisit la crique la plus abritée du jour." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pause déjeuner', testo: "Si vous le souhaitez, on déjeune à Bonifacio : la vieille ville sur ses falaises blanches, avec le port au fond d'une longue calanque. Le restaurant est à votre charge ; si vous préférez le pique-nique, le skipper choisit une crique pour manger à bord." },
-      { tipo: 'sosta', n: '3', titolo: 'Île Lavezzi', luogo: 'Réserve naturelle · baignade', testo: 'Le cœur de la réserve naturelle des Bouches de Bonifacio : granit poli par le vent, petites criques et eau turquoise. Le skipper choisit la crique la plus abritée du jour.' },
+      { tipo: 'sosta', n: '3', titolo: 'Île Piana', luogo: 'Bouches de Bonifacio · baignade', testo: "Un îlot bas avec une eau peu profonde et transparente, où l'on s'arrête pour une dernière baignade avant la traversée du retour." },
       { tipo: 'rientro', titolo: 'Retour', testo: `Vous descendez là où vous êtes monté : à ${rientroCorsica} à La Maddalena, à ${ore(corsica.orariImbarco.palau)[1]} à Palau.` },
     ],
     incluso: ['Le semi-rigide privatisé, avec skipper', 'Boissons à bord', 'Prosecco pour trinquer : une bouteille pour 6 personnes', sito.tagliere, 'Droit d’entrée du Parc national', 'Éventuelles taxes de débarquement'],

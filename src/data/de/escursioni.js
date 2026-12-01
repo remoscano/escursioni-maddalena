@@ -221,9 +221,9 @@ const testi = {
     },
     programma: [
       { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Abfahrt ab ${daDove('corsica')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Um ${partenzaCorsica} Uhr ab La Maddalena; wenn es Ihnen besser passt, holt Sie das Boot um ${ore(corsica.orariImbarco.palau)[0]} Uhr in Palau ab.` },
-      { tipo: 'sosta', n: '1', titolo: 'Insel Piana', luogo: 'Straße von Bonifacio · Baden', testo: 'Der erste Eindruck von Korsika, gleich nach der Überfahrt: eine flache Insel mit seichtem, klarem Wasser, ideal für das erste Bad.' },
+      { tipo: 'sosta', n: '1', titolo: 'Insel Lavezzi', luogo: 'Naturschutzgebiet · Baden', testo: "Der erste Eindruck von Korsika, gleich nach der Überfahrt: das Herz des Naturschutzgebiets der Straße von Bonifacio, mit vom Wind geschliffenem Granit, kleinen Buchten und türkisfarbenem Wasser. Der Skipper wählt die geschützteste Bucht des Tages." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Mittagspause', testo: 'Wenn Sie möchten, fahren wir zum Mittagessen nach Bonifacio: die Altstadt auf weißen Klippen, mit dem Hafen am Ende einer langen Bucht. Das Restaurant zahlen Sie selbst; wenn Sie lieber ein Picknick mitbringen, wählt der Skipper eine Bucht, in der Sie an Bord essen.' },
-      { tipo: 'sosta', n: '3', titolo: 'Insel Lavezzi', luogo: 'Naturschutzgebiet · Baden', testo: 'Das Herz des Naturschutzgebiets der Straße von Bonifacio: vom Wind geschliffener Granit, kleine Buchten und türkisfarbenes Wasser. Der Skipper wählt die geschützteste Bucht des Tages.' },
+      { tipo: 'sosta', n: '3', titolo: 'Insel Piana', luogo: 'Straße von Bonifacio · Baden', testo: "Eine flache Insel mit seichtem, klarem Wasser, wo wir vor der Rückfahrt ein letztes Mal baden." },
       { tipo: 'rientro', titolo: 'Rückkehr', testo: `Sie steigen dort aus, wo Sie eingestiegen sind: um ${rientroCorsica} Uhr in La Maddalena, um ${ore(corsica.orariImbarco.palau)[1]} Uhr in Palau.` },
     ],
     incluso: ['Das Boot exklusiv, mit Skipper', 'Getränke an Bord', 'Prosecco zum Anstoßen: eine Flasche pro 6 Personen', sito.tagliere, 'Nationalparkgebühr', 'Eventuelle Anlandegebühren'],
