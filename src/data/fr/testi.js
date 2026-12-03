@@ -25,6 +25,7 @@ export const testi = {
     lingua: 'Langue',
   },
   piede: {
+    seguici: 'Suivez-nous',
     descrizione: `Excursions en bateau dans l'archipel de La Maddalena, en semi-rigide avec skipper : ${sito.partenze.frase}.`,
     escursioni: 'Excursions',
     informazioni: 'Informations',

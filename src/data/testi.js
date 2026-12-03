@@ -27,6 +27,7 @@ export const testi = {
     lingua: 'Lingua',
   },
   piede: {
+    seguici: 'Seguici',
     descrizione: `Escursioni in barca nell'Arcipelago di La Maddalena, in gommone con skipper: ${sito.partenze.frase}.`,
     escursioni: 'Escursioni',
     informazioni: 'Informazioni',

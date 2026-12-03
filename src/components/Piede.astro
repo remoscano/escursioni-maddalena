@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Dato from './Dato.astro';
+import Icona from './Icona.astro';
 import { datiLingua, indirizziLingue } from '../data/lingua.js';
 const L = datiLingua(Astro.url);
 const { sito, escursioni, pagineImbarco } = L;
@@ -8,6 +9,10 @@ const T = L.testi.piede;
 const { contatti, azienda } = sito;
 const anno = new Date().getFullYear();
 const lingue = indirizziLingue(Astro.url.pathname);
+const social = [
+  { nome: 'Instagram', icona: 'instagram', href: sito.social?.instagram },
+  { nome: 'Facebook', icona: 'facebook', href: sito.social?.facebook },
+].filter((s) => s.href);
 ---
 <footer class="piede">
   <div class="contenitore">
@@ -42,6 +47,16 @@ const lingue = indirizziLingue(Astro.url.pathname);
           ? <a href={`mailto:${contatti.email}`} style="font-weight:700">{contatti.email}</a>
           : <Dato e="indirizzo email" />}</p>
         <p>{T.imbarchi}: {sito.partenze.breve}</p>
+        {social.length > 0 && (
+          <div class="piede__social">
+            <p>{T.seguici}</p>
+            <ul>
+              {social.map((s) => (
+                <li><a href={s.href} rel="noopener me" aria-label={s.nome}><Icona nome={s.icona} size={22} /></a></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
     <div class="piede__fondo">

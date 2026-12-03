@@ -594,6 +594,13 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; font-size: 14px; line-height: 1.5;
 }
 .piede__link { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+/* Icone social: quadrati da 44 px (bersaglio tattile), tratto bianco come le altre icone. */
+.piede__social ul { display: flex; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.piede__social a {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 12px; color: var(--bianco);
+}
+.piede__social a:hover { border-color: var(--laguna); color: var(--laguna); text-decoration: none; }
 
 /* ---------- Barra WhatsApp fissa su telefono ---------- */
 

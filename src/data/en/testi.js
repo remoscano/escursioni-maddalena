@@ -25,6 +25,7 @@ export const testi = {
     lingua: 'Language',
   },
   piede: {
+    seguici: 'Follow us',
     descrizione: `Boat tours in the La Maddalena Archipelago, on a RIB with skipper: ${sito.partenze.frase}.`,
     escursioni: 'Boat tours',
     informazioni: 'Information',

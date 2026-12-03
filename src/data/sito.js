@@ -30,6 +30,13 @@ export const sito = {
     rea: '', // numero di iscrizione al Registro delle imprese / REA (es. 'SS-123456')
   },
 
+  // Profili social (Remo, 3 dicembre 2026): icone nel piè di pagina di tutte le pagine e "sameAs" per Google.
+  // Facebook: link di condivisione dato dal cliente; meglio sostituirlo con l'indirizzo della pagina (facebook.com/nomepagina).
+  social: {
+    instagram: 'https://www.instagram.com/escursioni.maddalena/',
+    facebook: 'https://www.facebook.com/share/1KMWwkEKHG/',
+  },
+
   recensioniGoogle: '', // link alla scheda Google con le recensioni
 
   imbarchi: {

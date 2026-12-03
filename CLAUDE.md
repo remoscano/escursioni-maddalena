@@ -198,6 +198,9 @@ Senza i punti 2–3 si può comunque aprire il sito "vetrina" con prenotazione s
 - [x] Prezzi con il separatore delle migliaia (Remo, 22 novembre 2026): "1.200 €" (inglese "€1,200", francese "1 200 €", spagnolo e tedesco "1.200 €") su pagine, descrizioni per Google, domande, buono regalo, prenotazione, gestione, email e messaggi del server. Un solo strumento: `cifra()` in `src/data/formato.js`. Build e prove tutte ok
 - Nota: README, tabella "Dove si cambiano i contenuti": cita solo `src/data/en/`; le cartelle sono anche `es/`, `fr/`, `de/` (lo dice già la sezione Lingue)
 
+### 3 dicembre 2026
+- [x] Profili social (Remo): icone Instagram e Facebook nel piè di pagina di tutte le pagine, in 5 lingue ("Seguici"), quadrati da 44 px; link in `sito.social` (`src/data/sito.js`), anche in `sameAs` dei dati per Google. Nessuno script esterno: sono solo link. Da fare: il link Facebook è un link di condivisione (`/share/...`), sostituirlo con l'indirizzo vero della pagina
+
 ### In attesa: informazioni dal cliente (Remo le sta aspettando)
 - [x] **Punto d'imbarco di Palau** (Remo, 1 dicembre 2026): molo numero 5 del porto, Piazza del Molo (`sito.imbarchi.palau.molo`). Link `mappa` del molo 5 dato da Remo. Niente indicazioni sul parcheggio (tolte da Info utili, pagina "da Palau" e pagine escursione, in tutte le lingue); resta solo la frase "hai il tempo di parcheggiare"
 - [ ] **Dati dell'azienda:** ragione sociale, indirizzo, P. IVA, REA (in `sito.azienda`; servono a piè di pagina, condizioni e privacy). È il segnaposto più visibile: "P. IVA [numero]" in fondo a ogni pagina, in tutte le lingue, e "BOZZA" in condizioni, privacy e cookie. Obbligatoria la P. IVA nel sito (art. 7 D.Lgs. 70/2003)

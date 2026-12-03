@@ -30,7 +30,10 @@ const attivita = {
   ...(sito.azienda.partitaIva ? { vatID: sito.azienda.partitaIva } : {}),
   areaServed: [T.arcipelago, 'La Maddalena', 'Palau', 'Cannigione'].map((name) => ({ '@type': 'Place', name })),
   priceRange: '€€',
-  ...(sito.recensioniGoogle ? { sameAs: [sito.recensioniGoogle] } : {}),
+  ...((() => {
+    const sameAs = [sito.recensioniGoogle, sito.social?.instagram, sito.social?.facebook].filter(Boolean);
+    return sameAs.length ? { sameAs } : {};
+  })()),
 };
 
 let dati: Record<string, unknown>[] = [];
