@@ -31,10 +31,9 @@ export const sito = {
   },
 
   // Profili social (Remo, 3 dicembre 2026): icone nel piè di pagina di tutte le pagine e "sameAs" per Google.
-  // Facebook: link di condivisione dato dal cliente; meglio sostituirlo con l'indirizzo della pagina (facebook.com/nomepagina).
   social: {
     instagram: 'https://www.instagram.com/escursioni.maddalena/',
-    facebook: 'https://www.facebook.com/share/1KMWwkEKHG/',
+    facebook: 'https://www.facebook.com/profile.php?id=61597014577718', // indirizzo della pagina (Remo, 3 dicembre 2026)
   },
 
   recensioniGoogle: '', // link alla scheda Google con le recensioni

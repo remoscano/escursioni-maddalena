@@ -199,7 +199,7 @@ Senza i punti 2–3 si può comunque aprire il sito "vetrina" con prenotazione s
 - Nota: README, tabella "Dove si cambiano i contenuti": cita solo `src/data/en/`; le cartelle sono anche `es/`, `fr/`, `de/` (lo dice già la sezione Lingue)
 
 ### 3 dicembre 2026
-- [x] Profili social (Remo): icone Instagram e Facebook nel piè di pagina di tutte le pagine, in 5 lingue ("Seguici"), quadrati da 44 px; link in `sito.social` (`src/data/sito.js`), anche in `sameAs` dei dati per Google. Nessuno script esterno: sono solo link. Da fare: il link Facebook è un link di condivisione (`/share/...`), sostituirlo con l'indirizzo vero della pagina
+- [x] Profili social (Remo): icone Instagram e Facebook nel piè di pagina di tutte le pagine, in 5 lingue ("Seguici"), quadrati da 44 px; link in `sito.social` (`src/data/sito.js`), anche in `sameAs` dei dati per Google. Nessuno script esterno: sono solo link. Facebook con l'indirizzo vero della pagina (`profile.php?id=61597014577718`)
 
 ### In attesa: informazioni dal cliente (Remo le sta aspettando)
 - [x] **Punto d'imbarco di Palau** (Remo, 1 dicembre 2026): molo numero 5 del porto, Piazza del Molo (`sito.imbarchi.palau.molo`). Link `mappa` del molo 5 dato da Remo. Niente indicazioni sul parcheggio (tolte da Info utili, pagina "da Palau" e pagine escursione, in tutte le lingue); resta solo la frase "hai il tempo di parcheggiare"
