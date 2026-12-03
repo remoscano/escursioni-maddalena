@@ -11,7 +11,7 @@ const L = datiLingua(Astro.url);
 const { sito } = L;
 const T = L.testi.infoUtili;
 const { imbarchi } = sito;
-// Ora del passaggio a Palau al mattino, dal listino.
+// Ora di partenza da Palau al mattino, dal listino.
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
 const porti = [
   { id: 'maddalena', titolo: T.maddalena.titolo, prima: '', dopo: T.maddalena.testo },

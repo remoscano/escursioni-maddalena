@@ -33,7 +33,7 @@ const gruppi = [
       {
         id: 'palau',
         domanda: 'Can I board in Palau?',
-        risposta: `Yes. On group tours the RIB leaves from the port of La Maddalena and picks up guests boarding in Palau: at ${palauMattina} in the morning, and on the way back it drops you there before returning to La Maddalena. It's an extra service for those who can't or don't want to get to La Maddalena. On private tours (private boat tour and Corsica) the RIB can pick you up directly in Palau. The price is the same.`,
+        risposta: `Yes. Palau is one of our three boarding points, with La Maddalena and Cannigione. On group tours we leave from Palau at ${palauMattina} and come back to Palau at the end of the day. On private tours (private boat tour and Corsica) you choose whether to leave from La Maddalena or Palau. The price is the same.`,
       },
       {
         id: 'cancellare',

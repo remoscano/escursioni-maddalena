@@ -22,7 +22,7 @@ export const condizioniTradotte = {
       punti: [
         [`Group tours (${c.nomiGruppo}): you book seats for the people in your group, on board with other guests, up to ${c.postiMassimi} people on the RIB${c.postiSunset ? ` (${c.postiSunset} on the Sunset)` : ''}.`],
         [`Private (${c.nomiEsclusiva}): the RIB is private for your group, up to ${c.postiMassimi} people. Depending on how many you are, we assign the ${c.piuPiccolo}-seat RIB or a ${c.postiMassimi}-seat one. The price is per RIB, not per person.`],
-        [`Departure from La Maddalena, with pick-up in Palau for those boarding there, or from Cannigione. A dedicated RIB leaves from Cannigione, only for ${c.nomiCannigione}.`],
+        [`Departure from La Maddalena, Palau or Cannigione. A dedicated RIB leaves from Cannigione, only for ${c.nomiCannigione}.`],
         ["A skipper is always with you: we don't rent out RIBs without a skipper."],
         ['Times, programme and what is included are on the page of each tour and in the summary before you pay.'],
       ],
@@ -95,7 +95,7 @@ export const condizioniTradotte = {
     {
       titolo: 'On board',
       punti: [
-        [`Meet at the pier ${c.anticipo} minutes before departure from that pier. On group tours the RIB leaves from La Maddalena and picks up in Palau half an hour later: for the morning, meet at ${c.ritrovoMaddalena} in La Maddalena and at ${c.ritrovoPalau} in Palau. We confirm the time with a message before the tour. The tour can't wait for latecomers.`],
+        [`Meet at the pier ${c.anticipo} minutes before departure from that pier. On group tours departure from Palau is half an hour after La Maddalena: for the morning, meet at ${c.ritrovoMaddalena} in La Maddalena and at ${c.ritrovoPalau} in Palau. We confirm the time with a message before the tour. The tour can't wait for latecomers.`],
         ['Follow the instructions of the skipper, who is responsible for safety on board.'],
         ['Minors take part accompanied by an adult.'],
         ['Pets are not allowed on board.'],
@@ -144,7 +144,7 @@ export const condizioniTradotte = {
       punti: [
         [`Salidas en grupo (${c.nomiGruppo}): reservas las plazas para las personas de tu grupo, a bordo con otros huéspedes, hasta ${c.postiMassimi} personas en la neumática${c.postiSunset ? ` (${c.postiSunset} en el Sunset)` : ''}.`],
         [`En exclusiva (${c.nomiEsclusiva}): la neumática es en exclusiva para tu grupo, hasta ${c.postiMassimi} personas. Según cuántos seáis, os asignamos la neumática de ${c.piuPiccolo} plazas o una de ${c.postiMassimi}. El precio es por neumática, no por persona.`],
-        [`Salida desde La Maddalena, con recogida en Palau para quien embarca allí, o desde Cannigione. Desde Cannigione sale una neumática dedicada, solo para ${c.nomiCannigione}.`],
+        [`Salida desde La Maddalena, Palau o Cannigione. Desde Cannigione sale una neumática dedicada, solo para ${c.nomiCannigione}.`],
         ['Contigo siempre está el patrón: no alquilamos neumáticas sin patrón.'],
         ['Horarios, programa y qué está incluido están en la página de cada excursión y en el resumen antes de pagar.'],
       ],
@@ -217,7 +217,7 @@ export const condizioniTradotte = {
     {
       titolo: 'A bordo',
       punti: [
-        [`El encuentro en el muelle es ${c.anticipo} minutos antes de la salida desde ese muelle. En las salidas en grupo la neumática sale de La Maddalena y pasa por Palau media hora después: por la mañana, encuentro a las ${c.ritrovoMaddalena} en La Maddalena y a las ${c.ritrovoPalau} en Palau. Te confirmamos la hora con un mensaje antes de la salida. La excursión no puede esperar a quien llega tarde.`],
+        [`El encuentro en el muelle es ${c.anticipo} minutos antes de la salida desde ese muelle. En las salidas en grupo, desde Palau se sale media hora después que desde La Maddalena: por la mañana, encuentro a las ${c.ritrovoMaddalena} en La Maddalena y a las ${c.ritrovoPalau} en Palau. Te confirmamos la hora con un mensaje antes de la salida. La excursión no puede esperar a quien llega tarde.`],
         ['Sigue las indicaciones del patrón, responsable de la seguridad a bordo.'],
         ['Los menores participan acompañados por un adulto.'],
         ['No se admiten animales a bordo.'],
@@ -266,7 +266,7 @@ export const condizioniTradotte = {
       punti: [
         [`Sorties en groupe (${c.nomiGruppo}) : vous réservez les places pour les personnes de votre groupe, à bord avec d'autres clients, jusqu'à ${c.postiMassimi} personnes sur le semi-rigide${c.postiSunset ? ` (${c.postiSunset} pour le Sunset)` : ''}.`],
         [`Privatisé (${c.nomiEsclusiva}) : le semi-rigide est privatisé pour votre groupe, jusqu'à ${c.postiMassimi} personnes. Selon votre nombre, nous vous attribuons le semi-rigide de ${c.piuPiccolo} places ou un de ${c.postiMassimi}. Le prix est par semi-rigide, pas par personne.`],
-        [`Départ de La Maddalena, avec passage à Palau pour ceux qui embarquent là-bas, ou de Cannigione. Un semi-rigide dédié part de Cannigione, uniquement pour ${c.nomiCannigione}.`],
+        [`Départ de La Maddalena, Palau ou Cannigione. Un semi-rigide dédié part de Cannigione, uniquement pour ${c.nomiCannigione}.`],
         ["Un skipper est toujours avec vous : nous ne louons pas de semi-rigides sans skipper."],
         ['Horaires, programme et ce qui est compris figurent sur la page de chaque excursion et dans le récapitulatif avant le paiement.'],
       ],
@@ -339,7 +339,7 @@ export const condizioniTradotte = {
     {
       titolo: 'À bord',
       punti: [
-        [`Le rendez-vous au quai est ${c.anticipo} minutes avant le départ de ce quai. Pour les sorties en groupe, le semi-rigide part de La Maddalena et passe à Palau une demi-heure plus tard : le matin, rendez-vous à ${c.ritrovoMaddalena} à La Maddalena et à ${c.ritrovoPalau} à Palau. Nous vous confirmons l'horaire par un message avant la sortie. La sortie ne peut pas attendre les retardataires.`],
+        [`Le rendez-vous au quai est ${c.anticipo} minutes avant le départ de ce quai. Pour les sorties en groupe, le départ de Palau a lieu une demi-heure après celui de La Maddalena : le matin, rendez-vous à ${c.ritrovoMaddalena} à La Maddalena et à ${c.ritrovoPalau} à Palau. Nous vous confirmons l'horaire par un message avant la sortie. La sortie ne peut pas attendre les retardataires.`],
         ['Suivez les indications du skipper, responsable de la sécurité à bord.'],
         ['Les mineurs participent accompagnés par un adulte.'],
         ['Les animaux ne sont pas admis à bord.'],
@@ -388,7 +388,7 @@ export const condizioniTradotte = {
       punti: [
         [`Gruppenausflüge (${c.nomiGruppo}): Sie buchen Plätze für die Personen Ihrer Gruppe, an Bord mit anderen Gästen, bis zu ${c.postiMassimi} Personen pro Boot${c.postiSunset ? ` (${c.postiSunset} beim Sunset)` : ''}.`],
         [`Exklusiv (${c.nomiEsclusiva}): Das Boot gehört exklusiv Ihrer Gruppe, bis zu ${c.postiMassimi} Personen. Je nach Personenzahl bekommen Sie das Boot mit ${c.piuPiccolo} Plätzen oder eines mit ${c.postiMassimi}. Der Preis gilt pro Boot, nicht pro Person.`],
-        [`Abfahrt in La Maddalena, mit Zustieg in Palau für alle, die dort einsteigen, oder in Cannigione. Ab Cannigione fährt ein eigenes Boot, nur für ${c.nomiCannigione}.`],
+        [`Abfahrt in La Maddalena, Palau oder Cannigione. Ab Cannigione fährt ein eigenes Boot, nur für ${c.nomiCannigione}.`],
         ['Ein Skipper ist immer dabei: Wir vermieten keine Boote ohne Skipper.'],
         ['Uhrzeiten, Programm und Leistungen stehen auf der Seite jedes Ausflugs und in der Übersicht vor dem Bezahlen.'],
       ],
@@ -461,7 +461,7 @@ export const condizioniTradotte = {
     {
       titolo: 'An Bord',
       punti: [
-        [`Treffpunkt am Anleger ist ${c.anticipo} Minuten vor der Abfahrt von diesem Anleger. Bei Gruppenausflügen startet das Boot in La Maddalena und hält eine halbe Stunde später in Palau: Am Vormittag ist der Treffpunkt um ${c.ritrovoMaddalena} Uhr in La Maddalena und um ${c.ritrovoPalau} Uhr in Palau. Wir bestätigen Ihnen die Uhrzeit vor der Ausfahrt mit einer Nachricht. Die Ausfahrt kann nicht auf Verspätete warten.`],
+        [`Treffpunkt am Anleger ist ${c.anticipo} Minuten vor der Abfahrt von diesem Anleger. Bei Gruppenausflügen ist die Abfahrt ab Palau eine halbe Stunde nach La Maddalena: Am Vormittag ist der Treffpunkt um ${c.ritrovoMaddalena} Uhr in La Maddalena und um ${c.ritrovoPalau} Uhr in Palau. Wir bestätigen Ihnen die Uhrzeit vor der Ausfahrt mit einer Nachricht. Die Ausfahrt kann nicht auf Verspätete warten.`],
         ['Folgen Sie den Anweisungen des Skippers, der für die Sicherheit an Bord verantwortlich ist.'],
         ['Minderjährige nehmen in Begleitung eines Erwachsenen teil.'],
         ['Tiere sind an Bord nicht erlaubt.'],

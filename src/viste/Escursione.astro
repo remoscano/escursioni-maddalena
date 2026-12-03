@@ -39,7 +39,7 @@ const serale = Boolean(offerte[e.slug]?.turni.every((t: any) => t.indicativo));
 const orarioRitrovo = !serale && offerte[e.slug]?.tipo === 'gruppo';
 const durata = e.durataTesto ?? (e.ore ? T.ore(e.ore) : '');
 const esclusiva = offerte[e.slug]?.tipo === 'esclusiva';
-// Ora del passaggio a Palau al mattino, dal listino (per la frase "non devi alzarti presto").
+// Ora di partenza da Palau al mattino, dal listino (per la frase "non devi alzarti presto").
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
 const paginaPalau = pagineImbarco.find((p: any) => p.id === 'palau');
 const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');

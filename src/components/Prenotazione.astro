@@ -334,14 +334,13 @@ const perOspite = area === 'struttura';
     }
 
     // ---------- 2. Imbarco (La Maddalena e Palau hanno gli stessi gommoni, Cannigione il suo: cambia il calendario) ----------
-    // La Maddalena è il porto di partenza; a Palau il gommone passa a prendere i clienti.
     const imbarco = () => st.imbarco;
     function disegnaImbarchi() {
       const possibili = imbarchiPer(st.slug);
       if (!possibili.some((i) => i.id === st.imbarco)) st.imbarco = possibili[0].id;
       $('[data-imbarchi]').innerHTML = possibili.map((i) => `
         <label class="scelta"><input type="radio" name="pr-imbarco" value="${h(i.id)}" ${i.id === st.imbarco ? 'checked' : ''} />${h(i.nome)}</label>`).join('')
-        + (possibili.some((i) => i.id === 'palau') ? `<p class="prenota__nota" style="flex-basis:100%;margin:4px 0 0">${h(T.palau)}</p>` : '');
+        + (T.palau && possibili.some((i) => i.id === 'palau') ? `<p class="prenota__nota" style="flex-basis:100%;margin:4px 0 0">${h(T.palau)}</p>` : '');
     }
     $('[data-imbarchi]').addEventListener('change', (ev) => {
       const v = (ev.target as HTMLInputElement).value;

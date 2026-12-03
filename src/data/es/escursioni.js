@@ -8,7 +8,7 @@ import {
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
-const daDove = daDoveIn('recogida en Palau', 'o');
+const daDove = daDoveIn('', 'o');
 const snorkel = 'Gafas y tubo de buceo: por higiene, tráelos tú (a bordo tenemos algunos)';
 const carburante = `Combustible: ${sito.carburante}`;
 const desde = (n) => `Desde ${cifra(n, 'es')} €`;
@@ -20,14 +20,14 @@ const testi = {
     titolo: 'Tour de las 7 islas',
     titoloSeo: 'Excursión en barco archipiélago de La Maddalena: 7 islas',
     titoloPagina: 'Excursión en barco por el archipiélago de La Maddalena: el Tour de las 7 islas',
-    descrizioneSeo: `Excursión en barco de un día desde La Maddalena, con recogida en Palau: las 7 islas del archipiélago y la Playa Rosa desde el mar. ${desde(da('tour-7-isole').adulto)} por persona.`,
+    descrizioneSeo: `Excursión en barco de un día desde La Maddalena o Palau: las 7 islas del archipiélago y la Playa Rosa desde el mar. ${desde(da('tour-7-isole').adulto)} por persona.`,
     etichette: ['Día completo', '7 islas', pranzo7.breve],
     breve: 'La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli y Santa Maria en un día, con la Playa Rosa vista desde el mar.',
     intro: 'Un día entero entre La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli y Santa Maria, con la Playa Rosa vista desde el mar.',
     durata: 'Día completo',
     orari: `${breve(turno7.orario)} (desde Palau ${breve(turno7.orariImbarco.palau)})`,
     durataTesto: '7 horas',
-    partenze: `${ore(turno7.orario)[0]}, recogida en Palau a las ${ore(turno7.orariImbarco.palau)[0]}`,
+    partenze: `${ore(turno7.orario)[0]} desde La Maddalena, ${ore(turno7.orariImbarco.palau)[0]} desde Palau`,
     oraRientro: `a las ${ore(turno7.orario)[1]} en La Maddalena (a las ${ore(turno7.orariImbarco.palau)[1]} en Palau)`,
     fatti: [`Embarque en ${daDove('tour-7-isole')}`, pranzo7.breve, 'Playa Rosa desde el mar'],
     foto: {
@@ -47,7 +47,7 @@ const testi = {
     ],
     programma: [
       { tipo: 'imbarco', ora: ore(turno7.orario)[0], titolo: 'Salida desde La Maddalena', testo: `Salimos a las ${ore(turno7.orario)[0]} del puerto de La Maddalena.`, moloDi: 'maddalena' },
-      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Recogida en Palau', luogo: 'Para quien embarca en Palau', testo: `A las ${ore(turno7.orariImbarco.palau)[0]} la neumática recoge a quien embarca en Palau y pone rumbo a Santo Stefano. En la primera parada se abren las bebidas.`, moloDi: 'palau' },
+      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Salida desde Palau', luogo: 'Para quien embarca en Palau', testo: `A las ${ore(turno7.orariImbarco.palau)[0]} salimos de Palau y ponemos rumbo a Santo Stefano. En la primera parada se abren las bebidas.`, moloDi: 'palau' },
       { tipo: 'percorso', titolo: 'Siete islas, siete paradas', testo: 'La ruta toca siete islas. Dónde parar y dónde bañarse lo decide el patrón, según el viento y el mar del día.' },
       { tipo: 'sosta', n: '1', titolo: 'Santo Stefano', luogo: 'Mañana', testo: 'A pocos minutos de La Maddalena: el primer baño del día, en la cala más resguardada del momento.' },
       { tipo: 'sosta', n: '2', titolo: 'Caprera', luogo: 'Mañana', testo: 'La isla de Garibaldi: granito claro, monte mediterráneo y agua transparente.' },
@@ -103,7 +103,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Salida desde ${daDove('mezza-giornata')}`, testo: `Desde La Maddalena: mañana ${breve(mattina.orario)} o tarde ${breve(pomeriggio.orario)}. En Palau la neumática pasa media hora después y te devuelve allí media hora antes: ${breve(mattina.orariImbarco.palau)} o ${breve(pomeriggio.orariImbarco.palau)}. Desde Cannigione sale la Honda 9.50: ${breve(mattina.orariImbarco.cannigione)} o ${breve(pomeriggio.orariImbarco.cannigione)}.` },
+      { tipo: 'imbarco', titolo: `Salida desde ${daDove('mezza-giornata')}`, testo: `Desde La Maddalena: mañana ${breve(mattina.orario)} o tarde ${breve(pomeriggio.orario)}. Desde Palau: ${breve(mattina.orariImbarco.palau)} o ${breve(pomeriggio.orariImbarco.palau)}. Desde Cannigione sale la Honda 9.50: ${breve(mattina.orariImbarco.cannigione)} o ${breve(pomeriggio.orariImbarco.cannigione)}.` },
       { tipo: 'percorso', titolo: 'Una de dos rutas, según el viento', testo: 'En tres horas y media no se pueden hacer Caprera y las islas del norte juntas: pasaríamos todo el tiempo navegando. El patrón elige una de las dos rutas esa misma mañana, según el viento y el mar.' },
       { tipo: 'percorso', titolo: 'Ruta 1 · Caprera', testo: 'Todo el medio día alrededor de Caprera, la isla de Garibaldi.' },
       { tipo: 'sosta', n: '1', titolo: 'Cala Garibaldi / Cala Serena', luogo: 'Caprera · baño', testo: 'Normalmente paramos en Cala Garibaldi; si el viento no acompaña, en Cala Serena.' },
@@ -144,7 +144,7 @@ const testi = {
     },
     numeri: [{ etichetta: 'Salida', valore: '18:30–19:00' }],
     programma: [
-      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tramonto')}`, testo: 'Te recomendamos La Maddalena: a la vuelta ya es de noche y el camino más corto hace el regreso más rápido y seguro. En Palau la neumática recoge a quien embarca allí; desde Cannigione sale la Honda 9.50.' },
+      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tramonto')}`, testo: 'Te recomendamos La Maddalena: a la vuelta ya es de noche y el camino más corto hace el regreso más rápido y seguro. También se puede salir desde Palau; desde Cannigione sale la Honda 9.50.' },
       { tipo: 'percorso', titolo: 'La parada, según el viento', testo: 'En las salidas en grupo la parada la elige el capitán, casi siempre según el viento: sin trayectos largos, sin mar picado ni salpicaduras.' },
       { tipo: 'sosta', n: '1', titolo: 'Il Pesce / Cala Villamarina', luogo: 'Santo Stefano · aperitivo', testo: 'Normalmente paramos en Il Pesce, en Santo Stefano, justo enfrente del pantalán de las neumáticas: tres minutos de navegación, playa, agua poco profunda y protección del viento. Si no, Cala Villamarina.' },
       { tipo: 'rientro', titolo: 'Vuelta con las luces de la tarde', testo: 'Bajas donde subiste.' },

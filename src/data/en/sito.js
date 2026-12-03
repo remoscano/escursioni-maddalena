@@ -11,9 +11,9 @@ const testi = {
   },
   // La Maddalena is the main port; Palau is a pick-up only, never before La Maddalena (Remo, 18 November 2026).
   partenze: {
-    breve: 'La Maddalena (pick-up in Palau) and Cannigione',
-    frase: 'departing from La Maddalena, with a pick-up in Palau, and from Cannigione',
-    seo: 'from La Maddalena (pick-up in Palau) and Cannigione',
+    breve: 'La Maddalena, Palau and Cannigione',
+    frase: 'departing from La Maddalena, Palau and Cannigione',
+    seo: 'from La Maddalena, Palau and Cannigione',
   },
   gommone: {
     descrizione: 'Large, stable RIBs with the skipper always on board: you reach the most beautiful coves without effort and enjoy the sea safely. Shade on board and no more than 12 people: just the right space for families with children and groups of friends.',

@@ -28,7 +28,7 @@ const daPalau = escursioniDa('palau');
 const daCannigione = escursioniDa('cannigione');
 const honda = gommoni.find((g) => g.imbarchi.includes('cannigione') && g.imbarchi.length === 1);
 const hondaFlotta = sito.flotta.find((f) => f.id === honda?.id);
-// Passaggio a Palau al mattino, dal listino (non scriverlo a mano).
+// Partenza da Palau al mattino, dal listino (non scriverlo a mano).
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
 
 export const pagineImbarco = [
@@ -38,14 +38,14 @@ export const pagineImbarco = [
     href: '/escursioni-la-maddalena-da-palau/',
     titoloSeo: 'Escursioni La Maddalena da Palau: gite in barca e prezzi',
     titoloPagina: 'Escursioni La Maddalena da Palau',
-    // Palau è un passaggio: il gommone parte da La Maddalena e passa a prendere chi sale qui (Remo, 18 novembre 2026).
-    titoloElenco: 'Partenza da La Maddalena, passaggio a Palau: orari e prezzi',
-    titoloDomande: 'Passaggio a Palau: le domande',
+    // Palau è uno dei tre imbarchi, alla pari (Remo, 3 dicembre 2026): mai "passaggio a Palau".
+    titoloElenco: 'Escursioni in barca da Palau: orari e prezzi',
+    titoloDomande: 'Escursioni da Palau: le domande',
     titoloRichiesta: 'Sali a bordo a Palau: scegli la data',
-    briciola: 'Passaggio a Palau',
-    descrizioneSeo: `Escursioni La Maddalena da Palau: il gommone parte da La Maddalena e passa a prenderti a Palau. Giro delle isole, mezza giornata, tramonto, Corsica. Da ${cifra(prezzoMinimo(daPalau))} €.`,
-    breve: `Il gommone parte da La Maddalena e alle ${palauMattina} passa a prenderti a Palau: comodo se arrivi da Olbia o dormi in Gallura.`,
-    intro: `Le escursioni in gommone con skipper partono dal porto di La Maddalena. Per chi non vuole o non può arrivare fin lì, il gommone passa a prendere i clienti a Palau: al mattino alle ${palauMattina}, e al ritorno ti riaccompagna a Palau prima di rientrare a La Maddalena.`,
+    briciola: 'Da Palau',
+    descrizioneSeo: `Escursioni La Maddalena da Palau: gite in gommone con skipper, imbarco al porto di Palau. Giro delle isole, mezza giornata, tramonto, Corsica. Da ${cifra(prezzoMinimo(daPalau))} €.`,
+    breve: `Da Palau si parte alle ${palauMattina}: comodo se arrivi da Olbia o dormi in Gallura.`,
+    intro: `Escursioni in barca da Palau all'arcipelago di La Maddalena, in gommone con skipper: al mattino si parte alle ${palauMattina} e a fine giornata si rientra a Palau.`,
     perche: {
       titolo: 'Perché salire a bordo a Palau',
       punti: [
@@ -57,7 +57,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'Nelle uscite di gruppo il gommone parte da La Maddalena e passa da Palau. In esclusiva (tour privato e Corsica) il gommone parte da La Maddalena oppure viene a prenderti direttamente a Palau.',
+    nota: 'In esclusiva (tour privato e Corsica) scegli tu da dove partire: La Maddalena o Palau.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -78,7 +78,7 @@ export const pagineImbarco = [
       punti: [
         `Mezza giornata la mattina (${breve(offerte['mezza-giornata'].turni[0].orariImbarco.cannigione)}) o il pomeriggio (${breve(offerte['mezza-giornata'].turni[1].orariImbarco.cannigione)}).`,
         'Stessi prezzi delle partenze da La Maddalena.',
-        "Da Cannigione non partono il Tour delle 7 isole (il giro delle isole) né l'escursione in Corsica: per queste si parte da La Maddalena, con passaggio a Palau.",
+        "Da Cannigione non partono il Tour delle 7 isole (il giro delle isole) né l'escursione in Corsica: per queste si parte da La Maddalena o da Palau.",
         `Ritrovo ${regole.anticipoRitrovo.cannigione} minuti prima: alle ${sito.imbarchi.cannigione.ritrovo} per le uscite del mattino. L'orario esatto te lo confermiamo con un messaggio.`,
       ],
     },

@@ -6,9 +6,9 @@ import { sitoTradotto } from '../traduzioni.js';
 const testi = {
   contatti: { orariRisposta: 'täglich von 7:30 bis 22:30 Uhr, vom 1. Mai bis 31. Oktober' },
   partenze: {
-    breve: 'La Maddalena (Zustieg in Palau) und Cannigione',
-    frase: 'Abfahrt ab La Maddalena, mit Zustieg in Palau, und ab Cannigione',
-    seo: 'ab La Maddalena (Zustieg in Palau) und Cannigione',
+    breve: 'La Maddalena, Palau und Cannigione',
+    frase: 'Abfahrt ab La Maddalena, Palau und Cannigione',
+    seo: 'ab La Maddalena, Palau und Cannigione',
   },
   gommone: {
     descrizione: 'Große, stabile Schlauchboote, immer mit Skipper an Bord: Sie erreichen die schönsten Buchten ganz bequem und genießen das Meer in Sicherheit. Schatten an Bord und höchstens 12 Personen: genau der richtige Platz für Familien mit Kindern und Freundesgruppen.',

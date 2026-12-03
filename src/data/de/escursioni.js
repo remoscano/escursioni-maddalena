@@ -8,7 +8,7 @@ import {
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
-const daDove = daDoveIn('Zustieg in Palau', 'oder');
+const daDove = daDoveIn('', 'oder');
 const snorkel = 'Taucherbrille und Schnorchel: aus hygienischen Gründen bitte selbst mitbringen (ein paar haben wir an Bord)';
 const carburante = `Treibstoff: ${sito.carburante}`;
 const ab = (n) => `Ab ${cifra(n, 'de')} €`;
@@ -20,14 +20,14 @@ const testi = {
     titolo: '7-Inseln-Tour',
     titoloSeo: 'Bootstour La Maddalena Archipel: die 7-Inseln-Tour',
     titoloPagina: 'Bootstour durch den La-Maddalena-Archipel: die 7-Inseln-Tour',
-    descrizioneSeo: `Tagesausflug mit dem Boot ab La Maddalena, mit Zustieg in Palau: die 7 Inseln des Archipels und der Rosa Strand vom Meer aus. ${ab(da('tour-7-isole').adulto)} pro Person.`,
+    descrizioneSeo: `Tagesausflug mit dem Boot ab La Maddalena oder Palau: die 7 Inseln des Archipels und der Rosa Strand vom Meer aus. ${ab(da('tour-7-isole').adulto)} pro Person.`,
     etichette: ['Ganzer Tag', '7 Inseln', pranzo7.breve],
     breve: 'La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli und Santa Maria an einem Tag, mit Blick vom Meer auf den Rosa Strand.',
     intro: 'Ein ganzer Tag zwischen La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli und Santa Maria, mit Blick vom Meer auf den Rosa Strand.',
     durata: 'Ganzer Tag',
     orari: `${breve(turno7.orario)} (ab Palau ${breve(turno7.orariImbarco.palau)})`,
     durataTesto: '7 Stunden',
-    partenze: `${ore(turno7.orario)[0]} Uhr, Zustieg in Palau um ${ore(turno7.orariImbarco.palau)[0]} Uhr`,
+    partenze: `${ore(turno7.orario)[0]} Uhr ab La Maddalena, ${ore(turno7.orariImbarco.palau)[0]} Uhr ab Palau`,
     oraRientro: `um ${ore(turno7.orario)[1]} Uhr in La Maddalena (um ${ore(turno7.orariImbarco.palau)[1]} Uhr in Palau)`,
     fatti: [`Einstieg in ${daDove('tour-7-isole')}`, pranzo7.breve, 'Rosa Strand vom Meer aus'],
     foto: {
@@ -47,7 +47,7 @@ const testi = {
     ],
     programma: [
       { tipo: 'imbarco', ora: ore(turno7.orario)[0], titolo: 'Abfahrt in La Maddalena', testo: `Wir legen um ${ore(turno7.orario)[0]} Uhr im Hafen von La Maddalena ab.`, moloDi: 'maddalena' },
-      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Zustieg in Palau', luogo: 'Für Gäste, die in Palau einsteigen', testo: `Um ${ore(turno7.orariImbarco.palau)[0]} Uhr holt das Boot die Gäste in Palau ab, dann geht es Richtung Santo Stefano. Beim ersten Stopp gibt es die Getränke.`, moloDi: 'palau' },
+      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Abfahrt ab Palau', luogo: 'Für Gäste, die in Palau einsteigen', testo: `Um ${ore(turno7.orariImbarco.palau)[0]} Uhr Abfahrt ab Palau, dann geht es Richtung Santo Stefano. Beim ersten Stopp gibt es die Getränke.`, moloDi: 'palau' },
       { tipo: 'percorso', titolo: 'Sieben Inseln, sieben Stopps', testo: 'Die Tour führt zu sieben Inseln. Wo wir anhalten und baden, entscheidet der Skipper je nach Wind und Meer des Tages.' },
       { tipo: 'sosta', n: '1', titolo: 'Santo Stefano', luogo: 'Vormittag', testo: 'Wenige Minuten von La Maddalena entfernt: das erste Bad des Tages, in der gerade geschütztesten Bucht.' },
       { tipo: 'sosta', n: '2', titolo: 'Caprera', luogo: 'Vormittag', testo: 'Garibaldis Insel: heller Granit, mediterrane Macchia und kristallklares Wasser.' },
@@ -103,7 +103,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('mezza-giornata')}`, testo: `Ab La Maddalena: vormittags ${breve(mattina.orario)} oder nachmittags ${breve(pomeriggio.orario)}. In Palau hält das Boot eine halbe Stunde später und bringt Sie eine halbe Stunde früher zurück: ${breve(mattina.orariImbarco.palau)} oder ${breve(pomeriggio.orariImbarco.palau)}. Ab Cannigione fährt die Honda 9.50: ${breve(mattina.orariImbarco.cannigione)} oder ${breve(pomeriggio.orariImbarco.cannigione)}.` },
+      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('mezza-giornata')}`, testo: `Ab La Maddalena: vormittags ${breve(mattina.orario)} oder nachmittags ${breve(pomeriggio.orario)}. Ab Palau: ${breve(mattina.orariImbarco.palau)} oder ${breve(pomeriggio.orariImbarco.palau)}. Ab Cannigione fährt die Honda 9.50: ${breve(mattina.orariImbarco.cannigione)} oder ${breve(pomeriggio.orariImbarco.cannigione)}.` },
       { tipo: 'percorso', titolo: 'Eine von zwei Routen, je nach Wind', testo: 'In dreieinhalb Stunden schafft man Caprera und die nördlichen Inseln nicht zusammen: Man wäre nur unterwegs. Der Skipper wählt eine der beiden Routen am selben Morgen, je nach Wind und Meer.' },
       { tipo: 'percorso', titolo: 'Route 1 · Caprera', testo: 'Der ganze halbe Tag rund um Caprera, Garibaldis Insel.' },
       { tipo: 'sosta', n: '1', titolo: 'Cala Garibaldi / Cala Serena', luogo: 'Caprera · Baden', testo: 'Meist halten wir an der Cala Garibaldi; wenn der Wind nicht passt, an der Cala Serena.' },
@@ -144,7 +144,7 @@ const testi = {
     },
     numeri: [{ etichetta: 'Abfahrt', valore: '18:30–19:00' }],
     programma: [
-      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tramonto')}`, testo: 'Wir empfehlen La Maddalena: Bei der Rückfahrt ist es schon dunkel, und der kürzere Weg macht die Rückkehr schneller und sicherer. In Palau holt das Boot die Gäste ab, die dort einsteigen; ab Cannigione fährt die Honda 9.50.' },
+      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tramonto')}`, testo: 'Wir empfehlen La Maddalena: Bei der Rückfahrt ist es schon dunkel, und der kürzere Weg macht die Rückkehr schneller und sicherer. Sie können auch ab Palau starten; ab Cannigione fährt die Honda 9.50.' },
       { tipo: 'percorso', titolo: 'Der Stopp, je nach Wind', testo: 'Bei Gruppenausflügen wählt der Kapitän den Stopp, fast immer je nach Wind: keine langen Fahrten, kein Wellengang und keine Gischt.' },
       { tipo: 'sosta', n: '1', titolo: 'Il Pesce / Cala Villamarina', luogo: 'Santo Stefano · Aperitif', testo: 'Meist halten wir bei Il Pesce auf Santo Stefano, direkt gegenüber dem Bootssteg: drei Minuten Fahrt, Strand, flaches Wasser und Schutz vor dem Wind. Alternativ die Cala Villamarina.' },
       { tipo: 'rientro', titolo: 'Rückkehr im Abendlicht', testo: 'Sie steigen dort aus, wo Sie eingestiegen sind.' },

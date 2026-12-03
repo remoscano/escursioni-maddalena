@@ -11,7 +11,7 @@ import {
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
-const daDove = daDoveIn('pick-up in Palau', 'or');
+const daDove = daDoveIn('', 'or');
 const snorkel = 'Masks and snorkels: for hygiene reasons please bring your own (we keep a few on board)';
 const carburante = `Fuel: ${sito.carburante}`;
 
@@ -22,14 +22,14 @@ const testi = {
     titolo: '7 Islands Tour',
     titoloSeo: 'La Maddalena Archipelago Boat Tour: the 7 Islands',
     titoloPagina: 'La Maddalena Archipelago boat tour: the 7 Islands Tour',
-    descrizioneSeo: `Full-day boat tour from La Maddalena, with pick-up in Palau: the 7 islands of the archipelago and the Pink Beach seen from the sea. From €${cifra(da('tour-7-isole').adulto, 'en')} per person.`,
+    descrizioneSeo: `Full-day boat tour from La Maddalena or Palau: the 7 islands of the archipelago and the Pink Beach seen from the sea. From €${cifra(da('tour-7-isole').adulto, 'en')} per person.`,
     etichette: ['Full day', '7 islands', pranzo7.breve],
     breve: 'La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli and Santa Maria in one day, with the Pink Beach seen from the sea.',
     intro: 'A full day among La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli and Santa Maria, with the Pink Beach seen from the sea.',
     durata: 'Full day',
     orari: `${breve(turno7.orario)} (from Palau ${breve(turno7.orariImbarco.palau)})`,
     durataTesto: '7 hours',
-    partenze: `${ore(turno7.orario)[0]}, pick-up in Palau at ${ore(turno7.orariImbarco.palau)[0]}`,
+    partenze: `${ore(turno7.orario)[0]} from La Maddalena, ${ore(turno7.orariImbarco.palau)[0]} from Palau`,
     oraRientro: `at ${ore(turno7.orario)[1]} in La Maddalena (at ${ore(turno7.orariImbarco.palau)[1]} in Palau)`,
     fatti: [`Board in ${daDove('tour-7-isole')}`, pranzo7.breve, 'Pink Beach from the sea'],
     foto: {
@@ -49,7 +49,7 @@ const testi = {
     ],
     programma: [
       { tipo: 'imbarco', ora: ore(turno7.orario)[0], titolo: 'Departure from La Maddalena', testo: `We leave at ${ore(turno7.orario)[0]} from the port of La Maddalena.`, moloDi: 'maddalena' },
-      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Pick-up in Palau', luogo: 'For guests boarding in Palau', testo: `At ${ore(turno7.orariImbarco.palau)[0]} the RIB picks up guests boarding in Palau, then heads for Santo Stefano. At the first stop the drinks come out.`, moloDi: 'palau' },
+      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Departure from Palau', luogo: 'For guests boarding in Palau', testo: `At ${ore(turno7.orariImbarco.palau)[0]} we leave from Palau, then head for Santo Stefano. At the first stop the drinks come out.`, moloDi: 'palau' },
       { tipo: 'percorso', titolo: 'Seven islands, seven stops', testo: 'The tour visits seven islands. Where to stop and where to swim is up to the skipper, depending on the wind and sea of the day.' },
       { tipo: 'sosta', n: '1', titolo: 'Santo Stefano', luogo: 'Morning', testo: 'A few minutes from La Maddalena: the first swim of the day, in the most sheltered cove of the moment.' },
       { tipo: 'sosta', n: '2', titolo: 'Caprera', luogo: 'Morning', testo: "Garibaldi's island: pale granite, Mediterranean scrub and crystal-clear water." },
@@ -105,7 +105,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Departure from ${daDove('mezza-giornata')}`, testo: `From La Maddalena: morning ${breve(mattina.orario)} or afternoon ${breve(pomeriggio.orario)}. In Palau the RIB picks you up half an hour later and drops you back half an hour earlier: ${breve(mattina.orariImbarco.palau)} or ${breve(pomeriggio.orariImbarco.palau)}. From Cannigione the Honda 9.50 departs: ${breve(mattina.orariImbarco.cannigione)} or ${breve(pomeriggio.orariImbarco.cannigione)}.` },
+      { tipo: 'imbarco', titolo: `Departure from ${daDove('mezza-giornata')}`, testo: `From La Maddalena: morning ${breve(mattina.orario)} or afternoon ${breve(pomeriggio.orario)}. From Palau: ${breve(mattina.orariImbarco.palau)} or ${breve(pomeriggio.orariImbarco.palau)}. From Cannigione the Honda 9.50 departs: ${breve(mattina.orariImbarco.cannigione)} or ${breve(pomeriggio.orariImbarco.cannigione)}.` },
       { tipo: 'percorso', titolo: 'One of two routes, chosen by the wind', testo: "In three and a half hours you can't do Caprera and the northern islands together: you would spend the whole time cruising. The skipper picks one of the two routes that same morning, depending on wind and sea." },
       { tipo: 'percorso', titolo: 'Route 1 · Caprera', testo: "The whole half day around Caprera, Garibaldi's island." },
       { tipo: 'sosta', n: '1', titolo: 'Cala Garibaldi / Cala Serena', luogo: 'Caprera · swim', testo: "We usually stop at Cala Garibaldi; if the wind isn't right, at Cala Serena." },
@@ -146,7 +146,7 @@ const testi = {
     },
     numeri: [{ etichetta: 'Departure', valore: '18:30–19:00' }],
     programma: [
-      { tipo: 'imbarco', titolo: `Departure from ${daDove('tramonto')}`, testo: 'We recommend La Maddalena: it is already dark on the way back, and the shorter route makes the return quicker and safer. In Palau the RIB picks up guests boarding there; from Cannigione the Honda 9.50 departs.' },
+      { tipo: 'imbarco', titolo: `Departure from ${daDove('tramonto')}`, testo: 'We recommend La Maddalena: it is already dark on the way back, and the shorter route makes the return quicker and safer. You can also leave from Palau; from Cannigione the Honda 9.50 departs.' },
       { tipo: 'percorso', titolo: 'The stop, chosen by the wind', testo: 'On group tours the captain chooses the stop, almost always depending on the wind: no long transfers, no choppy sea or spray.' },
       { tipo: 'sosta', n: '1', titolo: 'Il Pesce / Cala Villamarina', luogo: 'Santo Stefano · aperitivo', testo: 'We usually stop at Il Pesce, on Santo Stefano, right opposite the RIB pier: three minutes away, with a beach, shallow water and shelter from the wind. Otherwise, Cala Villamarina.' },
       { tipo: 'rientro', titolo: 'Back with the evening lights', testo: 'You get off where you boarded.' },

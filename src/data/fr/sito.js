@@ -6,9 +6,9 @@ import { sitoTradotto } from '../traduzioni.js';
 const testi = {
   contatti: { orariRisposta: 'tous les jours de 7h30 à 22h30, du 1er mai au 31 octobre' },
   partenze: {
-    breve: 'La Maddalena (passage à Palau) et Cannigione',
-    frase: 'départ de La Maddalena, avec passage à Palau, et de Cannigione',
-    seo: 'de La Maddalena (passage à Palau) et Cannigione',
+    breve: 'La Maddalena, Palau et Cannigione',
+    frase: 'départ de La Maddalena, Palau et Cannigione',
+    seo: 'de La Maddalena, Palau et Cannigione',
   },
   gommone: {
     descrizione: "Des semi-rigides grands et stables, avec le skipper toujours à bord : vous rejoignez les plus belles criques sans effort et profitez de la mer en toute sécurité. De l'ombre à bord et 12 personnes au maximum : l'espace idéal pour les familles avec enfants et les groupes d'amis.",

@@ -32,7 +32,7 @@ const it = {
   settimana: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
   legenda: { libero: 'Posti liberi', pochi: 'Ultimi posti', pieno: 'Pieno o chiuso' },
   statoGiorno: { libero: 'posti liberi', pochi: 'ultimi posti', pieno: 'pieno', chiuso: 'non prenotabile online' },
-  palau: 'Si parte da La Maddalena: a Palau il gommone passa a prenderti.',
+  palau: '',
 
   // Lista d'attesa
   attesa: {
@@ -177,7 +177,7 @@ const en = {
   settimana: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   legenda: { libero: 'Seats available', pochi: 'Last seats', pieno: 'Full or closed' },
   statoGiorno: { libero: 'seats available', pochi: 'last seats', pieno: 'full', chiuso: 'not bookable online' },
-  palau: 'The RIB leaves from La Maddalena and picks you up in Palau.',
+  palau: '',
 
   attesa: {
     apri: 'Is the day you want full? Tell me if a seat comes free',
@@ -316,7 +316,7 @@ const es = {
   settimana: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
   legenda: { libero: 'Plazas libres', pochi: 'Últimas plazas', pieno: 'Completo o cerrado' },
   statoGiorno: { libero: 'plazas libres', pochi: 'últimas plazas', pieno: 'completo', chiuso: 'no se puede reservar online' },
-  palau: 'Se sale de La Maddalena: en Palau la neumática pasa a recogerte.',
+  palau: '',
 
   attesa: {
     apri: '¿El día que quieres está completo? Avísame si queda una plaza libre',
@@ -455,7 +455,7 @@ const fr = {
   settimana: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
   legenda: { libero: 'Places libres', pochi: 'Dernières places', pieno: 'Complet ou fermé' },
   statoGiorno: { libero: 'places libres', pochi: 'dernières places', pieno: 'complet', chiuso: 'non réservable en ligne' },
-  palau: 'Départ de La Maddalena : à Palau, le semi-rigide passe vous chercher.',
+  palau: '',
 
   attesa: {
     apri: 'Le jour souhaité est complet ? Prévenez-moi si une place se libère',
@@ -594,7 +594,7 @@ const de = {
   settimana: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
   legenda: { libero: 'Freie Plätze', pochi: 'Letzte Plätze', pieno: 'Ausgebucht oder geschlossen' },
   statoGiorno: { libero: 'freie Plätze', pochi: 'letzte Plätze', pieno: 'ausgebucht', chiuso: 'online nicht buchbar' },
-  palau: 'Start in La Maddalena: In Palau holt das Boot Sie ab.',
+  palau: '',
 
   attesa: {
     apri: 'Ihr Wunschtag ist ausgebucht? Benachrichtigen Sie mich, wenn ein Platz frei wird',
