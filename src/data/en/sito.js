@@ -26,8 +26,8 @@ const testi = {
   },
   tagliere: 'A sharing board with Sardinian sausage and cheese, or fruit skewers',
   pagamentoLink: {
-    breve: 'You pay after we confirm, with the link we send you',
-    testo: 'Once we confirm availability on WhatsApp, we send you a link to pay online by card (SumUp) or with PayPal.',
+    breve: 'You pay after we confirm: we tell you how',
+    testo: 'Once we confirm availability on WhatsApp, we tell you how to pay.',
   },
   // Fuel on private tours: English version of regole.carburante in src/data/prenotazioni.js.
   carburante: 'metered. When we leave we show you the full tank; back in port we work out together the litres used, which you pay on board at the end of the tour',

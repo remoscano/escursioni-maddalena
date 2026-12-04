@@ -20,8 +20,8 @@ const testi = {
   },
   tagliere: 'Tabla con embutido y queso sardos, o brochetas de fruta',
   pagamentoLink: {
-    breve: 'Pagas después de la confirmación, con el enlace que te enviamos',
-    testo: 'Cuando te confirmamos la disponibilidad por WhatsApp, te enviamos un enlace para pagar online, con tarjeta (SumUp) o con PayPal.',
+    breve: 'Pagas después de la confirmación: te decimos cómo',
+    testo: 'Cuando te confirmamos la disponibilidad por WhatsApp, te decimos cómo pagar.',
   },
   carburante: 'según consumo. Al salir te mostramos el depósito lleno; al volver calculamos juntos los litros consumidos, que pagas a bordo al final de la excursión',
   notaOrariEsclusiva: 'Los horarios son orientativos: si lo necesitas, pídenos un pequeño cambio al reservar.',

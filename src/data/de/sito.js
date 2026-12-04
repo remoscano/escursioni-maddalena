@@ -20,8 +20,8 @@ const testi = {
   },
   tagliere: 'Brettchen mit sardischer Wurst und Käse oder Obstspieße',
   pagamentoLink: {
-    breve: 'Sie zahlen nach der Bestätigung, mit dem Link, den wir Ihnen schicken',
-    testo: 'Sobald wir die Verfügbarkeit auf WhatsApp bestätigen, schicken wir Ihnen einen Link zur Online-Zahlung, per Karte (SumUp) oder mit PayPal.',
+    breve: 'Sie zahlen nach der Bestätigung: Wir sagen Ihnen, wie',
+    testo: 'Sobald wir die Verfügbarkeit auf WhatsApp bestätigen, sagen wir Ihnen, wie Sie bezahlen.',
   },
   carburante: 'nach Verbrauch. Bei der Abfahrt zeigen wir Ihnen den vollen Tank; bei der Rückkehr berechnen wir gemeinsam die verbrauchten Liter, die Sie am Ende der Fahrt an Bord bezahlen',
   notaOrariEsclusiva: 'Die Zeiten sind Richtwerte: Wenn nötig, fragen Sie bei der Buchung nach einer kleinen Änderung.',

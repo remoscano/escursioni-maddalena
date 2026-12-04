@@ -97,8 +97,8 @@ export const sito = {
 
   // Prenotazione su WhatsApp (Remo, 16 novembre 2026): dopo la conferma l'ufficio manda un link di pagamento SumUp o PayPal.
   pagamentoLink: {
-    breve: 'Paghi dopo la conferma, con il link che ti mandiamo',
-    testo: 'Quando ti confermiamo la disponibilità su WhatsApp, ti mandiamo un link per pagare online, con carta (SumUp) o con PayPal.',
+    breve: 'Paghi dopo la conferma: ti diciamo noi come',
+    testo: 'Quando ti confermiamo la disponibilità su WhatsApp, ti diciamo come pagare.',
   },
 
   // Esclusive: i clienti possono chiedere piccole modifiche all'orario (Remo, 16 novembre 2026).

@@ -20,8 +20,8 @@ const testi = {
   },
   tagliere: 'Planche de saucisse et fromage sardes, ou brochettes de fruits',
   pagamentoLink: {
-    breve: 'Vous payez après la confirmation, avec le lien que nous vous envoyons',
-    testo: 'Dès que nous confirmons la disponibilité sur WhatsApp, nous vous envoyons un lien pour payer en ligne, par carte (SumUp) ou avec PayPal.',
+    breve: 'Vous payez après la confirmation : nous vous disons comment',
+    testo: 'Dès que nous confirmons la disponibilité sur WhatsApp, nous vous disons comment payer.',
   },
   carburante: 'selon la consommation. Au départ nous vous montrons le réservoir plein ; au retour nous calculons ensemble les litres consommés, que vous payez à bord à la fin de la sortie',
   notaOrariEsclusiva: "Les horaires sont indicatifs : si besoin, demandez-nous une petite modification au moment de réserver.",
