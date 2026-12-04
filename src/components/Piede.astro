@@ -60,7 +60,7 @@ const social = [
       </div>
     </div>
     <div class="piede__fondo">
-      <p>© {anno} {azienda.ragioneSociale || sito.nome} · {T.partitaIva} <Dato v={azienda.partitaIva} e={T.numero} /></p>
+      <p>© {anno} {azienda.ragioneSociale || sito.nome}{azienda.partitaIva && <Fragment> · {T.partitaIva} {azienda.partitaIva}</Fragment>}</p>
       <nav class="piede__link" aria-label={L.testi.testata.lingua}>
         {lingue.map((l) => (
           <a href={l.href} lang={l.codice} hreflang={l.codice} aria-current={l.codice === L.lingua ? 'true' : undefined}>{l.sigla}<span class="sr-only"> {l.nome}</span></a>
