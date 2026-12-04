@@ -13,7 +13,6 @@ const online = regole.attive;
     <div class="contenitore">
       <p class="occhiello">Datenschutz</p>
       <h1>Datenschutzerklärung</h1>
-      <p class="intro"><span class="dato">[ENTWURF: vor der Veröffentlichung mit den rosa markierten Daten vervollständigen]</span></p>
     </div>
   </section>
   <section class="sezione" style="padding-top:40px">
@@ -21,7 +20,7 @@ const online = regole.attive;
       <p>Dies ist eine Übersetzung unserer <a href="/privacy/" lang="it" hreflang="it">Datenschutzerklärung auf Italienisch</a> (Informativa privacy), die maßgeblich ist.</p>
 
       <h2>Wer Ihre Daten verarbeitet</h2>
-      <p>Verantwortlich für die Verarbeitung ist <Dato v={azienda.ragioneSociale} e="Firmenname" />, mit Sitz in <Dato v={azienda.indirizzo} e="Adresse" />, USt-IdNr. <Dato v={azienda.partitaIva} e="Nummer" />. Bei Fragen zu Ihren Daten schreiben Sie an <Dato v={contatti.email} e="E-Mail" /> oder auf WhatsApp an <Dato v={contatti.telefonoVisibile} e="Nummer" />.</p>
+      <p>Verantwortlich für die Verarbeitung ist {azienda.ragioneSociale || sito.nome}{azienda.indirizzo && <Fragment>, mit Sitz in {azienda.indirizzo}</Fragment>}{azienda.partitaIva && <Fragment>, USt-IdNr. {azienda.partitaIva}</Fragment>}. Bei Fragen zu Ihren Daten schreiben Sie an <Dato v={contatti.email} e="E-Mail" /> oder auf WhatsApp an <Dato v={contatti.telefonoVisibile} e="Nummer" />.</p>
 
       <h2>Welche Daten wir verarbeiten und warum</h2>
       <p><strong>Wenn Sie die Website besuchen.</strong> Cloudflare, das die Website hostet, erfasst technische Daten wie IP-Adresse, Browser und aufgerufene Seiten, um die Website zu betreiben und vor Missbrauch zu schützen. Rechtsgrundlage: unser berechtigtes Interesse an der Sicherheit der Website. Wir verwenden keine Profiling-Cookies und keine Werbe- oder Statistik-Tools, die Sie verfolgen.</p>

@@ -14,7 +14,6 @@ const online = regole.attive; // online booking switched on: waiting list, gift 
     <div class="contenitore">
       <p class="occhiello">Privacy</p>
       <h1>Privacy notice</h1>
-      <p class="intro"><span class="dato">[DRAFT: to be completed with the data in pink before publication]</span></p>
     </div>
   </section>
   <section class="sezione" style="padding-top:40px">
@@ -22,7 +21,7 @@ const online = regole.attive; // online booking switched on: waiting list, gift 
       <p>This is a translation of our <a href="/privacy/" lang="it" hreflang="it">Italian privacy notice</a> (Informativa privacy), which is the reference text.</p>
 
       <h2>Who handles your data</h2>
-      <p>The data controller is <Dato v={azienda.ragioneSociale} e="Company name" />, registered office at <Dato v={azienda.indirizzo} e="address" />, VAT no. <Dato v={azienda.partitaIva} e="number" />. For any question about your data, write to <Dato v={contatti.email} e="email address" /> or on WhatsApp <Dato v={contatti.telefonoVisibile} e="number" />.</p>
+      <p>The data controller is {azienda.ragioneSociale || sito.nome}{azienda.indirizzo && <Fragment>, registered office at {azienda.indirizzo}</Fragment>}{azienda.partitaIva && <Fragment>, VAT no. {azienda.partitaIva}</Fragment>}. For any question about your data, write to <Dato v={contatti.email} e="email address" /> or on WhatsApp <Dato v={contatti.telefonoVisibile} e="number" />.</p>
 
       <h2>What data we process and why</h2>
       <p><strong>When you visit the website.</strong> Cloudflare, which hosts the website, records technical data such as IP address, browser and pages requested, to run the site and protect it from abuse. Legal basis: our legitimate interest in the security of the website. We do not use profiling cookies or advertising or analytics tools that track you.</p>

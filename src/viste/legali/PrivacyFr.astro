@@ -13,7 +13,6 @@ const online = regole.attive;
     <div class="contenitore">
       <p class="occhiello">Confidentialité</p>
       <h1>Politique de confidentialité</h1>
-      <p class="intro"><span class="dato">[BROUILLON : à compléter avec les données en rose avant la publication]</span></p>
     </div>
   </section>
   <section class="sezione" style="padding-top:40px">
@@ -21,7 +20,7 @@ const online = regole.attive;
       <p>Ceci est une traduction de notre <a href="/privacy/" lang="it" hreflang="it">politique de confidentialité en italien</a> (Informativa privacy), qui est le texte de référence.</p>
 
       <h2>Qui traite vos données</h2>
-      <p>Le responsable du traitement est <Dato v={azienda.ragioneSociale} e="Raison sociale" />, dont le siège est situé <Dato v={azienda.indirizzo} e="adresse" />, n° TVA <Dato v={azienda.partitaIva} e="numéro" />. Pour toute question sur vos données, écrivez à <Dato v={contatti.email} e="e-mail" /> ou sur WhatsApp au <Dato v={contatti.telefonoVisibile} e="numéro" />.</p>
+      <p>Le responsable du traitement est {azienda.ragioneSociale || sito.nome}{azienda.indirizzo && <Fragment>, dont le siège est situé {azienda.indirizzo}</Fragment>}{azienda.partitaIva && <Fragment>, n° TVA {azienda.partitaIva}</Fragment>}. Pour toute question sur vos données, écrivez à <Dato v={contatti.email} e="e-mail" /> ou sur WhatsApp au <Dato v={contatti.telefonoVisibile} e="numéro" />.</p>
 
       <h2>Quelles données nous traitons et pourquoi</h2>
       <p><strong>Quand vous visitez le site.</strong> Cloudflare, qui héberge le site, enregistre des données techniques comme l'adresse IP, le navigateur et les pages demandées, pour faire fonctionner le site et le protéger des abus. Base juridique : notre intérêt légitime à la sécurité du site. Nous n'utilisons ni cookies de profilage ni outils publicitaires ou statistiques qui vous suivent.</p>

@@ -13,7 +13,7 @@ export const condizioniTradotte = {
     {
       titolo: 'Who organises the tours',
       paragrafi: [
-        ['The tours are organised by ', c.v('ragioneSociale', 'Company name'), ', registered office ', c.v('indirizzo', 'address'), ', VAT number ', c.v('partitaIva', 'number'), ', REA registration ', c.v('rea', 'number'), '.'],
+        c.organizzatore,
         ['Contacts: WhatsApp and phone ', c.v('telefono', 'number'), ', email ', c.v('email', 'email'), '.'],
       ],
     },
@@ -135,7 +135,7 @@ export const condizioniTradotte = {
     {
       titolo: 'Quién organiza',
       paragrafi: [
-        ['Las excursiones las organiza ', c.v('ragioneSociale', 'Razón social'), ', con sede en ', c.v('indirizzo', 'dirección'), ', NIF-IVA ', c.v('partitaIva', 'número'), ', inscripción REA ', c.v('rea', 'número'), '.'],
+        c.organizzatore,
         ['Contacto: WhatsApp y teléfono ', c.v('telefono', 'número'), ', email ', c.v('email', 'email'), '.'],
       ],
     },
@@ -257,7 +257,7 @@ export const condizioniTradotte = {
     {
       titolo: 'Qui organise',
       paragrafi: [
-        ['Les excursions sont organisées par ', c.v('ragioneSociale', 'Raison sociale'), ', dont le siège est à ', c.v('indirizzo', 'adresse'), ', n° TVA ', c.v('partitaIva', 'numéro'), ', inscription REA ', c.v('rea', 'numéro'), '.'],
+        c.organizzatore,
         ['Contacts : WhatsApp et téléphone ', c.v('telefono', 'numéro'), ', e-mail ', c.v('email', 'e-mail'), '.'],
       ],
     },
@@ -379,7 +379,7 @@ export const condizioniTradotte = {
     {
       titolo: 'Veranstalter',
       paragrafi: [
-        ['Die Ausflüge werden veranstaltet von ', c.v('ragioneSociale', 'Firmenname'), ', Sitz ', c.v('indirizzo', 'Adresse'), ', USt-IdNr. ', c.v('partitaIva', 'Nummer'), ', REA-Eintragung ', c.v('rea', 'Nummer'), '.'],
+        c.organizzatore,
         ['Kontakt: WhatsApp und Telefon ', c.v('telefono', 'Nummer'), ', E-Mail ', c.v('email', 'E-Mail'), '.'],
       ],
     },

@@ -13,7 +13,6 @@ const online = regole.attive;
     <div class="contenitore">
       <p class="occhiello">Privacidad</p>
       <h1>Política de privacidad</h1>
-      <p class="intro"><span class="dato">[BORRADOR: completar con los datos en rosa antes de la publicación]</span></p>
     </div>
   </section>
   <section class="sezione" style="padding-top:40px">
@@ -21,7 +20,7 @@ const online = regole.attive;
       <p>Esta es una traducción de nuestra <a href="/privacy/" lang="it" hreflang="it">política de privacidad en italiano</a> (Informativa privacy), que es el texto de referencia.</p>
 
       <h2>Quién trata tus datos</h2>
-      <p>El responsable del tratamiento es <Dato v={azienda.ragioneSociale} e="Razón social" />, con sede en <Dato v={azienda.indirizzo} e="dirección" />, NIF-IVA <Dato v={azienda.partitaIva} e="número" />. Para cualquier pregunta sobre tus datos escribe a <Dato v={contatti.email} e="email" /> o por WhatsApp al <Dato v={contatti.telefonoVisibile} e="número" />.</p>
+      <p>El responsable del tratamiento es {azienda.ragioneSociale || sito.nome}{azienda.indirizzo && <Fragment>, con sede en {azienda.indirizzo}</Fragment>}{azienda.partitaIva && <Fragment>, NIF-IVA {azienda.partitaIva}</Fragment>}. Para cualquier pregunta sobre tus datos escribe a <Dato v={contatti.email} e="email" /> o por WhatsApp al <Dato v={contatti.telefonoVisibile} e="número" />.</p>
 
       <h2>Qué datos tratamos y por qué</h2>
       <p><strong>Cuando visitas la web.</strong> Cloudflare, que aloja la web, registra datos técnicos como la dirección IP, el navegador y las páginas solicitadas, para que funcione y protegerla de abusos. Base jurídica: nuestro interés legítimo en la seguridad de la web. No usamos cookies de perfilado ni herramientas de publicidad o estadística que te rastreen.</p>

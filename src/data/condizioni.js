@@ -36,6 +36,25 @@ const minimo = Math.min(...Object.values(offerte).filter((o) => o.tipo === 'grup
 const piuPiccolo = Math.min(...gommoni.map((g) => g.posti));
 const { bambiniFinoA } = regole.eta;
 
+// Chi organizza (Remo, 4 dicembre 2026): i dati dell'azienda arrivano a gennaio. Finché mancano non si mostrano
+// segnaposto: si scrive il nome del sito e solo i dati già inseriti in `sito.azienda`.
+const pezziAzienda = {
+  it: { da: 'Le escursioni sono organizzate da ', sede: ', con sede in ', piva: ', P. IVA ', rea: ', iscrizione REA ' },
+  en: { da: 'The tours are organised by ', sede: ', registered office ', piva: ', VAT number ', rea: ', REA registration ' },
+  es: { da: 'Las excursiones las organiza ', sede: ', con sede en ', piva: ', NIF-IVA ', rea: ', inscripción REA ' },
+  fr: { da: 'Les excursions sont organisées par ', sede: ', dont le siège est à ', piva: ', n° TVA ', rea: ', inscription REA ' },
+  de: { da: 'Die Ausflüge werden veranstaltet von ', sede: ', Sitz ', piva: ', USt-IdNr. ', rea: ', REA-Eintragung ' },
+};
+const pieno = (x) => (x ?? '').toString().trim();
+function organizzatore(lingua) {
+  const t = pezziAzienda[lingua];
+  let frase = t.da + (pieno(azienda.ragioneSociale) || sito.nome);
+  if (pieno(azienda.indirizzo)) frase += t.sede + pieno(azienda.indirizzo);
+  if (pieno(azienda.partitaIva)) frase += t.piva + pieno(azienda.partitaIva);
+  if (pieno(azienda.rea)) frase += t.rea + pieno(azienda.rea);
+  return [frase + '.'];
+}
+
 export const aggiornamento = '16 novembre 2026';
 const online = regole.attive;
 
@@ -43,8 +62,7 @@ export const condizioni = [
   {
     titolo: 'Chi organizza',
     paragrafi: [
-      ['Le escursioni sono organizzate da ', v(azienda.ragioneSociale, 'Ragione sociale'), ', con sede in ', v(azienda.indirizzo, 'indirizzo'),
-        ', P. IVA ', v(azienda.partitaIva, 'numero'), ', iscrizione REA ', v(azienda.rea, 'numero'), '.'],
+      organizzatore('it'),
       ['Contatti: WhatsApp e telefono ', v(contatti.telefonoVisibile, 'numero'), ', email ', v(contatti.email, 'email'), '.'],
     ],
   },
@@ -184,6 +202,7 @@ function datiPer(lingua) {
   return {
     online,
     v: (campo, etichetta) => v(valori[campo], etichetta),
+    organizzatore: organizzatore(lingua),
     nomiGruppo: nomiTipo('gruppo'),
     nomiEsclusiva: nomiTipo('esclusiva'),
     nomiCannigione: elencoIn(escursioni.filter((e) => offerte[e.slug]?.imbarchi.includes('cannigione')).map((e) => nomeIn(e.slug))),
