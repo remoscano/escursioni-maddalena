@@ -20,7 +20,7 @@ const pagine404 = {
 
 export default defineConfig({
   // Indirizzo del sito: da aggiornare anche in src/data/sito.js quando si collega il dominio.
-  site: 'https://escursioni-maddalena.pages.dev',
+  site: 'https://escursionimaddalena.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [pagine404],

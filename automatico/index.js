@@ -1,6 +1,6 @@
 // Programma "automatico": ogni ora chiama il sito, che manda promemoria, ringraziamenti,
 // avvisi di maltempo e lista d'attesa (vedi functions/api/automatico.js).
-// Variabili: SITO (es. https://escursioni-maddalena.pages.dev) e la chiave segreta AUTOMATICO_CHIAVE,
+// Variabili: SITO (es. https://escursionimaddalena.com) e la chiave segreta AUTOMATICO_CHIAVE,
 // uguale a quella messa in Cloudflare Pages.
 
 export default {

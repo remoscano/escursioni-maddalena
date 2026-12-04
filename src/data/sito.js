@@ -7,7 +7,7 @@ export const sito = {
 
   // Indirizzo definitivo del sito (serve per i link canonici).
   // Da cambiare quando si collega il dominio.
-  url: 'https://escursioni-maddalena.pages.dev',
+  url: 'https://escursionimaddalena.com',
 
   // Finché è true, Google non indicizza il sito (ci sono ancora segnaposto).
   // Mettere false solo quando tutti i dati sono stati inseriti.

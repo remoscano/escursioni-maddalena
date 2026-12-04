@@ -5,7 +5,7 @@ main = "index.js"
 compatibility_date = "2026-10-01"
 
 [vars]
-SITO = "https://escursioni-maddalena.pages.dev"
+SITO = "https://escursionimaddalena.com"
 
 [triggers]
 crons = ["5 * * * *"]
