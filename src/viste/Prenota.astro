@@ -8,7 +8,7 @@ import { testiPrenotaDi } from '../data/prenota-testi.js';
 const L = datiLingua(Astro.url);
 const P = testiPrenotaDi(L.lingua).pagina;
 ---
-<Base titolo={P.titolo} descrizione={P.descrizione} senzaBarra>
+<Base titolo={P.titolo} descrizione={P.descrizione} senzaBarra nascosta={!regole.attive}>
   <section class="testa-pagina">
     <div class="contenitore">
       <p class="occhiello">{P.occhiello}</p>

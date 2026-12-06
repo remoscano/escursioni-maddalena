@@ -9,9 +9,8 @@ export const sito = {
   // Da cambiare quando si collega il dominio.
   url: 'https://escursionimaddalena.com',
 
-  // Finché è true, Google non indicizza il sito (ci sono ancora segnaposto).
-  // Mettere false solo quando tutti i dati sono stati inseriti.
-  inCostruzione: true,
+  // Finché è true, Google non indicizza il sito. Aperto da Remo il 6 dicembre 2026 (dominio su Search Console).
+  inCostruzione: false,
 
   contatti: {
     // Solo cifre, con prefisso internazionale e senza "+": es. '393331234567'

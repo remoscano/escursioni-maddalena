@@ -4,9 +4,14 @@ import { sito } from '../data/sito.js';
 import { escursioni } from '../data/escursioni.js';
 import { pagineImbarco } from '../data/imbarchi.js';
 import { versioni, pagineTradotte } from '../data/lingua.js';
+import { regole } from '../data/prenotazioni.js';
 
-const pagine = ['/', '/escursioni/', ...escursioni.map((e) => `/escursioni/${e.indirizzo}/`), ...pagineImbarco.map((p) => p.href), '/prenota/', '/buono-regalo/', '/gommone/',
-  '/info-utili/', '/domande-frequenti/', '/contatti/', '/richiesta/', '/condizioni/', '/privacy/', '/cookie/', ...pagineTradotte.map((p) => p.percorso)];
+// Pagine che restano fuori: prenotazione e buono regalo finché la prenotazione online è spenta (4 dicembre 2026),
+// recesso sempre (pagina di servizio, non indicizzata).
+const fuori = new Set(['/recesso/', ...(regole.attive ? [] : ['/prenota/', '/buono-regalo/'])]);
+
+const pagine = ['/', '/escursioni/', ...escursioni.map((e) => `/escursioni/${e.indirizzo}/`), ...pagineImbarco.map((p) => p.href), ...['/prenota/', '/buono-regalo/'].filter((p) => !fuori.has(p)), '/gommone/',
+  '/info-utili/', '/domande-frequenti/', '/contatti/', '/richiesta/', '/condizioni/', '/privacy/', '/cookie/', ...pagineTradotte.filter((p) => !fuori.has(p.it)).map((p) => p.percorso)];
 
 export function GET() {
   const base = sito.url.replace(/\/$/, '');

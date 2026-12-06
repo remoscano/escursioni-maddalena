@@ -1,15 +1,12 @@
-# Sito in costruzione: niente indicizzazione finché ci sono segnaposto.
-# Al lancio sostituire con:
-#   User-agent: *
-#   Allow: /
-#   Disallow: /gestione/
-#   Disallow: /partner/
-#   Disallow: /prenota/esito/
-#   Disallow: /prenota/prova/
-#   Disallow: /api/
-#   Disallow: /imbarco/
-#   Disallow: /prenota/paga/
-#   Disallow: /buono-regalo/esito/
-#   Sitemap: https://<dominio>/sitemap.xml
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /gestione/
+Disallow: /partner/
+Disallow: /prenota/esito/
+Disallow: /prenota/prova/
+Disallow: /prenota/paga/
+Disallow: /buono-regalo/esito/
+Disallow: /imbarco/
+Disallow: /api/
+
+Sitemap: https://escursionimaddalena.com/sitemap.xml

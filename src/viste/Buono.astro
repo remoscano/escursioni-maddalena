@@ -12,7 +12,7 @@ const B = testiBuonoDi(L.lingua).buono;
 const euro = testiPrenotaDi(L.lingua).euro;
 const config = { lingua: L.lingua };
 ---
-<Base titolo={B.titolo} descrizione={B.descrizione(euro(minimo), euro(massimo), validitaMesi)}>
+<Base titolo={B.titolo} descrizione={B.descrizione(euro(minimo), euro(massimo), validitaMesi)} nascosta={!regole.attive}>
   <section class="testa-pagina">
     <div class="contenitore">
       <p class="occhiello">{B.occhiello}</p>

@@ -32,3 +32,10 @@
   X-Robots-Tag: noindex, nofollow
   X-Frame-Options: DENY
   Cache-Control: no-store
+
+# Anteprime e indirizzo pages.dev: mai su Google (il sito vero è escursionimaddalena.com, dal 6 dicembre 2026)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
