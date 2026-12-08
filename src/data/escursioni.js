@@ -35,7 +35,7 @@ export const escursioni = [
     // Parole delle ricerche su Google (Semrush e suggerimenti di Google, 16 novembre 2026): vedi "SEO" in CLAUDE.md.
     titoloSeo: 'Giro delle isole La Maddalena in barca: tour delle 7 isole',
     titoloPagina: 'Giro delle isole La Maddalena in barca: il tour delle 7 isole',
-    descrizioneSeo: `Escursione in barca di un giorno da La Maddalena o Palau: le 7 isole dell'arcipelago, Spiaggia Rosa dal mare. Da ${cifra(da('tour-7-isole').adulto)} € a persona.`,
+    descrizioneSeo: `Escursione in barca di un giorno da ${daDove('tour-7-isole')}: le 7 isole dell'arcipelago, Spiaggia Rosa dal mare. Da ${cifra(da('tour-7-isole').adulto)} € a persona.`,
     inEvidenza: true,
     etichette: ['Giornata intera', '7 isole', pranzo7.breve],
     breve:
@@ -43,9 +43,9 @@ export const escursioni = [
     intro:
       'Una giornata intera tra La Maddalena, Santo Stefano, Caprera, Spargi, Budelli, Razzoli e Santa Maria, con la Spiaggia Rosa vista dal mare.',
     durata: 'Giornata intera',
-    orari: `${breveOrario(turno7.orario)} (da Palau ${breveOrario(turno7.orariImbarco.palau)})`,
+    orari: `${breveOrario(turno7.orario)} (da Palau ${breveOrario(turno7.orariImbarco.palau)}, da Cannigione ${breveOrario(turno7.orariImbarco.cannigione)})`,
     durataTesto: '7 ore', // Remo, 16 novembre 2026: '7 ore', senza distinguere i porti
-    partenze: `${ore(turno7.orario)[0]} da La Maddalena, ${ore(turno7.orariImbarco.palau)[0]} da Palau`,
+    partenze: `${ore(turno7.orario)[0]} da La Maddalena, ${ore(turno7.orariImbarco.palau)[0]} da Palau, ${ore(turno7.orariImbarco.cannigione)[0]} da Cannigione`,
     oraRientro: `alle ${ore(turno7.orario)[1]} a La Maddalena (alle ${ore(turno7.orariImbarco.palau)[1]} a Palau)`,
     prezzoAdulti: String(da('tour-7-isole').adulto),
     prezzoBambini: String(da('tour-7-isole').bambino),
@@ -72,6 +72,7 @@ export const escursioni = [
     programma: [
       { tipo: 'imbarco', ora: ore(turno7.orario)[0], titolo: 'Partenza da La Maddalena', testo: `Si parte alle ${ore(turno7.orario)[0]} dal porto di La Maddalena.`, moloDi: 'maddalena' },
       { tipo: 'imbarco', ora: ore(turno7.orariImbarco.palau)[0], titolo: 'Partenza da Palau', luogo: 'Per chi si imbarca a Palau', testo: `Alle ${ore(turno7.orariImbarco.palau)[0]} si parte da Palau, poi rotta verso Santo Stefano. Alla prima sosta si aprono le bibite.`, moloDi: 'palau' },
+      { tipo: 'imbarco', ora: ore(turno7.orariImbarco.cannigione)[0], titolo: 'Partenza da Cannigione', luogo: 'Per chi si imbarca a Cannigione', testo: `Alle ${ore(turno7.orariImbarco.cannigione)[0]} si parte da Cannigione, poi rotta verso l'arcipelago e Santo Stefano.`, moloDi: 'cannigione' },
       // Sette tappe, una per isola (Remo, 16 novembre 2026). Al mattino Santo Stefano e Caprera: dove fare il bagno lo sceglie
       // lo skipper col meteo. Entro le 12:30 a La Maddalena per il pranzo, si riparte alle 14:00. Niente nomi di cale.
       { tipo: 'percorso', titolo: 'Sette isole, sette tappe', testo: 'Il giro tocca sette isole. Dove fermarsi e dove fare il bagno lo decide lo skipper, in base al vento e al mare del giorno.' },
@@ -141,7 +142,7 @@ export const escursioni = [
     mappa: 'mezza',
     numeri: [],
     programma: [
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('mezza-giornata')}`, testo: `Da La Maddalena mattina ${breveOrario(mattina.orario)} o pomeriggio ${breveOrario(pomeriggio.orario)}. Da Palau ${breveOrario(mattina.orariImbarco.palau)} o ${breveOrario(pomeriggio.orariImbarco.palau)}. Da Cannigione parte l'Honda 9.50: ${breveOrario(mattina.orariImbarco.cannigione)} o ${breveOrario(pomeriggio.orariImbarco.cannigione)}.` },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('mezza-giornata')}`, testo: `Da La Maddalena mattina ${breveOrario(mattina.orario)} o pomeriggio ${breveOrario(pomeriggio.orario)}. Da Palau ${breveOrario(mattina.orariImbarco.palau)} o ${breveOrario(pomeriggio.orariImbarco.palau)}. Da Cannigione ${breveOrario(mattina.orariImbarco.cannigione)} o ${breveOrario(pomeriggio.orariImbarco.cannigione)}.` },
       // Due giri distinti, mai insieme: in mezza giornata non c'è tempo (Remo, 13 novembre 2026). Sceglie lo skipper col meteo.
       { tipo: 'percorso', titolo: 'Un giro su due, scelto col vento', testo: "In tre ore e mezza non si fanno Caprera e le isole del nord insieme: si starebbe sempre in navigazione. Lo skipper sceglie uno dei due giri la mattina stessa, in base al vento e al mare." },
       { tipo: 'percorso', titolo: 'Giro 1 · Caprera', testo: "Tutta la mezza giornata intorno a Caprera, l'isola di Garibaldi." },
@@ -196,7 +197,7 @@ export const escursioni = [
     // Partenza sempre tra le 18:30 e le 19:00 (Remo, 13 novembre 2026).
     numeri: [{ etichetta: 'Partenza', valore: '18:30–19:00' }],
     programma: [
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tramonto')}`, testo: "Ti consigliamo La Maddalena: al rientro è già buio e la strada più corta rende il ritorno più breve e sicuro. Si parte anche da Palau; da Cannigione parte l'Honda 9.50." },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tramonto')}`, testo: "Ti consigliamo La Maddalena: al rientro è già buio e la strada più corta rende il ritorno più breve e sicuro. Si parte anche da Palau e da Cannigione." },
       { tipo: 'percorso', titolo: 'La sosta, scelta in base al vento', testo: "Nelle uscite di gruppo la sosta la sceglie il comandante, quasi sempre in base al vento: niente trasferimenti lunghi, niente mare mosso né spruzzi." },
       { tipo: 'sosta', n: '1', titolo: 'Il Pesce / Cala Villamarina', luogo: 'Santo Stefano · aperitivo', testo: "Di solito ci fermiamo al Pesce, a Santo Stefano, proprio di fronte al pontile dei gommoni: tre minuti di navigazione, spiaggia, acqua bassa e riparo dal vento. In alternativa, Cala Villamarina." },
       { tipo: 'rientro', titolo: 'Rientro con le luci della sera', testo: 'Si scende dove si è saliti.' },
@@ -251,7 +252,7 @@ export const escursioni = [
     numeri: [],
     programma: [
       // In esclusiva si sale da un solo porto (Remo, 16 novembre 2026).
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau. Mezza giornata ${breveOrario(mattina.orario)} o ${breveOrario(pomeriggio.orario)} da La Maddalena, ${breveOrario(mattina.orariImbarco.palau)} o ${breveOrario(pomeriggio.orariImbarco.palau)} da Palau. Sunset tra le 18:30 e le 19:00. Da Cannigione parte l'Honda 9.50 con i suoi orari.` },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau. Mezza giornata ${breveOrario(mattina.orario)} o ${breveOrario(pomeriggio.orario)} da La Maddalena, ${breveOrario(mattina.orariImbarco.palau)} o ${breveOrario(pomeriggio.orariImbarco.palau)} da Palau. Da Cannigione giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)}, mezza giornata ${breveOrario(mattina.orariImbarco.cannigione)} o ${breveOrario(pomeriggio.orariImbarco.cannigione)}. Sunset tra le 18:30 e le 19:00.` },
       { tipo: 'sosta', n: '1', titolo: 'Le soste che scegliete voi', luogo: 'Su misura', testo: "Il giro delle 7 isole o solo le cale più tranquille: lo skipper vi propone l'itinerario in base al vento del giorno. Per la Corsica c'è l'escursione dedicata, anche quella in esclusiva." },
       { tipo: 'rientro', titolo: 'Rientro', testo: 'Quando volete, entro la durata concordata.' },
     ],
@@ -269,13 +270,13 @@ export const escursioni = [
     nomeLink: 'Escursione in Corsica', // testo dei link interni: le parole delle ricerche
     titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
     titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
-    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da La Maddalena o Palau: isola Lavezzi, pranzo a Bonifacio e isola Piana, gommone in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
+    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da ${daDove('corsica')}: isola Lavezzi, pranzo a Bonifacio e isola Piana, in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
     etichette: ['Esclusiva', 'Giornata intera'],
     breve: "Gommone in esclusiva, giornata intera: isola Lavezzi, pranzo a Bonifacio (se vuoi) e isola Piana.",
     intro:
       "Una giornata intera con il gommone in esclusiva: si attraversa il mare verso la Corsica per scoprire le acque trasparenti dell'isola Lavezzi, Bonifacio per il pranzo, se vuoi, e l'isola Piana.",
     durata: 'Giornata intera',
-    orari: `${breveOrario(offerte['corsica'].turni[0].orario)} (da Palau ${breveOrario(offerte['corsica'].turni[0].orariImbarco.palau)})`,
+    orari: `${breveOrario(offerte['corsica'].turni[0].orario)} (da Palau ${breveOrario(offerte['corsica'].turni[0].orariImbarco.palau)}, da Cannigione ${breveOrario(offerte['corsica'].turni[0].orariImbarco.cannigione)})`,
     ore: '7',
     prezzoAdulti: String(da('corsica').barca),
     prezzoBambini: null,
@@ -295,7 +296,7 @@ export const escursioni = [
     mappa: false,
     numeri: [],
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau: scegli tu il porto più comodo.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.cannigione)[0]} da Cannigione: scegli tu il porto più comodo.` },
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: il cuore della riserva naturale delle Bocche di Bonifacio, con graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Lavezzi e Piana.

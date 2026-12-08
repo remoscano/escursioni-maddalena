@@ -79,8 +79,9 @@ export const obiettiviIniziali = {
       spese: { comandanti: 11908, carburante: 0, bevande: 5050, manutenzione: 8000, posto: 5500, assicurazione: 2500, parco: 800, commissioni: 11470 },
     },
     cannigione: {
-      ricavi: [6058, 14837, 28275, 30670, 15757, 3239], uscite: 125, passeggeri: 1145,
-      spese: { comandanti: 24089, carburante: 8470, bevande: 4084, manutenzione: 5000, posto: 4200, assicurazione: 1600, parco: 800, commissioni: 13343 },
+      // Con Tour delle 7 isole e Corsica anche da Cannigione (8 dicembre 2026, migrazione 0010).
+      ricavi: [8126, 21356, 40890, 45640, 22426, 4618], uscite: 164, passeggeri: 1490,
+      spese: { comandanti: 29159, carburante: 15310, bevande: 5233, manutenzione: 5000, posto: 4200, assicurazione: 1600, parco: 800, commissioni: 19313 },
     },
     comune: {
       ricavi: [0, 0, 0, 0, 0, 0], uscite: 0, passeggeri: 0,

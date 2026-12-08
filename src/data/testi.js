@@ -52,7 +52,7 @@ export const testi = {
   boxInfo: {
     treImbarchi: "Tre punti d'imbarco",
     notaPalau: '',
-    notaCannigione: '(gommone dedicato)',
+    notaCannigione: '',
     moloIndirizzo: 'molo e indirizzo',
     ritrovo: (minuti) => `ritrovo ${minuti} minuti prima della partenza`,
     allePrefisso: 'alle',
@@ -66,7 +66,7 @@ export const testi = {
   },
   soste: { rientro: 'Rientro', sosta: 'Sosta' },
   gommone: {
-    usoCannigione: 'Da Cannigione',
+    usoCannigione: 'Sta a Cannigione',
     usoEsclusive: 'Solo esclusive',
     usoGruppo: 'Gruppo ed esclusive',
     foto: "Un gommone all'ancora in acqua turchese, con gli ospiti a bordo",
@@ -86,7 +86,7 @@ export const testi = {
     rosaMezza: 'Spiaggia Rosa, solo dal mare',
     partenza: 'Partenza da La Maddalena',
     passaggioPalau: 'Partenza da Palau (puntini)',
-    cannigione: 'Da Cannigione parte il gommone dedicato.',
+    cannigione: 'Si parte anche da Cannigione, più a sud.',
     tappe: 'Le tappe, da 1 a 7',
     rosa7: '5 · Spiaggia Rosa, solo dal gommone',
   },
@@ -195,7 +195,7 @@ export const testi = {
     partenze: {
       occhiello: 'Da dove si parte',
       titolo: 'Escursioni La Maddalena da Palau e da Cannigione',
-      lato: 'Tre imbarchi: La Maddalena, Palau e Cannigione. Da Cannigione parte un gommone dedicato.',
+      lato: "Tre imbarchi: La Maddalena, Palau e Cannigione. A Cannigione c'è un nostro gommone.",
     },
     info: {
       occhiello: 'Info utili',
@@ -262,14 +262,14 @@ export const testi = {
       portoPrincipale: "Il nostro porto principale. Comodo se dormi sull'isola.",
       passaggioPalau: 'Partenza da Palau',
       partenzaPalau: 'Partenza da Palau',
-      palauEsclusiva: 'In esclusiva parti da La Maddalena oppure da Palau: scegli tu il porto più comodo.',
+      palauEsclusiva: 'In esclusiva parti da La Maddalena, da Palau o da Cannigione: scegli tu il porto più comodo.',
       palauGruppo: 'Puoi salire a bordo anche a Palau: stesse escursioni e stessi prezzi.',
       comodoPalau: 'Comodo se dormi in Gallura',
       daFuori: (ora) => ` o arrivi da fuori, per esempio da Olbia: con la partenza alle ${ora} non devi alzarti presto e hai il tempo di parcheggiare`,
       parcheggio: 'Parcheggio',
       parcheggioSegnaposto: "dove lasciare l'auto",
       imbarcoCannigione: 'Imbarco a Cannigione',
-      comodoCannigione: 'Comodo se dormi a Cannigione, ad Arzachena o in Costa Smeralda: da qui parte un gommone dedicato.',
+      comodoCannigione: "Comodo se dormi a Cannigione, ad Arzachena o in Costa Smeralda: a Cannigione c'è un nostro gommone.",
       regoleParco: 'Regole del Parco',
       testoParco: "Siamo nel Parco Nazionale dell'Arcipelago di La Maddalena. Alla Spiaggia Rosa niente sbarco né bagno; sabbia, sassi e conchiglie restano sulle spiagge.",
     },
@@ -344,7 +344,7 @@ export const testi = {
     },
     maddalena: {
       titolo: 'La Maddalena · porto di partenza',
-      testo: "È il nostro porto di partenza: tutti i gommoni partono da qui, tranne quello di Cannigione. Comodo se dormi sull'isola.",
+      testo: "È il nostro porto principale. Comodo se dormi sull'isola.",
     },
     palau: {
       titolo: 'Palau',
@@ -352,7 +352,7 @@ export const testi = {
       testo: (ora) => `Comodo se dormi in Gallura (Santa Teresa, Porto Pollo, Baja Sardinia) o arrivi da fuori, per esempio da Olbia: con la partenza alle ${ora} non devi alzarti presto e hai il tempo di parcheggiare.`,
     },
     cannigione: {
-      testo: 'Comodo se dormi a Cannigione, ad Arzachena o in Costa Smeralda. Da qui parte un gommone dedicato per mezze giornate, Sunset al tramonto ed esclusive; il Tour delle 7 isole e la Corsica partono da La Maddalena o da Palau.',
+      testo: "Comodo se dormi a Cannigione, ad Arzachena o in Costa Smeralda. Qui c'è un nostro gommone: da Cannigione partono tutte le escursioni, con gli stessi prezzi.",
     },
     molo: 'Molo',
     moloIndirizzo: 'molo e indirizzo',

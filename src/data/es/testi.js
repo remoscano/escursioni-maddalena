@@ -50,7 +50,7 @@ export const testi = {
   boxInfo: {
     treImbarchi: 'Tres puntos de embarque',
     notaPalau: '',
-    notaCannigione: '(neumática propia)',
+    notaCannigione: '',
     moloIndirizzo: 'muelle y dirección',
     ritrovo: (minuti) => `encuentro ${minuti} minutos antes de la salida`,
     allePrefisso: 'a las',
@@ -64,7 +64,7 @@ export const testi = {
   },
   soste: { rientro: 'Vuelta', sosta: 'Parada' },
   gommone: {
-    usoCannigione: 'Desde Cannigione',
+    usoCannigione: 'En Cannigione',
     usoEsclusive: 'Solo en exclusiva',
     usoGruppo: 'Grupo y exclusiva',
     foto: 'Una neumática fondeada en agua turquesa, con los pasajeros a bordo',
@@ -84,7 +84,7 @@ export const testi = {
     rosaMezza: 'Playa Rosa, solo desde el mar',
     partenza: 'Salida desde La Maddalena',
     passaggioPalau: 'Salida desde Palau (puntos)',
-    cannigione: 'Desde Cannigione sale la neumática propia.',
+    cannigione: 'También se sale desde Cannigione, más al sur.',
     tappe: 'Las paradas, del 1 al 7',
     rosa7: '5 · Playa Rosa, solo desde la neumática',
   },
@@ -192,7 +192,7 @@ export const testi = {
     partenze: {
       occhiello: 'Desde dónde se sale',
       titolo: 'Excursiones La Maddalena desde Palau y desde Cannigione',
-      lato: 'Tres puntos de embarque: La Maddalena, Palau y Cannigione. Desde Cannigione sale una neumática propia.',
+      lato: 'Tres puntos de embarque: La Maddalena, Palau y Cannigione. En Cannigione tenemos una de nuestras neumáticas.',
     },
     info: {
       occhiello: 'Información útil',
@@ -259,14 +259,14 @@ export const testi = {
       portoPrincipale: 'Nuestro puerto principal. Cómodo si te alojas en la isla.',
       passaggioPalau: 'Salida desde Palau',
       partenzaPalau: 'Salida desde Palau',
-      palauEsclusiva: 'En exclusiva sales desde La Maddalena o desde Palau: tú eliges el puerto más cómodo.',
+      palauEsclusiva: 'En exclusiva sales desde La Maddalena, desde Palau o desde Cannigione: tú eliges el puerto más cómodo.',
       palauGruppo: 'También puedes embarcar en Palau: mismas excursiones, mismos precios.',
       comodoPalau: 'Cómodo si te alojas en Gallura',
       daFuori: (ora) => ` o llegas desde fuera, por ejemplo desde Olbia: con la salida a las ${ora} no tienes que madrugar y tienes tiempo para aparcar`,
       parcheggio: 'Aparcamiento',
       parcheggioSegnaposto: 'dónde dejar el coche',
       imbarcoCannigione: 'Embarque en Cannigione',
-      comodoCannigione: 'Cómodo si te alojas en Cannigione, Arzachena o en la Costa Esmeralda: desde aquí sale una neumática propia.',
+      comodoCannigione: 'Cómodo si te alojas en Cannigione, Arzachena o en la Costa Esmeralda: en Cannigione tenemos una de nuestras neumáticas.',
       regoleParco: 'Normas del Parque',
       testoParco: 'Estamos en el Parque Nacional del Archipiélago de La Maddalena. En la Playa Rosa no se desembarca ni se baña; la arena, las piedras y las conchas se quedan en las playas.',
     },
@@ -341,7 +341,7 @@ export const testi = {
     },
     maddalena: {
       titolo: 'La Maddalena · puerto de salida',
-      testo: 'Es nuestro puerto de salida: todas las neumáticas salen de aquí, excepto la de Cannigione. Cómodo si te alojas en la isla.',
+      testo: 'Es nuestro puerto principal. Cómodo si te alojas en la isla.',
     },
     palau: {
       titolo: 'Palau',
@@ -349,7 +349,7 @@ export const testi = {
       testo: (ora) => `Cómodo si te alojas en Gallura (Santa Teresa, Porto Pollo, Baja Sardinia) o llegas desde fuera, por ejemplo desde Olbia: con la salida a las ${ora} no tienes que madrugar y tienes tiempo para aparcar.`,
     },
     cannigione: {
-      testo: 'Cómodo si te alojas en Cannigione, Arzachena o en la Costa Esmeralda. Desde aquí sale una neumática propia para medios días, Sunset al atardecer y excursiones en exclusiva; el Tour de las 7 islas y Córcega salen desde La Maddalena o Palau.',
+      testo: 'Cómodo si te alojas en Cannigione, Arzachena o en la Costa Esmeralda. Aquí tenemos una de nuestras neumáticas: desde Cannigione salen todas las excursiones, con los mismos precios.',
     },
     molo: 'Muelle',
     moloIndirizzo: 'muelle y dirección',

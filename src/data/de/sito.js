@@ -45,7 +45,7 @@ const flotta = {
   'gruppo-1': { motori: '2 Suzuki-Motoren mit je 200 PS', dotazioni: 'Toilette, T-Top', descrizione: 'Das Boot für unsere Gruppenausflüge: 8,5 Meter, eine große Liegefläche am Bug und ein U-Sofa am Heck, wo man auch zu zwölft bequem sitzt. Schatten unter dem T-Top und Toilette an Bord.' },
   'gruppo-2': { motori: '2 Mercury-Motoren mit je 250 PS', dotazioni: 'Toilette, Kabine, T-Top', descrizione: 'Geräumiger, mit Kabine und Toilette unter Deck: praktisch, um sich nach dem Baden in Ruhe umzuziehen. Am Bug die Liegefläche, das T-Top spendet während der Fahrt Schatten.' },
   esclusiva: { motori: '2 Suzuki-Motoren mit je 300 PS', dotazioni: 'Kabine, Toilette, Schatten', descrizione: 'Das größte Boot der Flotte, über 10 Meter, reserviert für Privattouren mit höchstens 6 Personen: Platz für alle. Kabine mit Doppelbett, separate Toilette und eine Liegefläche am Bug, auf der mehr als vier Personen liegen können.' },
-  cannigione: { motori: '1 Honda-Motor mit 350 PS', dotazioni: 'T-Top', descrizione: 'Das Boot für Abfahrten ab Cannigione, mit einem Honda-Motor mit 350 PS: Es erreicht den Archipel ohne Zeitverlust. Bis zu 12 Personen, mit Schatten an Bord.' },
+  cannigione: { motori: '1 Honda-Motor mit 350 PS', dotazioni: 'T-Top', descrizione: 'Das Boot, das in Cannigione liegt, mit einem Honda-Motor mit 350 PS: Es erreicht den Archipel ohne Zeitverlust. Bis zu 12 Personen, mit Schatten an Bord.' },
 };
 
 export const sito = sitoTradotto(testi, flotta);

@@ -53,7 +53,7 @@ const flottaEn = {
   'gruppo-1': { motori: 'Twin Suzuki 200 hp engines', dotazioni: 'toilet, T-top', descrizione: 'The RIB for our group tours: 8.5 metres, a large sunbed at the bow and a U-shaped sofa at the stern, comfortable even for twelve. Shade from the T-top and a toilet on board.' },
   'gruppo-2': { motori: 'Twin Mercury 250 hp engines', dotazioni: 'toilet, cabin, T-top', descrizione: 'More spacious, with a cabin and toilet below deck: handy for changing calmly after a swim. A sunbed at the bow, and the T-top gives shade while cruising.' },
   esclusiva: { motori: 'Twin Suzuki 300 hp engines', dotazioni: 'cabin, toilet, shade', descrizione: 'The largest in the fleet, over 10 metres, kept for private tours with no more than 6 people: room for everyone. Cabin with a double bed, separate toilet and a bow sunbed where more than four can stretch out.' },
-  cannigione: { motori: 'Single Honda 350 hp engine', dotazioni: 'T-top', descrizione: 'The RIB for departures from Cannigione, with a 350 hp Honda engine: it reaches the archipelago without wasting time. Up to 12 people, with shade on board.' },
+  cannigione: { motori: 'Single Honda 350 hp engine', dotazioni: 'T-top', descrizione: 'The RIB based in Cannigione, with a 350 hp Honda engine: it reaches the archipelago without wasting time. Up to 12 people, with shade on board.' },
 };
 export const sito = sitoTradotto(testi, flottaEn);
 

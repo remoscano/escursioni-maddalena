@@ -42,7 +42,7 @@ with sync_playwright() as p:
                 alt = pg.eval_on_selector_all('link[hreflang]', 'e=>e.map(x=>x.hreflang)')
                 # Le pagine di servizio della prenotazione (biglietto, link di pagamento, buono da stampare) non si indicizzano
                 # e non hanno versioni nelle altre lingue: niente hreflang.
-                nascosta = 'noindex' in (pg.get_attribute('meta[name="robots"]', 'content') or '')
+                nascosta = 'noindex' in ''.join(pg.eval_on_selector_all('meta[name="robots"]', 'e=>e.map(x=>x.content)'))  # dal 6 dicembre 2026 le pagine indicizzate non hanno il meta robots
                 if not nascosta and sorted(alt) != sorted(['it', 'en', 'es', 'fr', 'de', 'x-default']): errori.append(f'{u}: hreflang {alt}')
                 for h in pg.eval_on_selector_all('a[href]', 'e=>e.map(x=>x.getAttribute("href"))'):
                     if h.startswith('/'): link.add(urljoin(u, h).split('#')[0])

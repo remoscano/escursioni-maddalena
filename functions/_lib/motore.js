@@ -1,7 +1,7 @@
 // Il cuore delle prenotazioni: quanti posti ci sono, su quale gommone va una prenotazione,
 // e inserimento "a prova di doppia prenotazione" (il controllo e l'inserimento avvengono in un'unica istruzione).
 
-import { offerte, gommoni, regole, turnoDi, inStagione, gommoniPer, postiPer } from '../../src/data/prenotazioni.js';
+import { offerte, gommoni, regole, turnoDi, inStagione, gommoniPer, postiPer, latoDi } from '../../src/data/prenotazioni.js';
 import { tutte, esegui, istruzione } from './db.js';
 import { istruzioniRestituzione } from './offerte.js';
 import { oraRoma, aggiungiGiorni, Errore } from './util.js';
@@ -15,7 +15,7 @@ const siSovrappongono = (a, b) => a.some((x) => b.includes(x));
 // Carica prenotazioni attive e chiusure tra due date, raggruppate per giorno.
 export async function caricaGiorni(db, dal, al, ora) {
   const [pren, chiusure] = await Promise.all([
-    tutte(db, `SELECT p.id, p.data, p.barca, p.escursione, p.turno, p.blocchi, p.posti, p.paganti
+    tutte(db, `SELECT p.id, p.data, p.barca, p.escursione, p.turno, p.blocchi, p.posti, p.paganti, p.imbarco
                FROM prenotazioni p WHERE p.data BETWEEN :dal AND :al AND ${ATTIVA}`, { dal, al, ora }),
     tutte(db, 'SELECT id, data, barca, blocco, motivo FROM blocchi WHERE data BETWEEN :dal AND :al', { dal, al }),
   ]);
@@ -30,7 +30,8 @@ export async function caricaGiorni(db, dal, al, ora) {
 }
 
 // Situazione di un gommone per un turno richiesto, in un giorno.
-export function analizzaGommone(gommone, giorno, slug, turno, escludiId = null) {
+// Con l'imbarco: chi parte da Cannigione non sale su un'uscita già aperta da La Maddalena o Palau, e viceversa.
+export function analizzaGommone(gommone, giorno, slug, turno, escludiId = null, imbarco = null) {
   const chiuso = giorno.chiusure.some((c) => (c.barca === gommone.id || c.barca === '*') && turno.blocchi.includes(c.blocco));
   if (chiuso) return { libero: false, motivo: 'chiuso', occupati: 0, paganti: 0, liberi: 0 };
   let occupati = 0;
@@ -39,7 +40,8 @@ export function analizzaGommone(gommone, giorno, slug, turno, escludiId = null) 
   for (const p of giorno.pren) {
     if (p.barca !== gommone.id || p.id === escludiId) continue;
     if (!siSovrappongono(lista(p.blocchi), turno.blocchi)) continue;
-    if (p.escursione === slug && p.turno === turno.id) { occupati += p.posti; paganti += p.paganti; }
+    const stessoLato = !imbarco || latoDi(p.imbarco) === latoDi(imbarco);
+    if (p.escursione === slug && p.turno === turno.id && stessoLato) { occupati += p.posti; paganti += p.paganti; }
     else conflitto = true;
   }
   if (conflitto) return { libero: false, motivo: 'occupato', occupati, paganti, liberi: 0 };
@@ -51,7 +53,7 @@ export function situazioneTurno(slug, turnoId, giorno, postiRichiesti = 1, esclu
   const offerta = offerte[slug];
   const turno = turnoDi(slug, turnoId);
   const adatti = gommoniPer(slug, imbarco);
-  const stati = adatti.map((g) => ({ gommone: g, ...analizzaGommone(g, giorno, slug, turno, escludiId) }));
+  const stati = adatti.map((g) => ({ gommone: g, ...analizzaGommone(g, giorno, slug, turno, escludiId, imbarco) }));
 
   if (offerta.tipo === 'esclusiva') {
     // In esclusiva il gommone dev'essere vuoto; si sceglie il più piccolo che basta.
@@ -106,7 +108,8 @@ function condizioniPosto(turno, escludiSe = false) {
   return `
     NOT EXISTS (SELECT 1 FROM blocchi c WHERE c.data = :data AND (c.barca = :barca OR c.barca = '*') AND c.blocco IN (${blocchi}))
     AND NOT EXISTS (SELECT 1 FROM prenotazioni p WHERE p.data = :data AND p.barca = :barca AND ${ATTIVA} ${escludi}
-                    AND (${sovrapposizione}) AND NOT (p.escursione = :escursione AND p.turno = :turno))
+                    AND (${sovrapposizione}) AND NOT (p.escursione = :escursione AND p.turno = :turno
+                         AND (CASE WHEN p.imbarco = 'cannigione' THEN 1 ELSE 0 END) = (CASE WHEN :imbarco = 'cannigione' THEN 1 ELSE 0 END)))
     AND (SELECT COALESCE(SUM(p.posti), 0) FROM prenotazioni p WHERE p.data = :data AND p.barca = :barca
          AND p.escursione = :escursione AND p.turno = :turno AND ${ATTIVA} ${escludi}) + :posti <= :capienza`;
 }
@@ -144,7 +147,7 @@ export async function riattivaSeLibero(db, pren, nuovoStato, campiExtra = {}) {
   const valoriExtra = Object.fromEntries(Object.entries(campiExtra).map(([k, v]) => [`x_${k}`, v]));
   const r = await esegui(db, `UPDATE prenotazioni SET stato = :nuovo, aggiornata_il = :ora ${extra}
      WHERE id = :id AND stato IN ('in_attesa', 'scaduta') AND ${condizioniPosto(turno, true)}`, {
-    ...valoriExtra, nuovo: nuovoStato, id: pren.id, data: pren.data, barca: pren.barca, escursione: pren.escursione,
+    ...valoriExtra, nuovo: nuovoStato, id: pren.id, data: pren.data, barca: pren.barca, escursione: pren.escursione, imbarco: pren.imbarco ?? null,
     turno: pren.turno, posti: pren.posti, capienza: offerte[pren.escursione].tipo === 'esclusiva' ? gommone.posti : postiPer(offerte[pren.escursione], gommone), ora: new Date().toISOString(),
   });
   return r.meta?.changes === 1;
@@ -166,7 +169,7 @@ export async function spostaPrenotazione(db, p, data, turnoId, { gestione = fals
   for (const barca of s.candidati) {
     const gommone = gommoni.find((g) => g.id === barca);
     const valori = {
-      id: p.id, data, turno: turnoId, barca, escursione: p.escursione, ora, stato, recupero, vecchia: p.data,
+      id: p.id, data, turno: turnoId, barca, escursione: p.escursione, imbarco: p.imbarco ?? null, ora, stato, recupero, vecchia: p.data,
       blocchi: `,${turno.blocchi.join(',')},`,
       posti: esclusiva ? gommone.posti : persone,
       capienza: esclusiva ? gommone.posti : postiPer(offerte[p.escursione], gommone),

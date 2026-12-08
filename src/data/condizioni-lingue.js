@@ -22,7 +22,7 @@ export const condizioniTradotte = {
       punti: [
         [`Group tours (${c.nomiGruppo}): you book seats for the people in your group, on board with other guests, up to ${c.postiMassimi} people on the RIB${c.postiSunset ? ` (${c.postiSunset} on the Sunset)` : ''}.`],
         [`Private (${c.nomiEsclusiva}): the RIB is private for your group, up to ${c.postiMassimi} people. Depending on how many you are, we assign the ${c.piuPiccolo}-seat RIB or a ${c.postiMassimi}-seat one. The price is per RIB, not per person.`],
-        [`Departure from La Maddalena, Palau or Cannigione. A dedicated RIB leaves from Cannigione, only for ${c.nomiCannigione}.`],
+        ['Departure from La Maddalena, Palau or Cannigione.'],
         ["A skipper is always with you: we don't rent out RIBs without a skipper."],
         ['Times, programme and what is included are on the page of each tour and in the summary before you pay.'],
       ],
@@ -144,7 +144,7 @@ export const condizioniTradotte = {
       punti: [
         [`Salidas en grupo (${c.nomiGruppo}): reservas las plazas para las personas de tu grupo, a bordo con otros huéspedes, hasta ${c.postiMassimi} personas en la neumática${c.postiSunset ? ` (${c.postiSunset} en el Sunset)` : ''}.`],
         [`En exclusiva (${c.nomiEsclusiva}): la neumática es en exclusiva para tu grupo, hasta ${c.postiMassimi} personas. Según cuántos seáis, os asignamos la neumática de ${c.piuPiccolo} plazas o una de ${c.postiMassimi}. El precio es por neumática, no por persona.`],
-        [`Salida desde La Maddalena, Palau o Cannigione. Desde Cannigione sale una neumática dedicada, solo para ${c.nomiCannigione}.`],
+        ['Salida desde La Maddalena, Palau o Cannigione.'],
         ['Contigo siempre está el patrón: no alquilamos neumáticas sin patrón.'],
         ['Horarios, programa y qué está incluido están en la página de cada excursión y en el resumen antes de pagar.'],
       ],
@@ -266,7 +266,7 @@ export const condizioniTradotte = {
       punti: [
         [`Sorties en groupe (${c.nomiGruppo}) : vous réservez les places pour les personnes de votre groupe, à bord avec d'autres clients, jusqu'à ${c.postiMassimi} personnes sur le semi-rigide${c.postiSunset ? ` (${c.postiSunset} pour le Sunset)` : ''}.`],
         [`Privatisé (${c.nomiEsclusiva}) : le semi-rigide est privatisé pour votre groupe, jusqu'à ${c.postiMassimi} personnes. Selon votre nombre, nous vous attribuons le semi-rigide de ${c.piuPiccolo} places ou un de ${c.postiMassimi}. Le prix est par semi-rigide, pas par personne.`],
-        [`Départ de La Maddalena, Palau ou Cannigione. Un semi-rigide dédié part de Cannigione, uniquement pour ${c.nomiCannigione}.`],
+        ['Départ de La Maddalena, Palau ou Cannigione.'],
         ["Un skipper est toujours avec vous : nous ne louons pas de semi-rigides sans skipper."],
         ['Horaires, programme et ce qui est compris figurent sur la page de chaque excursion et dans le récapitulatif avant le paiement.'],
       ],
@@ -388,7 +388,7 @@ export const condizioniTradotte = {
       punti: [
         [`Gruppenausflüge (${c.nomiGruppo}): Sie buchen Plätze für die Personen Ihrer Gruppe, an Bord mit anderen Gästen, bis zu ${c.postiMassimi} Personen pro Boot${c.postiSunset ? ` (${c.postiSunset} beim Sunset)` : ''}.`],
         [`Exklusiv (${c.nomiEsclusiva}): Das Boot gehört exklusiv Ihrer Gruppe, bis zu ${c.postiMassimi} Personen. Je nach Personenzahl bekommen Sie das Boot mit ${c.piuPiccolo} Plätzen oder eines mit ${c.postiMassimi}. Der Preis gilt pro Boot, nicht pro Person.`],
-        [`Abfahrt in La Maddalena, Palau oder Cannigione. Ab Cannigione fährt ein eigenes Boot, nur für ${c.nomiCannigione}.`],
+        ['Abfahrt in La Maddalena, Palau oder Cannigione.'],
         ['Ein Skipper ist immer dabei: Wir vermieten keine Boote ohne Skipper.'],
         ['Uhrzeiten, Programm und Leistungen stehen auf der Seite jedes Ausflugs und in der Übersicht vor dem Bezahlen.'],
       ],

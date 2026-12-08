@@ -42,7 +42,7 @@ export const faq = [
         // Ricerche "escursioni la maddalena da palau" (Semrush, 16 novembre 2026).
         id: 'palau',
         domanda: 'Si può salire a bordo a Palau?',
-        risposta: `Sì. Palau è uno dei nostri tre imbarchi, con La Maddalena e Cannigione. Nelle uscite di gruppo si parte da Palau alle ${palauMattina} e a fine giornata si rientra a Palau. In esclusiva (tour privato e Corsica) scegli tu se partire da La Maddalena o da Palau. Il prezzo è lo stesso.`,
+        risposta: `Sì. Palau è uno dei nostri tre imbarchi, con La Maddalena e Cannigione. Nelle uscite di gruppo si parte da Palau alle ${palauMattina} e a fine giornata si rientra a Palau. In esclusiva (tour privato e Corsica) scegli tu se partire da La Maddalena, da Palau o da Cannigione. Il prezzo è lo stesso.`,
       },
       {
         id: 'cancellare',

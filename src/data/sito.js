@@ -44,7 +44,7 @@ export const sito = {
       ritrovo: '10:45', // uscite di gruppo del mattino: il gommone passa alle 11:00 (Remo, 16 novembre 2026)
       mappa: 'https://maps.app.goo.gl/z3jWAfUpGFiH86sd9', // molo 5 (link di Remo, 1 dicembre 2026)
     },
-    // Cannigione: molo del quarto gommone (Honda 9.50): mezze giornate, tramonto ed esclusive.
+    // Cannigione: molo dove sta il quarto gommone (Honda 9.50); da qui partono tutte le escursioni (Remo, 8 dicembre 2026).
     cannigione: {
       nome: 'Cannigione',
       molo: 'Pontile La Sciumara, Via Lungomare A. Doria 7, 07021 Cannigione (SS)',
@@ -74,7 +74,7 @@ export const sito = {
     { id: 'gruppo-1', modello: 'Joker Clubman 28', motori: '2 motori Suzuki da 200 cv', dotazioni: 'bagno, T-top', descrizione: "Il gommone delle uscite di gruppo: 8,5 metri, un grande prendisole a prua e il divanetto a U a poppa, dove si sta comodi anche in dodici. Ombra del T-top e bagno a bordo." },
     { id: 'gruppo-2', modello: 'BWA 30', motori: '2 motori Mercury da 250 cv', dotazioni: 'bagno, cabina, T-top', descrizione: "Più ampio, con cabina e bagno sotto coperta: comodo per cambiarsi con calma dopo il tuffo. A prua c'è il prendisole, e il T-top fa ombra mentre si naviga." },
     { id: 'esclusiva', modello: 'Joker 35', motori: '2 motori Suzuki da 300 cv', dotazioni: 'cabina, bagno, ombra', descrizione: "Il più grande della flotta, oltre 10 metri, riservato alle esclusive con al massimo 6 persone: spazio per tutti. Cabina con letto matrimoniale, bagno separato e un prendisole a prua dove ci si sdraia in più di quattro." },
-    { id: 'cannigione', modello: 'Honda 9.50', motori: '1 motore Honda da 350 cv', dotazioni: 'T-top', descrizione: "Il gommone di chi parte da Cannigione, con un motore Honda da 350 cavalli: arriva nell'arcipelago senza perdere tempo. Porta fino a 12 persone, con l'ombra a bordo." },
+    { id: 'cannigione', modello: 'Honda 9.50', motori: '1 motore Honda da 350 cv', dotazioni: 'T-top', descrizione: "Il gommone che sta a Cannigione, con un motore Honda da 350 cavalli: arriva nell'arcipelago senza perdere tempo. Porta fino a 12 persone, con l'ombra a bordo." },
   ],
   gommone: {
     // Scritta da Claude su richiesta di Remo (11 novembre 2026), solo con i dati della flotta già confermati.

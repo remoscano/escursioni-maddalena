@@ -46,7 +46,7 @@ const flotta = {
   'gruppo-1': { motori: '2 motores Suzuki de 200 CV', dotazioni: 'baño, T-top', descrizione: 'La neumática de nuestras excursiones en grupo: 8,5 metros, un gran solárium en proa y un sofá en U en popa, donde se va cómodo incluso siendo doce. Sombra del T-top y baño a bordo.' },
   'gruppo-2': { motori: '2 motores Mercury de 250 CV', dotazioni: 'baño, camarote, T-top', descrizione: 'Más amplia, con camarote y baño bajo cubierta: cómoda para cambiarse con calma después del baño. En proa está el solárium, y el T-top da sombra mientras se navega.' },
   esclusiva: { motori: '2 motores Suzuki de 300 CV', dotazioni: 'camarote, baño, sombra', descrizione: 'La más grande de la flota, más de 10 metros, reservada a las excursiones privadas con 6 personas como máximo: espacio para todos. Camarote con cama de matrimonio, baño separado y un solárium en proa donde caben más de cuatro.' },
-  cannigione: { motori: '1 motor Honda de 350 CV', dotazioni: 'T-top', descrizione: 'La neumática de quien sale desde Cannigione, con un motor Honda de 350 CV: llega al archipiélago sin perder tiempo. Hasta 12 personas, con sombra a bordo.' },
+  cannigione: { motori: '1 motor Honda de 350 CV', dotazioni: 'T-top', descrizione: 'La neumática que tenemos en Cannigione, con un motor Honda de 350 CV: llega al archipiélago sin perder tiempo. Hasta 12 personas, con sombra a bordo.' },
 };
 
 export const sito = sitoTradotto(testi, flotta);

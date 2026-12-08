@@ -2,7 +2,7 @@
 // Times, prices and moorings come from prenotazioni.js and sito.js: never typed by hand here.
 import { cifra } from '../formato.js';
 
-import { regole } from '../prenotazioni.js';
+import { regole, offerte } from '../prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
@@ -40,7 +40,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'On private tours (private boat tour and Corsica) you choose where to leave from: La Maddalena or Palau.',
+    nota: 'On private tours (private boat tour and Corsica) you choose where to leave from: La Maddalena, Palau or Cannigione.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -53,15 +53,15 @@ export const pagineImbarco = [
     titoloDomande: 'Tours from Cannigione: questions',
     titoloRichiesta: 'Tour from Cannigione: choose your date',
     briciola: 'From Cannigione',
-    descrizioneSeo: `Boat tours from Cannigione to the La Maddalena archipelago: half day, sunset aperitivo and private RIB with skipper, from Pontile La Sciumara. From €${cifra(prezzoMinimo(daCannigione), 'en')}.`,
-    breve: `Cannigione has its own RIB, the ${hondaFlotta?.modello ?? ''}: half day, sunset aperitivo and private tour.`,
-    intro: `Boat tours from Cannigione to the La Maddalena archipelago, on a RIB with skipper. A dedicated RIB leaves from Cannigione, the ${hondaFlotta?.modello ?? ''}: up to ${honda?.posti ?? ''} people, with shade on board and ${(hondaFlotta?.motori ?? '').replace(/^Single Honda /, 'a ')} that reaches the archipelago without wasting time.`,
+    descrizioneSeo: `Boat tours from Cannigione to the La Maddalena archipelago: island tour, half day, sunset, Corsica and private RIB with skipper. From €${cifra(prezzoMinimo(daCannigione), 'en')}.`,
+    breve: `One of our RIBs is based in Cannigione, the ${hondaFlotta?.modello ?? ''}: island tour, half day, sunset, private tour and Corsica.`,
+    intro: `Boat tours from Cannigione to the La Maddalena archipelago, on a RIB with skipper. One of our RIBs is based in Cannigione, the ${hondaFlotta?.modello ?? ''}: up to ${honda?.posti ?? ''} people, with shade on board and ${(hondaFlotta?.motori ?? '').replace(/^Single Honda /, 'a ')} that reaches the archipelago without wasting time.`,
     perche: {
       titolo: 'Leaving from Cannigione',
       punti: [
+        `Full day ${breve(offerte['tour-7-isole'].turni[0].orariImbarco.cannigione)}: the 7 Islands Tour and, as private tours, Corsica and the private boat tour.`,
         `Half day in the morning (${breve(mezzaMattina.orariImbarco.cannigione)}) or afternoon (${breve(mezzaPomeriggio.orariImbarco.cannigione)}).`,
-        'Same prices as departures from La Maddalena.',
-        'The 7 Islands Tour (the island tour) and the Corsica trip do not leave from Cannigione: for these you leave from La Maddalena or Palau.',
+        'Same tours and same prices as departures from La Maddalena.',
         `Meet ${regole.anticipoRitrovo.cannigione} minutes before: at ${sito.imbarchi.cannigione.ritrovo} for morning tours. We confirm the exact time by message.`,
       ],
     },

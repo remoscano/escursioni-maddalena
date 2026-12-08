@@ -50,7 +50,7 @@ export const testi = {
   boxInfo: {
     treImbarchi: 'Three boarding points',
     notaPalau: '',
-    notaCannigione: '(dedicated RIB)',
+    notaCannigione: '',
     moloIndirizzo: 'pier and address',
     ritrovo: (minuti) => `meet ${minuti} minutes before departure`,
     allePrefisso: 'at',
@@ -64,7 +64,7 @@ export const testi = {
   },
   soste: { rientro: 'Return', sosta: 'Stop' },
   gommone: {
-    usoCannigione: 'From Cannigione',
+    usoCannigione: 'Based in Cannigione',
     usoEsclusive: 'Private tours only',
     usoGruppo: 'Group and private',
     foto: 'A RIB at anchor in turquoise water, with guests on board',
@@ -84,7 +84,7 @@ export const testi = {
     rosaMezza: 'Pink Beach, from the sea only',
     partenza: 'Departure from La Maddalena',
     passaggioPalau: 'Departure from Palau (dotted line)',
-    cannigione: 'A dedicated RIB departs from Cannigione.',
+    cannigione: 'You can also leave from Cannigione, further south.',
     tappe: 'The stops, 1 to 7',
     rosa7: '5 · Pink Beach, from the RIB only',
   },
@@ -192,7 +192,7 @@ export const testi = {
     partenze: {
       occhiello: 'Where we leave from',
       titolo: 'La Maddalena boat tours from Palau and Cannigione',
-      lato: 'Three boarding points: La Maddalena, Palau and Cannigione. A dedicated RIB departs from Cannigione.',
+      lato: 'Three boarding points: La Maddalena, Palau and Cannigione. One of our RIBs is based in Cannigione.',
     },
     info: {
       occhiello: 'Useful info',
@@ -259,14 +259,14 @@ export const testi = {
       portoPrincipale: "Our main port. Handy if you're staying on the island.",
       passaggioPalau: 'Departure from Palau',
       partenzaPalau: 'Departure from Palau',
-      palauEsclusiva: 'On private tours you leave from La Maddalena or from Palau: you choose the most convenient port.',
+      palauEsclusiva: 'On private tours you leave from La Maddalena, Palau or Cannigione: you choose the most convenient port.',
       palauGruppo: 'You can also board in Palau: same tours, same prices.',
       comodoPalau: "Handy if you're staying in Gallura",
       daFuori: (ora) => ` or coming from further away, for example from Olbia: with the departure at ${ora} you don't need to get up early and you have time to park`,
       parcheggio: 'Parking',
       parcheggioSegnaposto: 'where to leave the car',
       imbarcoCannigione: 'Boarding in Cannigione',
-      comodoCannigione: "Handy if you're staying in Cannigione, Arzachena or on the Costa Smeralda: a dedicated RIB departs from here.",
+      comodoCannigione: "Handy if you're staying in Cannigione, Arzachena or on the Costa Smeralda: one of our RIBs is based in Cannigione.",
       regoleParco: 'National Park rules',
       testoParco: "We are in the La Maddalena Archipelago National Park. No landing or swimming at the Pink Beach; sand, pebbles and shells stay on the beaches.",
     },
@@ -341,7 +341,7 @@ export const testi = {
     },
     maddalena: {
       titolo: 'La Maddalena · departure port',
-      testo: "This is our departure port: all the RIBs leave from here, except the Cannigione one. Handy if you're staying on the island.",
+      testo: "This is our main port. Handy if you're staying on the island.",
     },
     palau: {
       titolo: 'Palau',
@@ -349,7 +349,7 @@ export const testi = {
       testo: (ora) => `Handy if you're staying in Gallura (Santa Teresa, Porto Pollo, Baja Sardinia) or coming from further away, for example from Olbia: with the departure at ${ora} you don't need to get up early and you have time to park.`,
     },
     cannigione: {
-      testo: 'Handy if you\'re staying in Cannigione, Arzachena or on the Costa Smeralda. A dedicated RIB departs from here for half days, Sunset aperitivo and private tours; the 7 Islands Tour and Corsica leave from La Maddalena or Palau.',
+      testo: 'Handy if you\'re staying in Cannigione, Arzachena or on the Costa Smeralda. One of our RIBs is based here: all our tours leave from Cannigione, at the same prices.',
     },
     molo: 'Pier',
     moloIndirizzo: 'pier and address',

@@ -13,7 +13,7 @@ const { gommone, flotta } = L.sito;
 const posti = (id: string) => gommoni.find((g) => g.id === id)?.posti;
 const uso = (id: string) => {
   const g = gommoni.find((x) => x.id === id);
-  if (g?.imbarchi.includes('cannigione')) return T.usoCannigione;
+  if (g?.base === 'cannigione') return T.usoCannigione;
   return g?.tipo === 'esclusiva' ? T.usoEsclusive : T.usoGruppo;
 };
 const Titolo = titoloLivello;

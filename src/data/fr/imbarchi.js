@@ -1,6 +1,6 @@
 // Francese: pagine dei punti di partenza (Palau, Cannigione). Orari, prezzi e moli dal listino e da sito.js.
 import { cifra } from '../formato.js';
-import { regole } from '../prenotazioni.js';
+import { regole, offerte } from '../prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
@@ -37,7 +37,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'En sortie privatisée (sortie privée et Corse), vous choisissez d\'où partir : La Maddalena ou Palau.',
+    nota: 'En sortie privatisée (sortie privée et Corse), vous choisissez d\'où partir : La Maddalena, Palau ou Cannigione.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -50,15 +50,15 @@ export const pagineImbarco = [
     titoloDomande: 'Excursions depuis Cannigione : les questions',
     titoloRichiesta: 'Excursion depuis Cannigione : choisissez la date',
     briciola: 'Depuis Cannigione',
-    descrizioneSeo: `Excursions en bateau de Cannigione vers l'archipel de La Maddalena : demi-journée, apéritif au coucher du soleil et sortie privatisée avec skipper. Dès ${cifra(prezzoMinimo(daCannigione), 'fr')} €.`,
-    breve: `De Cannigione part un semi-rigide dédié, le ${hondaFlotta?.modello ?? ''} : demi-journée, apéritif au coucher du soleil et sortie privatisée.`,
-    intro: `Excursions en bateau de Cannigione vers l'archipel de La Maddalena, en semi-rigide avec skipper. De Cannigione part un semi-rigide dédié, le ${hondaFlotta?.modello ?? ''} : jusqu'à ${honda?.posti ?? ''} personnes, avec de l'ombre à bord et ${(hondaFlotta?.motori ?? '').replace(/^1 /, 'un ')} qui rejoint l'archipel sans perdre de temps.`,
+    descrizioneSeo: `Excursions en bateau de Cannigione vers l'archipel de La Maddalena : tour des îles, demi-journée, coucher de soleil, Corse et sortie privatisée. Dès ${cifra(prezzoMinimo(daCannigione), 'fr')} €.`,
+    breve: `L'un de nos semi-rigides est basé à Cannigione, le ${hondaFlotta?.modello ?? ''} : tour des îles, demi-journée, coucher de soleil, sortie privatisée et Corse.`,
+    intro: `Excursions en bateau de Cannigione vers l'archipel de La Maddalena, en semi-rigide avec skipper. L'un de nos semi-rigides est basé à Cannigione, le ${hondaFlotta?.modello ?? ''} : jusqu'à ${honda?.posti ?? ''} personnes, avec de l'ombre à bord et ${(hondaFlotta?.motori ?? '').replace(/^1 /, 'un ')} qui rejoint l'archipel sans perdre de temps.`,
     perche: {
       titolo: 'Partir de Cannigione',
       punti: [
+        `Journée entière ${breve(offerte['tour-7-isole'].turni[0].orariImbarco.cannigione)} : le Tour des 7 îles et, en privatisé, la Corse et la sortie privée.`,
         `Demi-journée le matin (${breve(mezzaMattina.orariImbarco.cannigione)}) ou l'après-midi (${breve(mezzaPomeriggio.orariImbarco.cannigione)}).`,
-        'Mêmes prix que les départs de La Maddalena.',
-        "Le Tour des 7 îles (le tour des îles) et l'excursion en Corse ne partent pas de Cannigione : pour ceux-ci, départ de La Maddalena ou de Palau.",
+        'Mêmes excursions et mêmes prix que les départs de La Maddalena.',
         `Rendez-vous ${regole.anticipoRitrovo.cannigione} minutes avant : à ${sito.imbarchi.cannigione.ritrovo} pour les sorties du matin. Nous vous confirmons l'heure exacte par message.`,
       ],
     },

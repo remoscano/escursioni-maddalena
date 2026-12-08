@@ -1,6 +1,6 @@
 // Tedesco: pagine dei punti di partenza (Palau, Cannigione). Orari, prezzi e moli dal listino e da sito.js.
 import { cifra } from '../formato.js';
-import { regole } from '../prenotazioni.js';
+import { regole, offerte } from '../prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
@@ -37,7 +37,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'Bei Privattouren (private Bootstour und Korsika) wählen Sie, wo Sie starten: La Maddalena oder Palau.',
+    nota: 'Bei Privattouren (private Bootstour und Korsika) wählen Sie, wo Sie starten: La Maddalena, Palau oder Cannigione.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -50,15 +50,15 @@ export const pagineImbarco = [
     titoloDomande: 'Ausflüge ab Cannigione: Fragen',
     titoloRichiesta: 'Ausflug ab Cannigione: Datum wählen',
     briciola: 'Ab Cannigione',
-    descrizioneSeo: `Bootsausflüge ab Cannigione in den La-Maddalena-Archipel: Halbtagestour, Aperitif bei Sonnenuntergang und Boot mit Skipper, ab dem Pontile La Sciumara. Ab ${cifra(prezzoMinimo(daCannigione), 'de')} €.`,
-    breve: `Ab Cannigione fährt ein eigenes Boot, die ${hondaFlotta?.modello ?? ''}: Halbtagestour, Aperitif bei Sonnenuntergang und Privattour.`,
-    intro: `Bootsausflüge ab Cannigione in den La-Maddalena-Archipel, im Schlauchboot mit Skipper. Ab Cannigione fährt ein eigenes Boot, die ${hondaFlotta?.modello ?? ''}: bis zu ${honda?.posti ?? ''} Personen, mit Schatten an Bord und ${(hondaFlotta?.motori ?? '').replace(/^1 /, 'einem ').replace('Honda-Motor', 'Honda-Motor')}, der den Archipel ohne Zeitverlust erreicht.`,
+    descrizioneSeo: `Bootsausflüge ab Cannigione in den La-Maddalena-Archipel: Inselrundfahrt, Halbtagestour, Sonnenuntergang, Korsika und Privattour mit Skipper. Ab ${cifra(prezzoMinimo(daCannigione), 'de')} €.`,
+    breve: `Eines unserer Boote liegt in Cannigione, die ${hondaFlotta?.modello ?? ''}: Inselrundfahrt, Halbtagestour, Sonnenuntergang, Privattour und Korsika.`,
+    intro: `Bootsausflüge ab Cannigione in den La-Maddalena-Archipel, im Schlauchboot mit Skipper. Eines unserer Boote liegt in Cannigione, die ${hondaFlotta?.modello ?? ''}: bis zu ${honda?.posti ?? ''} Personen, mit Schatten an Bord und ${(hondaFlotta?.motori ?? '').replace(/^1 /, 'einem ').replace('Honda-Motor', 'Honda-Motor')}, der den Archipel ohne Zeitverlust erreicht.`,
     perche: {
       titolo: 'Ab Cannigione starten',
       punti: [
+        `Ganzer Tag ${breve(offerte['tour-7-isole'].turni[0].orariImbarco.cannigione)}: die 7-Inseln-Tour und, exklusiv, Korsika und die private Bootstour.`,
         `Halbtagestour am Vormittag (${breve(mezzaMattina.orariImbarco.cannigione)}) oder am Nachmittag (${breve(mezzaPomeriggio.orariImbarco.cannigione)}).`,
-        'Dieselben Preise wie bei Abfahrten ab La Maddalena.',
-        'Die 7-Inseln-Tour (Inselrundfahrt) und der Korsika-Ausflug starten nicht in Cannigione: Dafür geht es ab La Maddalena oder Palau los.',
+        'Dieselben Ausflüge und dieselben Preise wie bei Abfahrten ab La Maddalena.',
         `Treffpunkt ${regole.anticipoRitrovo.cannigione} Minuten vorher: um ${sito.imbarchi.cannigione.ritrovo} Uhr bei den Vormittagsausflügen. Die genaue Uhrzeit bestätigen wir Ihnen per Nachricht.`,
       ],
     },

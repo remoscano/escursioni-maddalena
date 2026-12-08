@@ -26,7 +26,7 @@ const prezzoMinimo = (lista) => Math.min(...lista.filter((x) => !x.e.prezzoGommo
 
 const daPalau = escursioniDa('palau');
 const daCannigione = escursioniDa('cannigione');
-const honda = gommoni.find((g) => g.imbarchi.includes('cannigione') && g.imbarchi.length === 1);
+const honda = gommoni.find((g) => g.base === 'cannigione');
 const hondaFlotta = sito.flotta.find((f) => f.id === honda?.id);
 // Partenza da Palau al mattino, dal listino (non scriverlo a mano).
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
@@ -57,7 +57,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'In esclusiva (tour privato e Corsica) scegli tu da dove partire: La Maddalena o Palau.',
+    nota: 'In esclusiva (tour privato e Corsica) scegli tu da dove partire: La Maddalena, Palau o Cannigione.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -70,15 +70,15 @@ export const pagineImbarco = [
     titoloDomande: 'Escursioni da Cannigione: le domande',
     titoloRichiesta: 'Escursione da Cannigione: scegli la data',
     briciola: 'Da Cannigione',
-    descrizioneSeo: `Escursioni in barca da Cannigione all'arcipelago di La Maddalena: mezza giornata, aperitivo al tramonto e gommone con skipper, dal Pontile La Sciumara. Da ${cifra(prezzoMinimo(daCannigione))} €.`,
-    breve: `Da Cannigione parte un gommone tutto suo, l'${hondaFlotta?.modello ?? ''}: mezza giornata, aperitivo al tramonto e tour privato.`,
-    intro: `Escursioni in barca da Cannigione all'arcipelago di La Maddalena, in gommone con skipper. Da Cannigione parte un gommone dedicato, l'${hondaFlotta?.modello ?? ''}: fino a ${honda?.posti ?? ''} persone, con l'ombra a bordo e un motore da ${(hondaFlotta?.motori ?? '').replace(/^1 motore Honda da /, '')} che arriva nell'arcipelago senza perdere tempo.`,
+    descrizioneSeo: `Escursioni in barca da Cannigione all'arcipelago di La Maddalena: giro delle isole, mezza giornata, tramonto, Corsica e tour privato con skipper. Da ${cifra(prezzoMinimo(daCannigione))} €.`,
+    breve: `A Cannigione c'è un nostro gommone, l'${hondaFlotta?.modello ?? ''}: giro delle isole, mezza giornata, tramonto, tour privato e Corsica.`,
+    intro: `Escursioni in barca da Cannigione all'arcipelago di La Maddalena, in gommone con skipper. A Cannigione c'è un nostro gommone, l'${hondaFlotta?.modello ?? ''}: fino a ${honda?.posti ?? ''} persone, con l'ombra a bordo e un motore da ${(hondaFlotta?.motori ?? '').replace(/^1 motore Honda da /, '')} che arriva nell'arcipelago senza perdere tempo.`,
     perche: {
       titolo: 'Partire da Cannigione',
       punti: [
+        `Giornata intera ${breve(offerte['tour-7-isole'].turni[0].orariImbarco.cannigione)}: Tour delle 7 isole e, in esclusiva, Corsica e tour privato.`,
         `Mezza giornata la mattina (${breve(offerte['mezza-giornata'].turni[0].orariImbarco.cannigione)}) o il pomeriggio (${breve(offerte['mezza-giornata'].turni[1].orariImbarco.cannigione)}).`,
-        'Stessi prezzi delle partenze da La Maddalena.',
-        "Da Cannigione non partono il Tour delle 7 isole (il giro delle isole) né l'escursione in Corsica: per queste si parte da La Maddalena o da Palau.",
+        'Stesse escursioni e stessi prezzi delle partenze da La Maddalena.',
         `Ritrovo ${regole.anticipoRitrovo.cannigione} minuti prima: alle ${sito.imbarchi.cannigione.ritrovo} per le uscite del mattino. L'orario esatto te lo confermiamo con un messaggio.`,
       ],
     },

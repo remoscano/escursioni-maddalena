@@ -45,7 +45,7 @@ const flotta = {
   'gruppo-1': { motori: '2 moteurs Suzuki de 200 ch', dotazioni: 'toilettes, T-top', descrizione: "Le semi-rigide de nos sorties en groupe : 8,5 mètres, un grand bain de soleil à l'avant et une banquette en U à l'arrière, où l'on est à l'aise même à douze. L'ombre du T-top et des toilettes à bord." },
   'gruppo-2': { motori: '2 moteurs Mercury de 250 ch', dotazioni: 'toilettes, cabine, T-top', descrizione: "Plus spacieux, avec cabine et toilettes sous le pont : pratique pour se changer tranquillement après la baignade. À l'avant, le bain de soleil ; le T-top fait de l'ombre pendant la navigation." },
   esclusiva: { motori: '2 moteurs Suzuki de 300 ch', dotazioni: 'cabine, toilettes, ombre', descrizione: "Le plus grand de la flotte, plus de 10 mètres, réservé aux sorties privatisées de 6 personnes au maximum : de la place pour tous. Cabine avec lit double, toilettes séparées et un bain de soleil à l'avant où plus de quatre personnes s'allongent." },
-  cannigione: { motori: '1 moteur Honda de 350 ch', dotazioni: 'T-top', descrizione: "Le semi-rigide des départs de Cannigione, avec un moteur Honda de 350 ch : il rejoint l'archipel sans perdre de temps. Jusqu'à 12 personnes, avec de l'ombre à bord." },
+  cannigione: { motori: '1 moteur Honda de 350 ch', dotazioni: 'T-top', descrizione: "Le semi-rigide basé à Cannigione, avec un moteur Honda de 350 ch : il rejoint l'archipel sans perdre de temps. Jusqu'à 12 personnes, avec de l'ombre à bord." },
 };
 
 export const sito = sitoTradotto(testi, flotta);

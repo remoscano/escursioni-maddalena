@@ -110,6 +110,7 @@ s, r = pub('POST', '/api/prenotazione', {'codice': c, 't': t, 'azione': 'annulla
 D2 = '2027-07-08'
 s, r = prenota(pub, escursione='tour-privato', turno='giornata', data=D2, adulti=2); (s2, x), q = paga(pub, r); cp, tp = q['codice'][0], q['t'][0]
 prenota(pub, escursione='tour-privato', turno='giornata', data=D2, adulti=8); s, r = prenota(pub, escursione='tour-privato', turno='giornata', data=D2, adulti=8); paga(pub, r)
+s, r = prenota(pub, escursione='tour-privato', turno='giornata', data=D2, adulti=8); paga(pub, r)  # dall'8 dicembre 2026 anche l'Honda parte da La Maddalena e Palau
 ok(giorno('tour-privato', D2)['stato'] == 'pieno', 'esclusive dell\'8 luglio tutte prese')
 s, r = pub('POST', '/api/lista-attesa', {'escursione': 'tour-privato', 'turno': 'giornata', 'data': D2, 'imbarco': 'maddalena', 'adulti': 2, 'nome': 'Attesa Prova', 'email': 'attesa@example.com', 'accetto': True}); ok(s == 200, 'in lista d\'attesa')
 s, a = adm('GET', '/api/gestione/attesa'); ok(a['attesa'][0]['libero'] is False, 'la gestione vede la richiesta: ancora nessun posto')

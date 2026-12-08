@@ -53,10 +53,10 @@ s, r = adm('POST', '/api/accesso', {'email': 'gestione@prova.it', 'password': 'p
 
 # ---------- 1. obiettivi del business plan già caricati ----------
 s, d = adm('GET', '/api/gestione/conti?anno=2027')
-ok(s == 200 and abs(d['flotta']['obiettivo']['ricavi'] - 466394) <= 2, f'obiettivo ricavi flotta 2027 ≈ 466.394 € ({d["flotta"]["obiettivo"]["ricavi"]})')
-ok(abs(d['flotta']['obiettivo']['ebitda'] - 98669) < 30, f'obiettivo EBITDA flotta ≈ 98.669 € ({d["flotta"]["obiettivo"]["ebitda"]})')
+ok(s == 200 and abs(d['flotta']['obiettivo']['ricavi'] - 510615) <= 2, f'obiettivo ricavi flotta 2027 ≈ 510.615 € ({d["flotta"]["obiettivo"]["ricavi"]})')
+ok(abs(d['flotta']['obiettivo']['ebitda'] - 117327) < 30, f'obiettivo EBITDA flotta ≈ 117.327 € ({d["flotta"]["obiettivo"]["ebitda"]})')
 ok(d['perBarca']['gruppo-1']['obiettivo']['uscite'] == 161 and d['perBarca']['gruppo-1']['obiettivo']['ricaviMese']['8'] == 43251, 'Joker Clubman 28: 161 uscite, agosto 43.251 €')
-ok(d['flotta']['obiettivo']['spese'] == 306691, f'budget spese flotta 306.691 € ({d["flotta"]["obiettivo"]["spese"]})')
+ok(d['flotta']['obiettivo']['spese'] == 325720, f'budget spese flotta 325.720 € ({d["flotta"]["obiettivo"]["spese"]})')
 
 # ---------- 2. accessi: un socio (gestione) e uno skipper ----------
 s, socio = adm('POST', '/api/gestione/utenti', {'azione': 'crea', 'nome': 'Socio Prova', 'email': 'socio@prova.it', 'ruolo': 'gestione'}); ok(s == 200 and socio['password'], 'creato accesso socio')
@@ -127,10 +127,10 @@ ok(abs(fl['ebitda'] - atteso) < 0.02, f'EBITDA flotta calcolato bene ({fl["ebitd
 # ---------- 6. obiettivi modificabili, permessi, cancellazione ----------
 s, r = adm('POST', '/api/gestione/conti', {'anno': 2027, 'barca': 'cannigione', 'ricaviMese': {'7': '30000'}, 'uscite': 130, 'spese': {'carburante': '9000'}}); ok(s == 200, 'obiettivi dell\'Honda 9.50 cambiati')
 s, d = adm('GET', '/api/gestione/conti?anno=2027'); o = d['perBarca']['cannigione']['obiettivo']
-ok(o['ricaviMese']['7'] == 30000 and o['uscite'] == 130 and o['spese_categorie']['carburante'] == 9000 and o['ricaviMese']['8'] == 30670, 'obiettivi salvati, gli altri mesi restano')
+ok(o['ricaviMese']['7'] == 30000 and o['uscite'] == 130 and o['spese_categorie']['carburante'] == 9000 and o['ricaviMese']['8'] == 45640, 'obiettivi salvati, gli altri mesi restano')
 s, r = skc('DELETE', f'/api/conti/movimenti?id={m3["movimento"]["id"]}'); ok(s == 404, 'lo skipper non cancella i movimenti degli altri')
 s, r = skc('DELETE', f'/api/conti/movimenti?id={m1["movimento"]["id"]}'); ok(s == 200, 'lo skipper cancella una sua spesa')
 s, l = adm('GET', '/api/conti/movimenti?anno=2026&tipo=spesa&barca=comune'); ok(s == 200 and len(l['movimenti']) == 1, 'filtri dei movimenti per gommone e tipo')
 s, d = adm('GET', '/api/gestione/conti?anno=1999'); ok(s == 400, 'anno non valido')
-adm('POST', '/api/gestione/conti', {'anno': 2027, 'barca': 'cannigione', 'ricaviMese': {'7': '28275'}, 'uscite': 125, 'spese': {'carburante': '8470'}})  # obiettivi come prima
+adm('POST', '/api/gestione/conti', {'anno': 2027, 'barca': 'cannigione', 'ricaviMese': {'7': '40890'}, 'uscite': 164, 'spese': {'carburante': '15310'}})  # obiettivi come prima
 print('Tutte le prove dei conti sono passate.')

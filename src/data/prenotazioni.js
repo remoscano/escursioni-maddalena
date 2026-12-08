@@ -78,15 +78,22 @@ export const testoRitrovo = (orario, imbarco = 'maddalena') => {
 export const testoChiusuraOnline = `Online puoi prenotare fino alle ${regole.chiusuraOnline.ora} del giorno prima della partenza.`;
 
 // I gommoni. "posti" conta tutte le persone a bordo, bambini compresi.
-// "imbarchi" = da dove parte: chi si imbarca a Cannigione va solo sul gommone di Cannigione, e viceversa.
+// "imbarchi" = da dove può partire. "base" = il porto dove sta di solito: a parità, il sistema sceglie prima i gommoni
+// che stanno in quel porto (a Cannigione l'Honda, a La Maddalena e Palau gli altri).
+// Remo, 8 dicembre 2026: "tutti i mezzi fanno tutto": ogni gommone fa tutte le escursioni e parte da tutti e tre i porti.
 export const gommoni = [
-  { id: 'gruppo-1', nome: 'Joker Clubman 28', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau'] },
-  { id: 'gruppo-2', nome: 'BWA 30', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau'] },
+  { id: 'gruppo-1', nome: 'Joker Clubman 28', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
+  { id: 'gruppo-2', nome: 'BWA 30', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
   // Joker 35: il più grande, ma fa solo esclusive con massimo 6 persone (Remo, 8 novembre 2026).
-  { id: 'esclusiva', nome: 'Joker 35', tipo: 'esclusiva', posti: 6, imbarchi: ['maddalena', 'palau'] },
-  // Honda 9.50: parte da Cannigione e fa mezze giornate, tramonto ed esclusive, come gli altri (Remo, 8 novembre 2026).
-  { id: 'cannigione', nome: 'Honda 9.50', tipo: 'gruppo', posti: 12, imbarchi: ['cannigione'] },
+  { id: 'esclusiva', nome: 'Joker 35', tipo: 'esclusiva', posti: 6, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
+  // Honda 9.50: il gommone che sta a Cannigione; fa tutto, anche da La Maddalena e Palau (Remo, 8 dicembre 2026).
+  { id: 'cannigione', nome: 'Honda 9.50', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'cannigione' },
 ];
+
+// Lato del porto: La Maddalena e Palau stanno sullo stesso giro (nelle uscite di gruppo il gommone parte da tutti e due),
+// Cannigione è più a sud. Un gommone di gruppo non mescola nello stesso turno chi parte da Cannigione con chi parte
+// da La Maddalena o Palau (prenotazioni vecchie senza imbarco = La Maddalena).
+export const latoDi = (imbarco) => (imbarco === 'cannigione' ? 'cannigione' : 'nord');
 
 // Le esclusive possono usare tutti i gommoni: il sistema sceglie il più piccolo che basta,
 // così i gommoni da 12 restano liberi per le uscite di gruppo finché possibile.
@@ -149,15 +156,16 @@ const mezzaEsclusiva = [
 // Giornata intera (Tour delle 7 isole ed esclusive): 10:30 – 18:00, da Palau 11:00 – 17:30.
 // Mezza giornata (3 ore e mezza): 10:30 – 14:00 e 14:30 – 18:00, da Palau 11:00 – 13:30 e 15:00 – 17:30.
 // Nelle uscite di gruppo il gommone passa da tutti e due i porti; in esclusiva si parte da uno solo dei due.
-// Cannigione resta 9:30 – 13:30 e 14:00 – 18:00; il Sunset parte tra le 18:30 e le 19:00.
+// Cannigione resta 9:30 – 13:30 e 14:00 – 18:00, giornata intera (7 isole, Corsica, privato) 9:30 – 17:30; il Sunset parte tra le 18:30 e le 19:00.
+// Da Cannigione si parte da soli: un gommone di gruppo non mescola Cannigione con La Maddalena e Palau (vedi latoDi).
 export const offerte = {
   'tour-7-isole': {
     tipo: 'gruppo',
     minimo: 6,
-    imbarchi: ['maddalena', 'palau'],
+    imbarchi: ['maddalena', 'palau', 'cannigione'],
     turni: [
-      // Rientro a Palau alle 17:30, mezz'ora prima di La Maddalena (Remo, 16 novembre 2026).
-      { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataPersona },
+      // Rientro a Palau alle 17:30, mezz'ora prima di La Maddalena (Remo, 16 novembre 2026). Da Cannigione 9:30 – 17:30 (Remo, 8 dicembre 2026).
+      { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30', cannigione: '9:30 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataPersona },
     ],
   },
   // Corsica: solo in esclusiva, giornata intera con gli orari e i prezzi delle altre giornate in esclusiva.
@@ -165,10 +173,11 @@ export const offerte = {
     tipo: 'esclusiva',
     carburanteEscluso: true,
     documento: true,
-    imbarchi: ['maddalena', 'palau'],
+    imbarchi: ['maddalena', 'palau', 'cannigione'],
     gommoni: tuttiIGommoni,
     turni: [
-      { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataEsclusiva },
+      // Da Cannigione 9:30 – 17:30 (Remo, 8 dicembre 2026).
+      { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30', cannigione: '9:30 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataEsclusiva },
     ],
   },
   // Mezza giornata e tramonto sono due attività diverse, con due pagine (Remo, 11 novembre 2026).
@@ -213,7 +222,7 @@ export const canaliEsterni = [
 ];
 
 export const imbarchiPrenotazione = [
-  // La Maddalena è il porto principale; Palau è un punto di raccolta: il gommone passa a prendere i clienti (Remo, 11 novembre 2026).
+  // Tre imbarchi alla pari, in quest'ordine (Remo, 3 dicembre 2026).
   { id: 'maddalena', nome: 'La Maddalena' },
   { id: 'palau', nome: 'Palau' },
   { id: 'cannigione', nome: 'Cannigione' },
@@ -244,7 +253,11 @@ export function gommoniPer(slug, imbarco = null) {
   if (!o) return [];
   const base = o.gommoni ? gommoni.filter((g) => o.gommoni.includes(g.id)) : gommoni.filter((g) => g.tipo === o.tipo);
   const da = imbarco ? [imbarco] : o.imbarchi;
-  return base.filter((g) => g.imbarchi.some((i) => da.includes(i)));
+  const adatti = base.filter((g) => g.imbarchi.some((i) => da.includes(i)));
+  // Prima i gommoni che stanno dal lato dell'imbarco scelto (ordinamento stabile: per il resto resta l'ordine della flotta).
+  if (!imbarco) return adatti;
+  const vicino = (g) => (latoDi(g.base) === latoDi(imbarco) ? 0 : 1);
+  return [...adatti].sort((a, b) => vicino(a) - vicino(b));
 }
 
 // Riga di listino valida per una data 'AAAA-MM-GG'.

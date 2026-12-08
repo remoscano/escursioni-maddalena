@@ -29,7 +29,6 @@ const v = (valore, etichetta) => (valore === undefined || valore === null || Str
 // Elenco all'italiana ("A, B e C"); negli elenchi si usa il nome breve, se c'è (es. "Sunset").
 const elenco = (n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n.at(-1)}` : n[0] ?? '');
 const nome = (e) => e.nomeBreve ?? e.titolo;
-const nomiDa = (imbarco) => elenco(escursioni.filter((e) => offerte[e.slug]?.imbarchi.includes(imbarco)).map(nome));
 const nomi = (tipo) => elenco(escursioni.filter((e) => offerte[e.slug]?.tipo === tipo).map(nome));
 const postiSunset = offerte.tramonto?.postiMax;
 const minimo = Math.min(...Object.values(offerte).filter((o) => o.tipo === 'gruppo').map((o) => o.minimo));
@@ -71,7 +70,7 @@ export const condizioni = [
     punti: [
       [`Uscite di gruppo (${nomi('gruppo')}): prenoti i posti per le persone del tuo gruppo, a bordo con altri ospiti, fino a ${postiMassimi} persone sul gommone${postiSunset ? ` (${postiSunset} al Sunset)` : ''}.`],
       [`In esclusiva (${nomi('esclusiva')}): il gommone è in esclusiva per il tuo gruppo, fino a ${postiMassimi} persone. In base a quante siete vi assegniamo il gommone da ${piuPiccolo} posti o uno da ${postiMassimi}. Il prezzo è per gommone, non a persona.`],
-      [`Partenza da La Maddalena, Palau o Cannigione. Da Cannigione parte un gommone dedicato, solo per ${nomiDa('cannigione')}.`],
+      ['Partenza da La Maddalena, Palau o Cannigione.'],
       ["Con te c'è sempre lo skipper: non noleggiamo gommoni senza skipper."],
       ['Orari, programma e cosa è compreso sono nella pagina di ogni escursione e nel riepilogo prima di pagare.'],
     ],
@@ -205,7 +204,6 @@ function datiPer(lingua) {
     organizzatore: organizzatore(lingua),
     nomiGruppo: nomiTipo('gruppo'),
     nomiEsclusiva: nomiTipo('esclusiva'),
-    nomiCannigione: elencoIn(escursioni.filter((e) => offerte[e.slug]?.imbarchi.includes('cannigione')).map((e) => nomeIn(e.slug))),
     postiMassimi, postiSunset, piuPiccolo, minimo, bambiniFinoA,
     minutiPerPagare: regole.minutiPerPagare,
     ore: regole.cancellazioneGratisOre,

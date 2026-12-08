@@ -50,7 +50,7 @@ export const testi = {
   boxInfo: {
     treImbarchi: 'Drei Einstiegsorte',
     notaPalau: '',
-    notaCannigione: '(eigenes Boot)',
+    notaCannigione: '',
     moloIndirizzo: 'Anleger und Adresse',
     ritrovo: (minuti) => `Treffpunkt ${minuti} Minuten vor der Abfahrt`,
     allePrefisso: 'um',
@@ -64,7 +64,7 @@ export const testi = {
   },
   soste: { rientro: 'Rückkehr', sosta: 'Stopp' },
   gommone: {
-    usoCannigione: 'Ab Cannigione',
+    usoCannigione: 'Liegt in Cannigione',
     usoEsclusive: 'Nur Privattouren',
     usoGruppo: 'Gruppe und privat',
     foto: 'Ein Schlauchboot vor Anker in türkisfarbenem Wasser, mit Gästen an Bord',
@@ -84,7 +84,7 @@ export const testi = {
     rosaMezza: 'Rosa Strand, nur vom Meer aus',
     partenza: 'Abfahrt in La Maddalena',
     passaggioPalau: 'Abfahrt ab Palau (gepunktet)',
-    cannigione: 'Ab Cannigione fährt das eigene Boot.',
+    cannigione: 'Abfahrt auch ab Cannigione, weiter im Süden.',
     tappe: 'Die Stopps, 1 bis 7',
     rosa7: '5 · Rosa Strand, nur vom Boot aus',
   },
@@ -192,7 +192,7 @@ export const testi = {
     partenze: {
       occhiello: 'Wo es losgeht',
       titolo: 'Bootstouren La Maddalena ab Palau und ab Cannigione',
-      lato: 'Drei Abfahrtsorte: La Maddalena, Palau und Cannigione. Ab Cannigione fährt ein eigenes Boot.',
+      lato: 'Drei Abfahrtsorte: La Maddalena, Palau und Cannigione. Eines unserer Boote liegt in Cannigione.',
     },
     info: {
       occhiello: 'Praktische Infos',
@@ -259,14 +259,14 @@ export const testi = {
       portoPrincipale: 'Unser Haupthafen. Praktisch, wenn Sie auf der Insel wohnen.',
       passaggioPalau: 'Abfahrt ab Palau',
       partenzaPalau: 'Abfahrt in Palau',
-      palauEsclusiva: 'Bei Privattouren starten Sie in La Maddalena oder in Palau: Sie wählen den bequemsten Hafen.',
+      palauEsclusiva: 'Bei Privattouren starten Sie in La Maddalena, in Palau oder in Cannigione: Sie wählen den bequemsten Hafen.',
       palauGruppo: 'Sie können auch in Palau einsteigen: gleiche Ausflüge, gleiche Preise.',
       comodoPalau: 'Praktisch, wenn Sie in der Gallura wohnen',
       daFuori: (ora) => ` oder von weiter her kommen, zum Beispiel aus Olbia: Mit der Abfahrt um ${ora} Uhr müssen Sie nicht früh aufstehen und haben Zeit zum Parken`,
       parcheggio: 'Parken',
       parcheggioSegnaposto: 'wo man das Auto abstellt',
       imbarcoCannigione: 'Einstieg in Cannigione',
-      comodoCannigione: 'Praktisch, wenn Sie in Cannigione, Arzachena oder an der Costa Smeralda wohnen: Von hier fährt ein eigenes Boot.',
+      comodoCannigione: 'Praktisch, wenn Sie in Cannigione, Arzachena oder an der Costa Smeralda wohnen: Eines unserer Boote liegt in Cannigione.',
       regoleParco: 'Regeln des Nationalparks',
       testoParco: 'Wir sind im Nationalpark des La-Maddalena-Archipels. Am Rosa Strand kein Anlanden und kein Baden; Sand, Steine und Muscheln bleiben an den Stränden.',
     },
@@ -341,7 +341,7 @@ export const testi = {
     },
     maddalena: {
       titolo: 'La Maddalena · Abfahrtshafen',
-      testo: 'Das ist unser Abfahrtshafen: Alle Boote starten hier, außer dem in Cannigione. Praktisch, wenn Sie auf der Insel wohnen.',
+      testo: 'Das ist unser Haupthafen. Praktisch, wenn Sie auf der Insel wohnen.',
     },
     palau: {
       titolo: 'Palau',
@@ -349,7 +349,7 @@ export const testi = {
       testo: (ora) => `Praktisch, wenn Sie in der Gallura wohnen (Santa Teresa, Porto Pollo, Baja Sardinia) oder von weiter her kommen, zum Beispiel aus Olbia: Mit der Abfahrt um ${ora} Uhr müssen Sie nicht früh aufstehen und haben Zeit zum Parken.`,
     },
     cannigione: {
-      testo: 'Praktisch, wenn Sie in Cannigione, Arzachena oder an der Costa Smeralda wohnen. Von hier fährt ein eigenes Boot für Halbtagestouren, den Sunset und Privattouren; die 7-Inseln-Tour und Korsika starten in La Maddalena oder Palau.',
+      testo: 'Praktisch, wenn Sie in Cannigione, Arzachena oder an der Costa Smeralda wohnen. Hier liegt eines unserer Boote: Alle Ausflüge starten auch ab Cannigione, zu denselben Preisen.',
     },
     molo: 'Anleger',
     moloIndirizzo: 'Anleger und Adresse',

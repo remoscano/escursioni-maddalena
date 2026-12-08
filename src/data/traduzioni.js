@@ -57,5 +57,5 @@ export function escursioniDaImbarco(escursioni, imbarco, nomiTurni, nomiTurniPri
     });
 }
 export const prezzoMinimo = (lista) => Math.min(...lista.filter((x) => !x.e.prezzoGommone).map((x) => Number(x.e.prezzoAdulti)));
-export const honda = gommoni.find((g) => g.imbarchi.includes('cannigione') && g.imbarchi.length === 1);
+export const honda = gommoni.find((g) => g.base === 'cannigione');
 export const [mezzaMattina, mezzaPomeriggio] = offerte['mezza-giornata'].turni;

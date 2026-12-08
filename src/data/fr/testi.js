@@ -50,7 +50,7 @@ export const testi = {
   boxInfo: {
     treImbarchi: "Trois points d'embarquement",
     notaPalau: '',
-    notaCannigione: '(semi-rigide dédié)',
+    notaCannigione: '',
     moloIndirizzo: 'quai et adresse',
     ritrovo: (minuti) => `rendez-vous ${minuti} minutes avant le départ`,
     allePrefisso: 'à',
@@ -64,7 +64,7 @@ export const testi = {
   },
   soste: { rientro: 'Retour', sosta: 'Escale' },
   gommone: {
-    usoCannigione: 'Depuis Cannigione',
+    usoCannigione: 'Basé à Cannigione',
     usoEsclusive: 'Sorties privatisées uniquement',
     usoGruppo: 'Groupe et privatisé',
     foto: 'Un semi-rigide au mouillage dans une eau turquoise, avec les passagers à bord',
@@ -84,7 +84,7 @@ export const testi = {
     rosaMezza: 'Plage Rose, seulement depuis la mer',
     partenza: 'Départ de La Maddalena',
     passaggioPalau: 'Départ de Palau (pointillés)',
-    cannigione: 'De Cannigione part le semi-rigide dédié.',
+    cannigione: 'On part aussi de Cannigione, plus au sud.',
     tappe: 'Les escales, de 1 à 7',
     rosa7: '5 · Plage Rose, seulement depuis le semi-rigide',
   },
@@ -192,7 +192,7 @@ export const testi = {
     partenze: {
       occhiello: "D'où partir",
       titolo: 'Excursions La Maddalena depuis Palau et depuis Cannigione',
-      lato: 'Trois points d\'embarquement : La Maddalena, Palau et Cannigione. De Cannigione part un semi-rigide dédié.',
+      lato: 'Trois points d\'embarquement : La Maddalena, Palau et Cannigione. L\'un de nos semi-rigides est basé à Cannigione.',
     },
     info: {
       occhiello: 'Infos pratiques',
@@ -259,14 +259,14 @@ export const testi = {
       portoPrincipale: "Notre port principal. Pratique si vous logez sur l'île.",
       passaggioPalau: 'Départ de Palau',
       partenzaPalau: 'Départ de Palau',
-      palauEsclusiva: 'En sortie privatisée, vous partez de La Maddalena ou de Palau : vous choisissez le port le plus pratique.',
+      palauEsclusiva: 'En sortie privatisée, vous partez de La Maddalena, de Palau ou de Cannigione : vous choisissez le port le plus pratique.',
       palauGruppo: 'Vous pouvez aussi embarquer à Palau : mêmes excursions, mêmes prix.',
       comodoPalau: 'Pratique si vous logez en Gallura',
       daFuori: (ora) => ` ou venez de plus loin, par exemple d'Olbia : avec le départ à ${ora}, pas besoin de vous lever tôt et vous avez le temps de vous garer`,
       parcheggio: 'Parking',
       parcheggioSegnaposto: 'où laisser la voiture',
       imbarcoCannigione: 'Embarquement à Cannigione',
-      comodoCannigione: "Pratique si vous logez à Cannigione, Arzachena ou sur la Costa Smeralda : d'ici part un semi-rigide dédié.",
+      comodoCannigione: "Pratique si vous logez à Cannigione, Arzachena ou sur la Costa Smeralda : l'un de nos semi-rigides est basé à Cannigione.",
       regoleParco: 'Règles du Parc',
       testoParco: "Nous sommes dans le Parc national de l'archipel de La Maddalena. À la Plage Rose, ni débarquement ni baignade ; le sable, les galets et les coquillages restent sur les plages.",
     },
@@ -341,7 +341,7 @@ export const testi = {
     },
     maddalena: {
       titolo: 'La Maddalena · port de départ',
-      testo: "C'est notre port de départ : tous les semi-rigides partent d'ici, sauf celui de Cannigione. Pratique si vous logez sur l'île.",
+      testo: "C'est notre port principal. Pratique si vous logez sur l'île.",
     },
     palau: {
       titolo: 'Palau',
@@ -349,7 +349,7 @@ export const testi = {
       testo: (ora) => `Pratique si vous logez en Gallura (Santa Teresa, Porto Pollo, Baja Sardinia) ou venez de plus loin, par exemple d'Olbia : avec le départ à ${ora}, pas besoin de vous lever tôt et vous avez le temps de vous garer.`,
     },
     cannigione: {
-      testo: "Pratique si vous logez à Cannigione, Arzachena ou sur la Costa Smeralda. D'ici part un semi-rigide dédié pour les demi-journées, le Sunset et les sorties privatisées ; le Tour des 7 îles et la Corse partent de La Maddalena ou de Palau.",
+      testo: "Pratique si vous logez à Cannigione, Arzachena ou sur la Costa Smeralda. L'un de nos semi-rigides est basé ici : toutes nos excursions partent de Cannigione, aux mêmes prix.",
     },
     molo: 'Quai',
     moloIndirizzo: 'quai et adresse',
