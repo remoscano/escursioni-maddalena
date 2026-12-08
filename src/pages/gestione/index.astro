@@ -51,6 +51,7 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
         </div>
         <div class="schede-area" role="tablist" aria-label="Sezioni">
           <button role="tab" type="button" data-scheda="giorno" aria-selected="true">Giornata</button>
+          <button role="tab" type="button" data-scheda="conti" aria-selected="false">Conti e obiettivi</button>
           <button role="tab" type="button" data-scheda="nuova" aria-selected="false">Inserisci prenotazione</button>
           <button role="tab" type="button" data-scheda="elenco" aria-selected="false">Prenotazioni</button>
           <button role="tab" type="button" data-scheda="attesa" aria-selected="false">Lista d'attesa</button>
@@ -177,6 +178,56 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
             <div class="azioni-riga"><button class="btn btn--scuro btn--piccolo" type="submit">Aggiorna</button><button class="btn btn--bordo btn--piccolo" type="button" data-excel-spese>Scarica Excel delle spese</button></div>
           </form>
           <div data-spese style="margin-top:20px"></div>
+        </div>
+
+        <!-- Conti e obiettivi (8 dicembre 2026) -->
+        <div role="tabpanel" data-pannello="conti" hidden>
+          <form class="area-scheda non-stampare" data-filtri-conti>
+            <p class="testo-2">Obiettivi del business plan contro quello che succede davvero. Le entrate delle prenotazioni e le spese di bordo degli skipper entrano da sole; qui sotto si aggiunge il resto, anche fotografando scontrini e fatture. Importi IVA inclusa.</p>
+            <div class="riga-campi">
+              <div class="campo"><label for="ct-anno">Stagione</label><select id="ct-anno" name="anno"></select></div>
+              <div class="campo"><label for="ct-vista">Vista</label><select id="ct-vista" name="vista" data-barche-conti-vista></select></div>
+            </div>
+            <div class="azioni-riga"><button class="btn btn--scuro btn--piccolo" type="submit">Aggiorna</button><button class="btn btn--bordo btn--piccolo" type="button" data-excel-conti>Scarica Excel dei conti</button></div>
+          </form>
+          <div data-conti style="margin-top:20px"></div>
+
+          <div class="area-scheda non-stampare" style="margin-top:20px">
+            <h2>Scrivi un'entrata o una spesa</h2>
+            <form class="riga-campi" data-modulo-movimento novalidate>
+              <div class="campo intero-riga"><label for="mv-file">Scontrino o fattura (foto o PDF, facoltativo)</label><input id="mv-file" name="file" type="file" accept="image/*,application/pdf" data-file-movimento /></div>
+              <p class="testo-2 intero-riga" data-esito-lettura aria-live="polite"></p>
+              <div class="campo"><label for="mv-tipo">Tipo</label><select id="mv-tipo" name="tipo"><option value="spesa">Spesa</option><option value="entrata">Entrata</option></select></div>
+              <div class="campo"><label for="mv-data">Data</label><input id="mv-data" name="data" type="date" required /></div>
+              <div class="campo"><label for="mv-barca">Gommone</label><select id="mv-barca" name="barca" data-barche-conti></select></div>
+              <div class="campo"><label for="mv-cat">Categoria</label><select id="mv-cat" name="categoria"></select></div>
+              <div class="campo"><label for="mv-importo">Importo IVA inclusa (€)</label><input id="mv-importo" name="importo" inputmode="decimal" required /></div>
+              <div class="campo"><label for="mv-iva">Aliquota IVA</label><select id="mv-iva" name="aliquota_iva"></select></div>
+              <div class="campo"><label for="mv-fornitore">Fornitore o cliente</label><input id="mv-fornitore" name="fornitore" maxlength="120" /></div>
+              <div class="campo"><label for="mv-descr">Descrizione</label><input id="mv-descr" name="descrizione" maxlength="300" /></div>
+              <label class="spunta-riga" data-riga-detraibile><input type="checkbox" name="iva_detraibile" checked /> IVA detraibile (c'è fattura)</label>
+              <input type="hidden" name="documento_id" />
+              <input type="hidden" name="nel_rendiconto" />
+              <input type="hidden" name="id" />
+              <div class="azioni-riga intero-riga"><button class="btn btn--wa btn--piccolo" type="submit" data-salva-movimento>Salva</button><button class="btn btn--bordo btn--piccolo" type="reset">Svuota</button></div>
+              <p class="messaggio-ok intero-riga" data-ok-movimento hidden></p>
+            </form>
+          </div>
+
+          <div class="area-scheda" style="margin-top:20px">
+            <h2>Entrate e spese scritte a mano</h2>
+            <div data-movimenti></div>
+          </div>
+
+          <details class="area-scheda non-stampare" style="margin-top:20px" data-box-obiettivi>
+            <summary><h2 style="display:inline">Obiettivi</h2> <span class="testo-2">(si cambiano qui, gommone per gommone)</span></summary>
+            <form class="pila" style="gap:14px;margin-top:14px" data-modulo-obiettivi novalidate>
+              <div class="riga-campi"><div class="campo"><label for="ob-barca">Gommone</label><select id="ob-barca" name="barca" data-barche-conti></select></div></div>
+              <div data-campi-obiettivi></div>
+              <div class="azioni-riga"><button class="btn btn--wa btn--piccolo" type="submit">Salva gli obiettivi</button></div>
+              <p class="messaggio-ok" data-ok-obiettivi hidden>Obiettivi salvati.</p>
+            </form>
+          </details>
         </div>
 
         <!-- Offerte: promozioni, codici sconto, buoni regalo, extra -->
@@ -308,15 +359,16 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
             <button class="btn btn--wa" type="submit">Salva</button>
           </form>
           <div class="area-scheda" style="margin-top:20px">
-            <h2>Accessi skipper</h2>
-            <p class="testo-2">Lo skipper entra da <strong data-indirizzo-imbarco></strong>: vede solo le uscite di oggi, segna chi sale a bordo (anche inquadrando il QR del biglietto) e scrive le spese di bordo di ogni giornata. Dal telefono si installa come un'app: nel browser, "Aggiungi a schermata Home".</p>
+            <h2>Accessi</h2>
+            <p class="testo-2"><strong>Skipper:</strong> entra da <strong data-indirizzo-imbarco></strong>, vede solo le uscite di oggi, segna chi sale a bordo (anche inquadrando il QR del biglietto), scrive le spese di bordo e fotografa scontrini e fatture. Dal telefono si installa come un'app: nel browser, "Aggiungi a schermata Home".<br><strong>Socio o commerciale:</strong> entra da questa pagina e vede tutta la gestione, conti compresi.</p>
             <form class="riga-campi" data-modulo-skipper novalidate>
               <div class="campo"><label for="sk-nome">Nome</label><input id="sk-nome" name="nome" maxlength="100" required /></div>
               <div class="campo"><label for="sk-email">Email (per l'accesso)</label><input id="sk-email" name="email" type="email" maxlength="160" required /></div>
+              <div class="campo"><label for="sk-ruolo">Tipo di accesso</label><select id="sk-ruolo" name="ruolo"><option value="skipper">Skipper (app di bordo)</option><option value="gestione">Socio o commerciale (gestione)</option></select></div>
               <button class="btn btn--wa btn--piccolo" type="submit">Crea accesso</button>
             </form>
             <div data-esito-skipper></div>
-            <div class="tabella-box"><table class="tabella"><thead><tr><th>Skipper</th><th>Ultimo accesso</th><th></th></tr></thead><tbody data-skipper></tbody></table></div>
+            <div class="tabella-box"><table class="tabella"><thead><tr><th>Persona</th><th>Accesso</th><th>Ultimo accesso</th><th></th></tr></thead><tbody data-skipper></tbody></table></div>
           </div>
           <div class="area-scheda" style="margin-top:20px">
             <h2>Email automatiche</h2>
@@ -339,6 +391,7 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
   import { api, ErroreApi, h, euro, dataBreve, dataLunga, oggiRoma, aggiungiGiorni, persone } from '../../scripts/comune';
   import { svgQr, pngQr } from '../../scripts/qr';
   import { scaricaXlsx } from '../../scripts/xlsx';
+  import { avviaConti } from '../../scripts/conti';
 
   // Installabile sul telefono come un'app.
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/gestione/sw.js', { scope: '/gestione/' }).catch(() => {});
@@ -420,7 +473,7 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
     document.querySelectorAll<HTMLElement>('[data-pannello]').forEach((p) => (p.hidden = p.dataset.pannello !== b.dataset.scheda));
     pulisciErrore();
     ({ giorno: caricaGiorno, nuova: () => {}, elenco: caricaElenco, strutture: caricaStrutture, provvigioni: caricaProvvigioni, account: caricaSkipper,
-       attesa: caricaAttesa, statistiche: caricaStatistiche, spese: caricaSpeseGestione, offerte: caricaOfferte, volantini: caricaVolantini } as Record<string, () => void>)[b.dataset.scheda!]();
+       attesa: caricaAttesa, statistiche: caricaStatistiche, spese: caricaSpeseGestione, offerte: caricaOfferte, volantini: caricaVolantini, conti: conti.carica } as Record<string, () => void>)[b.dataset.scheda!]();
   }));
 
   // ---------- Giornata ----------
@@ -1114,19 +1167,23 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
     $('[data-indirizzo-imbarco]').textContent = `${location.host}/imbarco/`;
     try {
       const d = await api('/api/gestione/utenti');
-      $('[data-skipper]').innerHTML = d.skipper.length ? d.skipper.map((u: any) => `<tr><td><strong>${h(u.nome)}</strong><br><span class="testo-2">${h(u.email)}${u.attivo ? '' : ' · disattivato'}</span></td>
+      const tutti = [...(d.gestione || []), ...d.skipper];
+      $('[data-skipper]').innerHTML = tutti.length ? tutti.map((u: any) => `<tr><td><strong>${h(u.nome)}</strong><br><span class="testo-2">${h(u.email)}${u.attivo ? '' : ' · disattivato'}</span></td>
+        <td>${u.ruolo === 'gestione' ? 'Gestione' : 'Skipper'}</td>
         <td>${u.ultimo_accesso ? h(new Date(u.ultimo_accesso).toLocaleString('it-IT')) : 'mai'}</td>
-        <td><div class="azioni-riga"><button class="btn btn--bordo btn--piccolo" type="button" data-sk="${u.attivo ? 'disattiva' : 'attiva'}" data-id="${u.id}">${u.attivo ? 'Disattiva' : 'Riattiva'}</button><button class="btn btn--bordo btn--piccolo" type="button" data-sk="nuova-password" data-id="${u.id}">Nuova password</button></div><div data-sk-pw="${u.id}"></div></td></tr>`).join('')
-        : '<tr><td class="vuota" colspan="3">Nessuno skipper ancora.</td></tr>';
+        <td>${u.io ? '<span class="testo-2">Sei tu</span>' : `<div class="azioni-riga"><button class="btn btn--bordo btn--piccolo" type="button" data-sk="${u.attivo ? 'disattiva' : 'attiva'}" data-id="${u.id}">${u.attivo ? 'Disattiva' : 'Riattiva'}</button><button class="btn btn--bordo btn--piccolo" type="button" data-sk="nuova-password" data-id="${u.id}" data-ruolo="${u.ruolo}">Nuova password</button></div><div data-sk-pw="${u.id}"></div>`}</td></tr>`).join('')
+        : '<tr><td class="vuota" colspan="4">Nessun accesso ancora.</td></tr>';
     } catch (e) { errore(e); }
   }
-  const messaggioSkipper = (email: string, password: string) => `Ciao! Ecco il tuo accesso per l'imbarco di Escursioni La Maddalena.\nIndirizzo: ${location.origin}/imbarco/ (dal telefono puoi aggiungerlo alla schermata Home)\nEmail: ${email}\nPassword provvisoria: ${password} (al primo accesso ne scegli una tua)`;
+  const messaggioSkipper = (email: string, password: string, ruolo = 'skipper') => ruolo === 'gestione'
+    ? `Ciao! Ecco il tuo accesso alla gestione di Escursioni La Maddalena.\nIndirizzo: ${location.origin}/gestione/ (dal telefono puoi aggiungerlo alla schermata Home)\nEmail: ${email}\nPassword provvisoria: ${password} (al primo accesso ne scegli una tua)`
+    : `Ciao! Ecco il tuo accesso per l'imbarco di Escursioni La Maddalena.\nIndirizzo: ${location.origin}/imbarco/ (dal telefono puoi aggiungerlo alla schermata Home)\nEmail: ${email}\nPassword provvisoria: ${password} (al primo accesso ne scegli una tua)`;
   $('[data-skipper]').addEventListener('click', async (ev) => {
     const b = (ev.target as Element).closest<HTMLElement>('[data-sk]');
     if (!b) return;
     try {
       const r = await api('/api/gestione/utenti', { corpo: { azione: b.dataset.sk, id: Number(b.dataset.id) } });
-      if (b.dataset.sk === 'nuova-password') { document.querySelector(`[data-sk-pw="${b.dataset.id}"]`)!.innerHTML = `<textarea rows="4" readonly>${h(messaggioSkipper(r.email, r.password))}</textarea>`; return; }
+      if (b.dataset.sk === 'nuova-password') { document.querySelector(`[data-sk-pw="${b.dataset.id}"]`)!.innerHTML = `<textarea rows="4" readonly>${h(messaggioSkipper(r.email, r.password, b.dataset.ruolo))}</textarea>`; return; }
       caricaSkipper();
     } catch (e) { errore(e); }
   });
@@ -1134,8 +1191,9 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
     ev.preventDefault(); pulisciErrore();
     const f = ev.target as HTMLFormElement;
     try {
-      const r = await api('/api/gestione/utenti', { corpo: { azione: 'crea', nome: f.nome.value, email: f.email.value } });
-      $('[data-esito-skipper]').innerHTML = `<div class="messaggio-ok">Accesso creato. Manda questi dati allo skipper (la password non sarà più visibile):</div><textarea rows="4" readonly>${h(messaggioSkipper(r.email, r.password))}</textarea>`;
+      const ruolo = f.ruolo.value;
+      const r = await api('/api/gestione/utenti', { corpo: { azione: 'crea', nome: f.nome.value, email: f.email.value, ruolo } });
+      $('[data-esito-skipper]').innerHTML = `<div class="messaggio-ok">Accesso creato. Manda questi dati alla persona (la password non sarà più visibile):</div><textarea rows="4" readonly>${h(messaggioSkipper(r.email, r.password, ruolo))}</textarea>`;
       f.reset(); caricaSkipper();
     } catch (e) { errore(e); }
   });
@@ -1150,5 +1208,6 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
   });
 
 
+  const conti = avviaConti({ errore, pulisciErrore });
   avvio();
 </script>

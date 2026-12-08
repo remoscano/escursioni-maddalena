@@ -9,6 +9,10 @@ compatibility_date = "2026-10-01"
 PAGAMENTI_PROVA = "0"
 PAYPAL_AMBIENTE = "live"
 
+# Lettura automatica di scontrini e fatture nella scheda Conti (Cloudflare Workers AI, 8 dicembre 2026).
+[ai]
+binding = "AI"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "escursioni-prenotazioni"
@@ -19,6 +23,9 @@ migrations_dir = "migrations"
 [env.preview.vars]
 PAGAMENTI_PROVA = "1"
 PAYPAL_AMBIENTE = "sandbox"
+
+[env.preview.ai]
+binding = "AI"
 
 [[env.preview.d1_databases]]
 binding = "DB"

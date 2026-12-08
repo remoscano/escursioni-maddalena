@@ -49,6 +49,7 @@ import '../../styles/area.css';
         <div class="schede-area" role="tablist" aria-label="Sezioni" style="margin-bottom:16px">
           <button role="tab" type="button" data-vista-btn="imbarco" aria-selected="true">Imbarco</button>
           <button role="tab" type="button" data-vista-btn="spese" aria-selected="false">Spese <span class="bollino" data-bollino hidden></span></button>
+          <button role="tab" type="button" data-vista-btn="scontrini" aria-selected="false">Scontrini</button>
         </div>
         <div class="avviso-spese" data-avviso-spese hidden></div>
         <div data-vista="imbarco">
@@ -76,6 +77,29 @@ import '../../styles/area.css';
             <ul class="cal__legenda"><li><span class="cal__punto cal__punto--fatto"></span>Spese scritte</li><li><span class="cal__punto cal__punto--manca"></span>Da compilare</li><li><span class="cal__punto"></span>Tocca un giorno per scrivere</li></ul>
           </div>
           <div class="area-scheda" data-giorno-spese hidden></div>
+        </div>
+        <div data-vista="scontrini" hidden>
+          <div class="area-scheda">
+            <h2>Fotografa uno scontrino o una fattura</h2>
+            <p class="testo-2">Scatta la foto: data, importo e negozio si compilano da soli. Controlla e salva. Le spese di carburante e bevande del giorno scrivile anche nella scheda Spese, come sempre.</p>
+            <form class="modulo-spese" data-modulo-scontrino novalidate>
+              <div class="campo intero"><label for="sc-file">Foto o PDF</label><input id="sc-file" name="file" type="file" accept="image/*,application/pdf" capture="environment" /></div>
+              <p class="testo-2 intero" data-esito-scontrino aria-live="polite"></p>
+              <div class="campo"><label for="sc-data">Data</label><input id="sc-data" name="data" type="date" /></div>
+              <div class="campo"><label for="sc-barca">Gommone</label><select id="sc-barca" name="barca"></select></div>
+              <div class="campo"><label for="sc-cat">Categoria</label><select id="sc-cat" name="categoria"></select></div>
+              <div class="campo"><label for="sc-importo">Importo (€)</label><input id="sc-importo" name="importo" inputmode="decimal" /></div>
+              <div class="campo"><label for="sc-iva">IVA</label><select id="sc-iva" name="aliquota_iva"></select></div>
+              <div class="campo"><label for="sc-forn">Negozio o fornitore</label><input id="sc-forn" name="fornitore" maxlength="120" /></div>
+              <div class="campo intero"><label for="sc-descr">Cosa hai comprato</label><input id="sc-descr" name="descrizione" maxlength="300" /></div>
+              <label class="spunta-riga intero" data-riga-rendiconto><input type="checkbox" name="nel_rendiconto" checked /> L'ho già scritta (o la scrivo) nelle Spese del giorno</label>
+              <input type="hidden" name="documento_id" />
+              <p class="avviso intero" data-errore-scontrino hidden role="alert"></p>
+              <p class="messaggio-ok intero" data-ok-scontrino hidden></p>
+              <div class="azioni-riga intero"><button type="submit" class="btn btn--wa btn--grande">Salva</button></div>
+            </form>
+          </div>
+          <div class="area-scheda" data-miei-scontrini></div>
         </div>
       </div>
     </div>
@@ -120,6 +144,7 @@ import '../../styles/area.css';
   .modulo-spese .intero { grid-column: 1 / -1; }
   .modulo-spese fieldset { grid-column: 1 / -1; border: 1px solid var(--bordo); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 12px; margin: 0; }
   .modulo-spese legend { font-weight: 800; padding: 0 6px; }
+  .modulo-spese .spunta-riga input { width: 20px; min-height: 0; flex: none; padding: 0; }
   .modulo-spese input, .modulo-spese select, .modulo-spese textarea { width: 100%; min-height: 48px; border: 1.5px solid var(--bordo-campo); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 17px; color: var(--mare); background: #fff; }
   .rendiconto { border: 1px solid var(--bordo); border-radius: 14px; padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; }
   .rendiconto p { font-size: 15px; line-height: 1.5; }
@@ -128,6 +153,8 @@ import '../../styles/area.css';
 
 <script>
   import { api, ErroreApi, h, euro, dataLunga, oggiRoma } from '../../scripts/comune';
+  import { caricaScontrino, riempiDaLettura } from '../../scripts/scontrino';
+  import { categorieSpesa, aliquoteIva, ivaDetraibile } from '../../data/conti.js';
   const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const schermi = document.querySelectorAll<HTMLElement>('[data-schermo]');
   const mostra = (nome: string) => schermi.forEach((s) => (s.hidden = s.dataset.schermo !== nome));
@@ -174,6 +201,7 @@ import '../../styles/area.css';
     const codice = new URLSearchParams(location.search).get('codice');
     if (codice) cerca(codice);
     else if (location.hash === '#spese') apriVista('spese');
+    else if (location.hash === '#scontrini') apriVista('scontrini');
   }
 
   // ---------- Uscite di oggi ----------
@@ -276,6 +304,7 @@ import '../../styles/area.css';
     document.querySelectorAll<HTMLElement>('[data-vista]').forEach((v) => (v.hidden = v.dataset.vista !== nome));
     document.querySelectorAll<HTMLElement>('[data-vista-btn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.vistaBtn === nome)));
     if (nome === 'spese') { history.replaceState(null, '', '#spese'); caricaSpese(); }
+    else if (nome === 'scontrini') { history.replaceState(null, '', '#scontrini'); preparaScontrini(); }
     else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
   document.querySelectorAll<HTMLElement>('[data-vista-btn]').forEach((b) => b.addEventListener('click', () => apriVista(b.dataset.vistaBtn!)));
@@ -402,6 +431,77 @@ import '../../styles/area.css';
       try { await api(`/api/spese?id=${canc.dataset.cancella}`, { metodo: 'DELETE', corpo: {} }); await caricaSpese(); apriGiorno(sp.giorno); }
       catch (e) { errore(e); }
     }
+  });
+
+  // ---------- Scontrini e fatture (8 dicembre 2026) ----------
+  // Carburante e bevande sono già nel rendiconto del giorno: lo scontrino si archivia senza contarlo due volte.
+  const NEL_RENDICONTO = ['carburante', 'bevande'];
+  const sc = $<HTMLFormElement>('[data-modulo-scontrino]');
+  let scontriniPronti = false;
+  async function preparaScontrini() {
+    if (!scontriniPronti) {
+      const gommoni = sp.dati?.gommoni || (await api(`/api/spese?mese=${oggi.slice(0, 7)}`)).gommoni;
+      sc.barca.innerHTML = gommoni.map((g: any) => `<option value="${h(g.id)}">${h(g.nome)}</option>`).join('');
+      sc.categoria.innerHTML = categorieSpesa.filter((c) => !['comandanti', 'commissioni', 'ufficio'].includes(c.id)).map((c) => `<option value="${h(c.id)}">${h(c.nome)}</option>`).join('');
+      sc.aliquota_iva.innerHTML = aliquoteIva.map((a) => `<option value="${a}">${a}%</option>`).join('');
+      sc.data.value = oggi;
+      sc.categoria.value = 'carburante';
+      aggiornaRendiconto();
+      scontriniPronti = true;
+    }
+    caricaMieiScontrini();
+  }
+  function aggiornaRendiconto() {
+    const dentro = NEL_RENDICONTO.includes(sc.categoria.value);
+    $('[data-riga-rendiconto]').hidden = !dentro;
+    (sc.elements.namedItem('nel_rendiconto') as HTMLInputElement).checked = dentro;
+  }
+  sc.categoria.addEventListener('change', aggiornaRendiconto);
+  async function caricaMieiScontrini() {
+    try {
+      const d = await api(`/api/conti/movimenti`);
+      const nomeCat = (id: string) => categorieSpesa.find((c) => c.id === id)?.nome ?? id;
+      $('[data-miei-scontrini]').innerHTML = `<h2>I tuoi ultimi 30 giorni</h2>${d.movimenti.length ? d.movimenti.map((m: any) => `<div class="rendiconto"><p><strong>${h(dataLunga(m.data))}</strong> · ${h(m.gommone)}<br>${h(nomeCat(m.categoria))} · ${euro(m.importo)}${m.fornitore ? ` · ${h(m.fornitore)}` : ''}${m.descrizione ? `<br><span class="testo-2">${h(m.descrizione)}</span>` : ''}</p>
+        <div class="azioni-riga">${m.documentoId ? `<a class="btn btn--bordo btn--piccolo" href="/api/conti/documenti?id=${m.documentoId}" target="_blank" rel="noopener">Vedi</a>` : ''}<button type="button" class="btn btn--avviso btn--piccolo" data-cancella-scontrino="${m.id}">Cancella</button></div></div>`).join('') : '<p class="testo-2">Nessuno scontrino ancora.</p>'}`;
+    } catch (e) { errore(e); }
+  }
+  $('[data-miei-scontrini]').addEventListener('click', async (ev) => {
+    const b = (ev.target as Element).closest<HTMLElement>('[data-cancella-scontrino]');
+    if (!b || !window.confirm('Cancellare questo scontrino?')) return;
+    try { await api(`/api/conti/movimenti?id=${b.dataset.cancellaScontrino}`, { metodo: 'DELETE', corpo: {} }); caricaMieiScontrini(); } catch (e) { errore(e); }
+  });
+  sc.file.addEventListener('change', async () => {
+    const file = sc.file.files?.[0];
+    const esito = $('[data-esito-scontrino]');
+    if (!file) return;
+    esito.textContent = 'Carico e leggo lo scontrino…';
+    try {
+      const r = await caricaScontrino(file);
+      (sc.elements.namedItem('documento_id') as HTMLInputElement).value = String(r.documento.id);
+      const fatti = riempiDaLettura(sc, r.lettura);
+      aggiornaRendiconto();
+      esito.textContent = fatti.length ? `Letto: ${fatti.join(', ')}. Controlla e salva.` : (r.messaggio || 'Scontrino caricato: compila i campi.');
+    } catch (e) { esito.textContent = (e as Error).message; sc.file.value = ''; }
+  });
+  sc.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = $('[data-errore-scontrino]'), ok = $('[data-ok-scontrino]');
+    err.hidden = true; ok.hidden = true;
+    const v = (n: string) => (sc.elements.namedItem(n) as HTMLInputElement).value;
+    if (!v('documento_id')) { err.textContent = 'Fotografa prima lo scontrino o la fattura.'; err.hidden = false; return; }
+    try {
+      await api('/api/conti/movimenti', { corpo: {
+        tipo: 'spesa', data: v('data'), barca: v('barca'), categoria: v('categoria'), importo: v('importo'), aliquota_iva: Number(v('aliquota_iva')),
+        iva_detraibile: ivaDetraibile(v('categoria')), fornitore: v('fornitore'), descrizione: v('descrizione'), documento_id: Number(v('documento_id')),
+        nel_rendiconto: (sc.elements.namedItem('nel_rendiconto') as HTMLInputElement).checked && NEL_RENDICONTO.includes(v('categoria')),
+      } });
+      const barca = v('barca');
+      sc.reset(); sc.data.value = oggi; sc.barca.value = barca; sc.categoria.value = 'carburante'; aggiornaRendiconto();
+      (sc.elements.namedItem('documento_id') as HTMLInputElement).value = '';
+      $('[data-esito-scontrino]').textContent = '';
+      ok.textContent = 'Scontrino salvato.'; ok.hidden = false;
+      caricaMieiScontrini();
+    } catch (e) { err.textContent = (e as Error).message; err.hidden = false; }
   });
 
   avvio();

@@ -16,6 +16,7 @@ python3 prove/prova_gestione.py    # gestione, maltempo, strutture, provvigioni
 python3 prove/prova_ui.py          # dal browser (Playwright), 1440 e 390 px
 python3 prove/prova_nuove.py       # rinvio e rimborsi, link di pagamento, sconti, buoni, extra, lista d'attesa, volantini, skipper, email, statistiche
 python3 prove/prova_ui_nuove.py    # le stesse funzioni dal browser, 1440 e 390 px (serve openpyxl per controllare l'Excel)
+python3 prove/prova_conti.py      # conti e obiettivi: dashboard, entrate automatiche, spese di bordo, scontrini (anche dagli skipper), accessi dei soci, permessi
 python3 prove/prova_recesso.py     # recesso online dai buoni regalo (art. 54-bis Codice del consumo), API e pagina a 1440 e 390 px
 
 python3 prove/prova_prenota_lingue.py  # prenotazione completa in inglese, spagnolo, francese, tedesco (1440 e 390 px), email nella lingua del cliente, link di pagamento, condizioni, buono regalo e recesso
@@ -31,4 +32,4 @@ python3 prove/prova_accessibilita.py
 ```
 
 Le prove usano date della stagione 2027 e vanno lanciate su un database locale vuoto (tranne l'accesso di gestione):
-`npx wrangler d1 execute DB --local --command "DELETE FROM rendiconti; DELETE FROM promemoria_spese; DELETE FROM prenotazioni_extra; DELETE FROM prenotazioni; DELETE FROM blocchi; DELETE FROM liquidazioni; DELETE FROM utenti WHERE ruolo='partner'; DELETE FROM partner; DELETE FROM tentativi_accesso; DELETE FROM sessioni; DELETE FROM extra; DELETE FROM regole_prezzo; DELETE FROM codici_sconto; DELETE FROM lista_attesa; DELETE FROM campagne; DELETE FROM utenti WHERE ruolo='skipper';"`
+`npx wrangler d1 execute DB --local --command "DELETE FROM movimenti; DELETE FROM documenti; DELETE FROM rendiconti; DELETE FROM promemoria_spese; DELETE FROM prenotazioni_extra; DELETE FROM prenotazioni; DELETE FROM blocchi; DELETE FROM liquidazioni; DELETE FROM utenti WHERE ruolo='partner'; DELETE FROM partner; DELETE FROM tentativi_accesso; DELETE FROM sessioni; DELETE FROM extra; DELETE FROM regole_prezzo; DELETE FROM codici_sconto; DELETE FROM lista_attesa; DELETE FROM campagne; DELETE FROM utenti WHERE ruolo='skipper';"`
