@@ -49,7 +49,7 @@ import '../../styles/area.css';
         <div class="schede-area" role="tablist" aria-label="Sezioni" style="margin-bottom:16px">
           <button role="tab" type="button" data-vista-btn="imbarco" aria-selected="true">Imbarco</button>
           <button role="tab" type="button" data-vista-btn="spese" aria-selected="false">Spese <span class="bollino" data-bollino hidden></span></button>
-          <button role="tab" type="button" data-vista-btn="scontrini" aria-selected="false">Scontrini</button>
+          <button role="tab" type="button" data-vista-btn="scontrini" aria-selected="false">Altre spese</button>
         </div>
         <div class="avviso-spese" data-avviso-spese hidden></div>
         <div data-vista="imbarco">
@@ -80,10 +80,10 @@ import '../../styles/area.css';
         </div>
         <div data-vista="scontrini" hidden>
           <div class="area-scheda">
-            <h2>Fotografa uno scontrino o una fattura</h2>
-            <p class="testo-2">Scatta la foto: data, importo e negozio si compilano da soli. Controlla e salva. Le spese di carburante e bevande del giorno scrivile anche nella scheda Spese, come sempre.</p>
+            <h2>Altre spese</h2>
+            <p class="testo-2">Ricambi, pulizia, porto e tutto quello che non è carburante, bevande o cibo (quelli vanno nella scheda Spese del giorno). Puoi fotografare lo scontrino: data, importo e negozio si compilano da soli. La foto non viene salvata: serve solo a leggere i dati.</p>
             <form class="modulo-spese" data-modulo-scontrino novalidate>
-              <div class="campo intero"><label for="sc-file">Foto o PDF</label><input id="sc-file" name="file" type="file" accept="image/*,application/pdf" capture="environment" /></div>
+              <div class="campo intero"><label for="sc-file">Leggi da una foto o da un PDF (facoltativo)</label><input id="sc-file" name="file" type="file" accept="image/*,application/pdf" capture="environment" /></div>
               <p class="testo-2 intero" data-esito-scontrino aria-live="polite"></p>
               <div class="campo"><label for="sc-data">Data</label><input id="sc-data" name="data" type="date" /></div>
               <div class="campo"><label for="sc-barca">Gommone</label><select id="sc-barca" name="barca"></select></div>
@@ -92,8 +92,6 @@ import '../../styles/area.css';
               <div class="campo"><label for="sc-iva">IVA</label><select id="sc-iva" name="aliquota_iva"></select></div>
               <div class="campo"><label for="sc-forn">Negozio o fornitore</label><input id="sc-forn" name="fornitore" maxlength="120" /></div>
               <div class="campo intero"><label for="sc-descr">Cosa hai comprato</label><input id="sc-descr" name="descrizione" maxlength="300" /></div>
-              <label class="spunta-riga intero" data-riga-rendiconto><input type="checkbox" name="nel_rendiconto" checked /> L'ho già scritta (o la scrivo) nelle Spese del giorno</label>
-              <input type="hidden" name="documento_id" />
               <p class="avviso intero" data-errore-scontrino hidden role="alert"></p>
               <p class="messaggio-ok intero" data-ok-scontrino hidden></p>
               <div class="azioni-riga intero"><button type="submit" class="btn btn--wa btn--grande">Salva</button></div>
@@ -153,7 +151,7 @@ import '../../styles/area.css';
 
 <script>
   import { api, ErroreApi, h, euro, dataLunga, oggiRoma } from '../../scripts/comune';
-  import { caricaScontrino, riempiDaLettura } from '../../scripts/scontrino';
+  import { leggiScontrino, riempiDaLettura } from '../../scripts/scontrino';
   import { categorieSpesa, aliquoteIva, ivaDetraibile } from '../../data/conti.js';
   const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const schermi = document.querySelectorAll<HTMLElement>('[data-schermo]');
@@ -201,7 +199,7 @@ import '../../styles/area.css';
     const codice = new URLSearchParams(location.search).get('codice');
     if (codice) cerca(codice);
     else if (location.hash === '#spese') apriVista('spese');
-    else if (location.hash === '#scontrini') apriVista('scontrini');
+    else if (location.hash === '#altre-spese') apriVista('scontrini');
   }
 
   // ---------- Uscite di oggi ----------
@@ -304,7 +302,7 @@ import '../../styles/area.css';
     document.querySelectorAll<HTMLElement>('[data-vista]').forEach((v) => (v.hidden = v.dataset.vista !== nome));
     document.querySelectorAll<HTMLElement>('[data-vista-btn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.vistaBtn === nome)));
     if (nome === 'spese') { history.replaceState(null, '', '#spese'); caricaSpese(); }
-    else if (nome === 'scontrini') { history.replaceState(null, '', '#scontrini'); preparaScontrini(); }
+    else if (nome === 'scontrini') { history.replaceState(null, '', '#altre-spese'); preparaScontrini(); }
     else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
   document.querySelectorAll<HTMLElement>('[data-vista-btn]').forEach((b) => b.addEventListener('click', () => apriVista(b.dataset.vistaBtn!)));
@@ -389,6 +387,8 @@ import '../../styles/area.css';
         ${bloccato ? '' : `<div class="azioni-riga"><button type="button" class="btn btn--bordo btn--piccolo" data-modifica="${x.id}">Modifica</button><button type="button" class="btn btn--avviso btn--piccolo" data-cancella="${x.id}">Cancella</button></div>`}</div>`).join('')}
       ${bloccato ? '<p class="testo-2">Questo giorno non si può più modificare da qui: per correzioni chiedi all\'ufficio.</p>' : `
       <form class="modulo-spese" data-modulo-spese novalidate>
+        <div class="campo intero"><label for="sp-foto">Leggi uno scontrino (facoltativo: si somma ai campi qui sotto)</label><input id="sp-foto" type="file" accept="image/*,application/pdf" capture="environment" data-foto-giorno /></div>
+        <p class="testo-2 intero" data-esito-foto-giorno aria-live="polite"></p>
         <div class="campo intero"><label for="sp-barca">Gommone</label><select id="sp-barca" name="barca">${d.gommoni.map((g: any) => `<option value="${h(g.id)}" ${g.id === barca ? 'selected' : ''}>${h(g.nome)}</option>`).join('')}</select></div>
         <fieldset><legend>Carburante</legend>
           <div class="campo"><label for="sp-litri">Litri</label><input id="sp-litri" name="litri" inputmode="decimal" placeholder="0" value="${r?.litri ? num(r.litri) : ''}" /></div>
@@ -419,6 +419,12 @@ import '../../styles/area.css';
         if (conferma) { conferma.textContent = vuoto ? 'Salvato: nessuna spesa.' : 'Spese salvate.'; conferma.hidden = false; }
       } catch (e) { err.textContent = (e as Error).message; err.hidden = false; }
     };
+    const foto = f.querySelector<HTMLInputElement>('[data-foto-giorno]')!;
+    foto.addEventListener('change', async () => {
+      const file = foto.files?.[0];
+      if (file) await leggiPerGiorno(f, file, f.querySelector<HTMLElement>('[data-esito-foto-giorno]')!);
+      foto.value = '';
+    });
     f.addEventListener('submit', (ev) => { ev.preventDefault(); salva(false); });
     f.querySelector('[data-nessuna]')!.addEventListener('click', () => salva(true));
   }
@@ -433,76 +439,92 @@ import '../../styles/area.css';
     }
   });
 
-  // ---------- Scontrini e fatture (8 dicembre 2026) ----------
-  // Carburante e bevande sono già nel rendiconto del giorno: lo scontrino si archivia senza contarlo due volte.
-  const NEL_RENDICONTO = ['carburante', 'bevande'];
+  // ---------- Altre spese, anche lette da uno scontrino (8 dicembre 2026) ----------
+  // La foto non si salva: si legge e basta. Carburante, bevande e cibo restano nella scheda Spese del giorno.
+  const ESCLUSE = ['carburante', 'bevande', 'comandanti', 'commissioni', 'ufficio'];
   const sc = $<HTMLFormElement>('[data-modulo-scontrino]');
   let scontriniPronti = false;
   async function preparaScontrini() {
     if (!scontriniPronti) {
       const gommoni = sp.dati?.gommoni || (await api(`/api/spese?mese=${oggi.slice(0, 7)}`)).gommoni;
       sc.barca.innerHTML = gommoni.map((g: any) => `<option value="${h(g.id)}">${h(g.nome)}</option>`).join('');
-      sc.categoria.innerHTML = categorieSpesa.filter((c) => !['comandanti', 'commissioni', 'ufficio'].includes(c.id)).map((c) => `<option value="${h(c.id)}">${h(c.nome)}</option>`).join('');
+      sc.categoria.innerHTML = categorieSpesa.filter((c) => !ESCLUSE.includes(c.id)).map((c) => `<option value="${h(c.id)}">${h(c.nome)}</option>`).join('');
       sc.aliquota_iva.innerHTML = aliquoteIva.map((a) => `<option value="${a}">${a}%</option>`).join('');
       sc.data.value = oggi;
-      sc.categoria.value = 'carburante';
-      aggiornaRendiconto();
       scontriniPronti = true;
     }
     caricaMieiScontrini();
   }
-  function aggiornaRendiconto() {
-    const dentro = NEL_RENDICONTO.includes(sc.categoria.value);
-    $('[data-riga-rendiconto]').hidden = !dentro;
-    (sc.elements.namedItem('nel_rendiconto') as HTMLInputElement).checked = dentro;
-  }
-  sc.categoria.addEventListener('change', aggiornaRendiconto);
   async function caricaMieiScontrini() {
     try {
       const d = await api(`/api/conti/movimenti`);
       const nomeCat = (id: string) => categorieSpesa.find((c) => c.id === id)?.nome ?? id;
-      $('[data-miei-scontrini]').innerHTML = `<h2>I tuoi ultimi 30 giorni</h2>${d.movimenti.length ? d.movimenti.map((m: any) => `<div class="rendiconto"><p><strong>${h(dataLunga(m.data))}</strong> · ${h(m.gommone)}<br>${h(nomeCat(m.categoria))} · ${euro(m.importo)}${m.fornitore ? ` · ${h(m.fornitore)}` : ''}${m.descrizione ? `<br><span class="testo-2">${h(m.descrizione)}</span>` : ''}</p>
-        <div class="azioni-riga">${m.documentoId ? `<a class="btn btn--bordo btn--piccolo" href="/api/conti/documenti?id=${m.documentoId}" target="_blank" rel="noopener">Vedi</a>` : ''}<button type="button" class="btn btn--avviso btn--piccolo" data-cancella-scontrino="${m.id}">Cancella</button></div></div>`).join('') : '<p class="testo-2">Nessuno scontrino ancora.</p>'}`;
+      $('[data-miei-scontrini]').innerHTML = `<h2>Le tue ultime spese (30 giorni)</h2>${d.movimenti.length ? d.movimenti.map((m: any) => `<div class="rendiconto"><p><strong>${h(dataLunga(m.data))}</strong> · ${h(m.gommone)}<br>${h(nomeCat(m.categoria))} · ${euro(m.importo)}${m.fornitore ? ` · ${h(m.fornitore)}` : ''}${m.descrizione ? `<br><span class="testo-2">${h(m.descrizione)}</span>` : ''}</p>
+        <div class="azioni-riga"><button type="button" class="btn btn--avviso btn--piccolo" data-cancella-scontrino="${m.id}">Cancella</button></div></div>`).join('') : '<p class="testo-2">Nessuna spesa ancora.</p>'}`;
     } catch (e) { errore(e); }
   }
   $('[data-miei-scontrini]').addEventListener('click', async (ev) => {
     const b = (ev.target as Element).closest<HTMLElement>('[data-cancella-scontrino]');
-    if (!b || !window.confirm('Cancellare questo scontrino?')) return;
+    if (!b || !window.confirm('Cancellare questa spesa?')) return;
     try { await api(`/api/conti/movimenti?id=${b.dataset.cancellaScontrino}`, { metodo: 'DELETE', corpo: {} }); caricaMieiScontrini(); } catch (e) { errore(e); }
   });
   sc.file.addEventListener('change', async () => {
     const file = sc.file.files?.[0];
     const esito = $('[data-esito-scontrino]');
     if (!file) return;
-    esito.textContent = 'Carico e leggo lo scontrino…';
+    esito.textContent = 'Leggo lo scontrino…';
     try {
-      const r = await caricaScontrino(file);
-      (sc.elements.namedItem('documento_id') as HTMLInputElement).value = String(r.documento.id);
+      const r = await leggiScontrino(file);
       const fatti = riempiDaLettura(sc, r.lettura);
-      aggiornaRendiconto();
-      esito.textContent = fatti.length ? `Letto: ${fatti.join(', ')}. Controlla e salva.` : (r.messaggio || 'Scontrino caricato: compila i campi.');
-    } catch (e) { esito.textContent = (e as Error).message; sc.file.value = ''; }
+      if (r.lettura?.categoria && ESCLUSE.includes(r.lettura.categoria)) esito.textContent = 'Sembra carburante o bevande: scrivilo nella scheda Spese del giorno (anche lì puoi leggere lo scontrino).';
+      else esito.textContent = fatti.length ? `Letto: ${fatti.join(', ')}. Controlla e salva.` : (r.messaggio || 'Non ho trovato dati: compila i campi.');
+    } catch (e) { esito.textContent = (e as Error).message; }
+    sc.file.value = '';
   });
   sc.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const err = $('[data-errore-scontrino]'), ok = $('[data-ok-scontrino]');
     err.hidden = true; ok.hidden = true;
     const v = (n: string) => (sc.elements.namedItem(n) as HTMLInputElement).value;
-    if (!v('documento_id')) { err.textContent = 'Fotografa prima lo scontrino o la fattura.'; err.hidden = false; return; }
     try {
       await api('/api/conti/movimenti', { corpo: {
         tipo: 'spesa', data: v('data'), barca: v('barca'), categoria: v('categoria'), importo: v('importo'), aliquota_iva: Number(v('aliquota_iva')),
-        iva_detraibile: ivaDetraibile(v('categoria')), fornitore: v('fornitore'), descrizione: v('descrizione'), documento_id: Number(v('documento_id')),
-        nel_rendiconto: (sc.elements.namedItem('nel_rendiconto') as HTMLInputElement).checked && NEL_RENDICONTO.includes(v('categoria')),
+        iva_detraibile: ivaDetraibile(v('categoria')), fornitore: v('fornitore'), descrizione: v('descrizione'),
       } });
       const barca = v('barca');
-      sc.reset(); sc.data.value = oggi; sc.barca.value = barca; sc.categoria.value = 'carburante'; aggiornaRendiconto();
-      (sc.elements.namedItem('documento_id') as HTMLInputElement).value = '';
+      sc.reset(); sc.data.value = oggi; sc.barca.value = barca;
       $('[data-esito-scontrino]').textContent = '';
-      ok.textContent = 'Scontrino salvato.'; ok.hidden = false;
+      ok.textContent = 'Spesa salvata.'; ok.hidden = false;
       caricaMieiScontrini();
     } catch (e) { err.textContent = (e as Error).message; err.hidden = false; }
   });
+
+  // Nella scheda Spese del giorno: lo scontrino letto si aggiunge al carburante (con i litri) o a bevande e cibo.
+  async function leggiPerGiorno(f: HTMLFormElement, file: File, esito: HTMLElement) {
+    esito.textContent = 'Leggo lo scontrino…';
+    try {
+      const r = await leggiScontrino(file);
+      const l = r.lettura;
+      if (!l || l.totale === null) { esito.textContent = r.messaggio || 'Non ho trovato il totale: scrivilo a mano.'; return; }
+      const somma = (campo: string, valore: number) => {
+        const i = f.elements.namedItem(campo) as HTMLInputElement;
+        const prima = Number(String(i.value || '0').replace(',', '.')) || 0;
+        i.value = String(Math.round((prima + valore) * 100) / 100).replace('.', ',');
+      };
+      if (l.categoria === 'carburante' || l.litri) {
+        somma('carburante', l.totale); if (l.litri) somma('litri', l.litri);
+        esito.textContent = `Aggiunto al carburante: ${euro(l.totale)}${l.litri ? ` e ${String(l.litri).replace('.', ',')} litri` : ' (scrivi i litri)'}. Controlla e salva. La foto non è stata salvata.`;
+      } else if (l.categoria === 'bevande') {
+        somma('bevande', l.totale);
+        esito.textContent = `Aggiunto a bevande: ${euro(l.totale)}${l.fornitore ? ` (${l.fornitore})` : ''}. Se era cibo, spostalo nel campo Cibo. Controlla e salva.`;
+      } else {
+        somma('altro', l.totale);
+        const note = f.elements.namedItem('note') as HTMLTextAreaElement;
+        note.value = [note.value, [l.fornitore, l.descrizione].filter(Boolean).join(': ')].filter(Boolean).join(' · ');
+        esito.textContent = `Aggiunto ad altro: ${euro(l.totale)}. Controlla la nota e salva.`;
+      }
+    } catch (e) { esito.textContent = (e as Error).message; }
+  }
 
   avvio();
 </script>

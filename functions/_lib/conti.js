@@ -1,47 +1,48 @@
-// Conti della stagione: archivio di scontrini e fatture, lettura automatica (Cloudflare Workers AI) e conteggi della dashboard.
+// Conti della stagione: lettura automatica di scontrini e fatture (Cloudflare Workers AI) e conteggi della dashboard.
+// Scontrini e fatture NON si salvano (Remo, 8 dicembre 2026): si leggono in memoria, i dati tornano al modulo e il file si butta.
 import { gommoni } from '../../src/data/prenotazioni.js';
 import {
-  COMUNE, categorieSpesa, categorieEntrata, aliquoteIva, ivaDi, ivaDetraibile, stimaCommissioniPiattaforme, canaliSenzaCommissione, periodoStagione,
+  COMUNE, categorieSpesa, categorieEntrata, aliquoteIva, ivaDi, ivaDetraibile, canaliCommissione, commissionePredefinita, periodoStagione,
 } from '../../src/data/conti.js';
-import { tutte, prima, esegui } from './db.js';
+import { tutte, esegui } from './db.js';
 import { Errore } from './util.js';
 
 export const barcheConti = () => [...gommoni.map((g) => ({ id: g.id, nome: g.nome })), { id: COMUNE, nome: 'Spese comuni' }];
 export const nomeBarca = (id) => (id === COMUNE ? 'Spese comuni' : gommoni.find((g) => g.id === id)?.nome ?? id);
 export const barcaValida = (id) => id === COMUNE || gommoni.some((g) => g.id === id);
 
-// ---------- Archivio dei documenti ----------
-// I file stanno nel database (colonna "contenuto", fino a 1,8 MB: il browser riduce le foto prima di mandarle).
-// Se un giorno si collega un archivio R2 con il nome DOCUMENTI in wrangler.toml, i file nuovi vanno lì.
+// ---------- File da leggere ----------
+// Il file arriva, si legge e basta: non si scrive da nessuna parte. Le foto le riduce prima il browser.
 export const MAX_FILE = 1_800_000;
 export const TIPI_AMMESSI = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
-export async function salvaDocumento(env, file, chi) {
+export async function fileDaLeggere(file) {
   if (!file || typeof file.arrayBuffer !== 'function') throw new Errore(400, 'Nessun file ricevuto.');
   const tipo = file.type || 'application/octet-stream';
   if (!TIPI_AMMESSI.includes(tipo)) throw new Errore(415, 'Carica una foto (JPG, PNG) o un PDF.');
   if (file.size > MAX_FILE) throw new Errore(413, 'Il file è troppo grande: massimo 1,8 MB. Per i PDF lunghi carica solo la pagina col totale.');
-  const byte = new Uint8Array(await file.arrayBuffer());
-  const nome = String(file.name || 'documento').replace(/[^\p{L}\p{N}._ -]/gu, '').slice(0, 120) || 'documento';
-  let chiave = null, contenuto = byte;
-  if (env.DOCUMENTI) {
-    chiave = `conti/${Date.now()}-${crypto.randomUUID()}`;
-    await env.DOCUMENTI.put(chiave, byte, { httpMetadata: { contentType: tipo } });
-    contenuto = null;
-  }
-  const r = await esegui(env.DB, `INSERT INTO documenti (nome, tipo, dimensione, contenuto, chiave, caricato_da)
-                                  VALUES (:nome, :tipo, :dim, :contenuto, :chiave, :chi)`, { nome, tipo, dim: byte.length, contenuto, chiave, chi });
-  return { id: r.meta.last_row_id, nome, tipo, byte };
+  return { tipo, nome: String(file.name || 'documento'), byte: new Uint8Array(await file.arrayBuffer()) };
 }
 
-export async function leggiFileDocumento(env, d) {
-  if (d.chiave && env.DOCUMENTI) {
-    const o = await env.DOCUMENTI.get(d.chiave);
-    return o ? new Uint8Array(await o.arrayBuffer()) : null;
-  }
-  if (d.contenuto == null) return null;
-  return d.contenuto instanceof Uint8Array ? d.contenuto : new Uint8Array(d.contenuto);
+// ---------- Commissioni dei canali ----------
+export async function percentualiCommissioni(db) {
+  const salvate = new Map((await tutte(db, 'SELECT canale, percentuale FROM commissioni', {})).map((r) => [r.canale, r.percentuale]));
+  return Object.fromEntries(canaliCommissione.map((c) => [c.id, salvate.has(c.id) ? salvate.get(c.id) : commissionePredefinita(c.id)]));
 }
+export async function salvaCommissioni(db, valori) {
+  let n = 0;
+  for (const c of canaliCommissione) {
+    if (!(c.id in (valori || {}))) continue;
+    const v = Number(String(valori[c.id]).replace(',', '.'));
+    if (!Number.isFinite(v) || v < 0 || v > 60) throw new Errore(400, `Percentuale non valida: ${c.nome}.`);
+    await esegui(db, `INSERT INTO commissioni (canale, percentuale, aggiornata_il) VALUES (:c, :p, :ora)
+                      ON CONFLICT (canale) DO UPDATE SET percentuale = :p, aggiornata_il = :ora`, { c: c.id, p: Math.round(v * 100) / 100, ora: new Date().toISOString() });
+    n++;
+  }
+  return n;
+}
+// Gruppo del canale per i conti: le strutture partner insieme, il resto col suo nome.
+export const canaleConti = (c) => (['struttura', 'link-struttura', 'Struttura partner'].includes(c) ? 'struttura' : c || 'Altro');
 
 // ---------- Lettura automatica ----------
 // Modello con la vista di Workers AI. Le foto vanno al modello così come sono; i PDF prima diventano testo (toMarkdown).
@@ -146,15 +147,13 @@ export function datiMovimento(b) {
     tipo, categoria: b.categoria, barca: b.barca, importo: centesimi(b.importo, 'importo'), aliquota,
     detraibile: tipo === 'spesa' && (b.iva_detraibile === undefined ? ivaDetraibile(b.categoria) : Boolean(b.iva_detraibile)) && aliquota > 0 ? 1 : 0,
     descrizione: corto(b.descrizione, 300), fornitore: corto(b.fornitore, 120),
-    documento: Number(b.documento_id) || null,
-    nelRendiconto: tipo === 'spesa' && Boolean(b.nel_rendiconto) ? 1 : 0,
   };
 }
 
 export const vistaMovimento = (m) => ({
   id: m.id, tipo: m.tipo, data: m.data, barca: m.barca, gommone: nomeBarca(m.barca), categoria: m.categoria,
   descrizione: m.descrizione, fornitore: m.fornitore, importo: m.importo / 100, aliquotaIva: m.aliquota_iva,
-  ivaDetraibile: Boolean(m.iva_detraibile), nelRendiconto: Boolean(m.nel_rendiconto), documentoId: m.documento_id, documentoNome: m.documento_nome ?? null,
+  ivaDetraibile: Boolean(m.iva_detraibile),
   creatoDa: m.creato_da, creatoDaNome: m.creato_da_nome, creatoIl: m.creato_il,
 });
 
@@ -162,13 +161,16 @@ export const vistaMovimento = (m) => ({
 // Tutto in centesimi. "fatto" = escursioni con data fino a oggi; "prenotato" = confermate con data futura.
 export async function conteggi(db, { anno, oggi }) {
   const { dal, al } = periodoStagione(anno);
-  const [pren, rend, mov, obiettivi] = await Promise.all([
+  const [pren, rend, mov, obiettivi, pct] = await Promise.all([
     tutte(db, `SELECT data, barca, escursione, turno, canale, adulti, bambini, neonati, totale, rimborsato, provvigione
                FROM prenotazioni WHERE data BETWEEN :dal AND :al AND stato IN ('confermata', 'da_verificare')`, { dal, al }),
     tutte(db, 'SELECT data, barca, carburante, bevande, cibo, altro FROM rendiconti WHERE data BETWEEN :dal AND :al', { dal, al }),
-    tutte(db, 'SELECT tipo, data, barca, categoria, importo, aliquota_iva, iva_detraibile FROM movimenti WHERE data BETWEEN :dal AND :al AND nel_rendiconto = 0', { dal, al }),
+    tutte(db, 'SELECT tipo, data, barca, categoria, importo, aliquota_iva, iva_detraibile FROM movimenti WHERE data BETWEEN :dal AND :al', { dal, al }),
     tutte(db, 'SELECT barca, voce, mese, valore FROM obiettivi WHERE anno = :anno', { anno }),
+    percentualiCommissioni(db),
   ]);
+  // Vendite e commissioni per canale (solo escursioni già fatte), per la tabella dei canali.
+  const canali = new Map();
 
   const vuoto = () => ({ ricavi: 0, prenotato: 0, uscite: new Set(), passeggeri: 0, spese: 0, ivaDetraibile: 0, perCategoria: {}, perMese: {} });
   const barche = new Map(barcheConti().map((b) => [b.id, vuoto()]));
@@ -193,11 +195,15 @@ export async function conteggi(db, { anno, oggi }) {
     } else {
       b.prenotato += importo; perMese(b, mese(p.data)).prenotato += importo;
     }
-    // Commissioni: provvigione vera delle strutture; stima per le piattaforme inserite a mano.
-    let comm = p.provvigione || 0;
-    const esterno = !['sito', 'struttura', 'link-struttura'].includes(p.canale) && !canaliSenzaCommissione.includes(p.canale);
-    if (esterno) comm += Math.round((importo * stimaCommissioniPiattaforme) / 100);
-    if (p.data <= oggi) spesa(p.barca, p.data, 'commissioni', comm, 0);
+    // Commissioni: provvigione vera delle strutture; per gli altri canali la percentuale scelta nella gestione.
+    const canale = canaleConti(p.canale);
+    const comm = canale === 'struttura' ? (p.provvigione || 0) : Math.round((importo * (pct[canale] ?? 0)) / 100);
+    if (p.data <= oggi) {
+      spesa(p.barca, p.data, 'commissioni', comm, 0);
+      const c = canali.get(canale) ?? { prenotazioni: 0, lordo: 0, commissioni: 0 };
+      c.prenotazioni++; c.lordo += importo; c.commissioni += comm;
+      canali.set(canale, c);
+    }
   }
   // Spese di bordo scritte dagli skipper: carburante; bevande e cibo; altro. IVA al 22% detraibile (scontrini e fatture).
   for (const r of rend) {
@@ -220,7 +226,7 @@ export async function conteggi(db, { anno, oggi }) {
     else if (o.voce.startsWith('spesa:')) x.spese[o.voce.slice(6)] = o.valore;
     ob.set(o.barca, x);
   }
-  return { barche, obiettivi: ob };
+  return { barche, obiettivi: ob, canali, percentuali: pct };
 }
 
 // EBITDA (netto IVA): ricavi senza IVA meno spese senza l'IVA che si recupera. Le escursioni si considerano al 22%.
@@ -245,4 +251,3 @@ export async function salvaObiettivi(db, anno, barca, dati) {
   return righe.length;
 }
 
-export const documentoDi = (db, id) => prima(db, 'SELECT * FROM documenti WHERE id = :id', { id });

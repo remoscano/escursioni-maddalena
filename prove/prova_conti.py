@@ -1,5 +1,6 @@
 # Prove della scheda Conti (8 dicembre 2026): obiettivi del business plan, entrate automatiche dalle prenotazioni,
-# spese di bordo, entrate e spese a mano, scontrini caricati (anche dagli skipper), accessi dei soci, permessi.
+# spese di bordo, entrate e spese a mano, scontrini letti e NON salvati (anche dagli skipper), commissioni per canale,
+# accessi dei soci, permessi.
 # In locale Workers AI non c'è: la lettura automatica risponde "non attiva" e i campi si scrivono a mano.
 import os, sys, json, subprocess, uuid, struct, zlib, urllib.request
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +22,7 @@ def carica(cookie_client, contenuto, nome, tipo):
     # multipart a mano, con i cookie del client (stesso opener)
     confine = uuid.uuid4().hex
     corpo = (f'--{confine}\r\nContent-Disposition: form-data; name="file"; filename="{nome}"\r\nContent-Type: {tipo}\r\n\r\n').encode() + contenuto + \
-            (f'\r\n--{confine}\r\nContent-Disposition: form-data; name="leggi"\r\n\r\n1\r\n--{confine}--\r\n').encode()
+            (f'\r\n--{confine}--\r\n').encode()
     return cookie_client('MULTIPART', '/api/conti/documenti', (confine, corpo))
 
 def client_m():
@@ -74,7 +75,14 @@ sql("INSERT INTO prenotazioni (codice, token, escursione, turno, data, barca, bl
 s, r = prenota(pub, data='2027-07-12', adulti=2, email='conti@example.com'); (s2, x), q = paga(pub, r); ok(s2 == 200, 'prenotazione online 2027 pagata')
 s, d = adm('GET', '/api/gestione/conti?anno=2026'); j = d['perBarca']['gruppo-1']
 ok(j['ricavi'] == 1520 and j['uscite'] == 1 and j['passeggeri'] == 12, f'2026: 1.520 € incassati, 1 uscita, 12 passeggeri ({j["ricavi"]}, {j["uscite"]}, {j["passeggeri"]})')
-ok(j['categorie']['commissioni']['speso'] == 67.5, f'commissione GetYourGuide stimata al 25% = 67,50 € ({j["categorie"].get("commissioni")})')
+ok(j['categorie']['commissioni']['speso'] == 67.5, f'commissione GetYourGuide al 25% di partenza = 67,50 € ({j["categorie"].get("commissioni")})')
+gyg = [c for c in d['canali'] if c['id'] == 'GetYourGuide'][0]; ok(gyg['lordo'] == 270 and gyg['commissioni'] == 67.5 and gyg['percentuale'] == 25, f'vendite per canale: GetYourGuide 270 €, 67,50 € di commissioni ({gyg})')
+s, r = adm('POST', '/api/gestione/conti', {'commissioni': {'GetYourGuide': '30', 'sito': '1,5'}}); ok(s == 200, 'commissioni salvate: GetYourGuide 30%, sito 1,5%')
+s, d = adm('GET', '/api/gestione/conti?anno=2026'); j = d['perBarca']['gruppo-1']
+ok(j['categorie']['commissioni']['speso'] == round(270 * 0.30 + 1250 * 0.015, 2), f'commissioni ricalcolate: 81 € GYG + 18,75 € sito ({j["categorie"]["commissioni"]})')
+s, r = adm('POST', '/api/gestione/conti', {'commissioni': {'GetYourGuide': '99'}}); ok(s == 400, 'percentuale fuori misura rifiutata')
+s, r = adm('POST', '/api/gestione/conti', {'commissioni': {'GetYourGuide': '25', 'sito': '0'}}); ok(s == 200, 'commissioni riportate a 25% e 0%')
+s, d = adm('GET', '/api/gestione/conti?anno=2026'); j = d['perBarca']['gruppo-1']
 s, d = adm('GET', '/api/gestione/conti?anno=2027'); g = sum(d['perBarca'][b]['prenotato'] for b in d['perBarca'])
 ok(g == 250 and d['flotta']['prenotato'] == 250 and d['flotta']['ricavi'] == 0, f'2027: 250 € già prenotati, non ancora incassati ({g})')
 
@@ -84,20 +92,19 @@ s, d = adm('GET', '/api/gestione/conti?anno=2026'); c = d['perBarca']['gruppo-1'
 ok(c['carburante']['speso'] == 180 and c['bevande']['speso'] == 50 and c['varie']['speso'] == 10, f'spese di bordo: carburante 180, bevande e cibo 50, altro 10 ({c})')
 
 # ---------- 5. scontrini e movimenti a mano ----------
-s, doc = carica(skc, png_piccolo(), 'scontrino.png', 'image/png'); ok(s == 200 and doc['documento']['id'] and doc['stato'] in ('non-attiva', 'errore', 'vuota', 'ok'), f'skipper carica uno scontrino (lettura: {doc.get("stato")})')
+s, doc = carica(skc, png_piccolo(), 'scontrino.png', 'image/png'); ok(s == 200 and doc['stato'] in ('non-attiva', 'errore', 'vuota', 'ok') and 'documento' not in doc, f'skipper fa leggere uno scontrino (lettura: {doc.get("stato")})')
+ok(sql("SELECT name FROM sqlite_master WHERE name = 'documenti'") == [], 'nessuna tabella dei documenti: gli scontrini non si salvano')
 s, r = carica(skc, b'ciao', 'x.txt', 'text/plain'); ok(s == 415, 'file che non è foto né PDF: rifiutato')
 from datetime import datetime, timezone, timedelta
 ieri = (datetime.now(timezone(timedelta(hours=1))) - timedelta(days=1)).strftime('%Y-%m-%d')
-s, m1 = skc('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': ieri, 'barca': 'gruppo-1', 'categoria': 'carburante', 'importo': '150,00', 'aliquota_iva': 22, 'fornitore': 'Distributore porto', 'documento_id': doc['documento']['id'], 'nel_rendiconto': True})
-ok(s == 200 and m1['movimento']['nelRendiconto'], 'skipper salva lo scontrino del carburante (già nel rendiconto)')
 s, m2 = skc('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': ieri, 'barca': 'gruppo-1', 'categoria': 'manutenzione', 'importo': '61', 'aliquota_iva': 22, 'fornitore': 'Ferramenta'})
-ok(s == 200 and not m2['movimento']['nelRendiconto'], 'skipper salva una spesa di manutenzione')
+ok(s == 200, 'skipper salva una spesa di manutenzione')
+s, m1 = skc('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': ieri, 'barca': 'gruppo-1', 'categoria': 'pulizia-che-non-esiste', 'importo': '5'}); ok(s == 400, 'categoria sconosciuta rifiutata')
+s, m1 = skc('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': ieri, 'barca': 'gruppo-1', 'categoria': 'varie', 'importo': '4,50', 'fornitore': 'Ghiaccio'}); ok(s == 200, 'skipper salva una spesa varia')
 s, r = skc('POST', '/api/conti/movimenti', {'tipo': 'entrata', 'data': ieri, 'barca': 'gruppo-1', 'categoria': 'altro', 'importo': '10'}); ok(s == 403, 'lo skipper non scrive entrate')
 s, r = skc('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': '2026-01-10', 'barca': 'gruppo-1', 'categoria': 'varie', 'importo': '10'}); ok(s == 403, 'lo skipper non scrive date oltre 30 giorni fa')
 s, r = skc('GET', '/api/gestione/conti?anno=2026'); ok(s == 403, 'lo skipper non vede la dashboard')
 s, l = skc('GET', '/api/conti/movimenti'); ok(s == 200 and len(l['movimenti']) == 2, 'lo skipper vede solo i suoi movimenti')
-s, f = skc('GET', f'/api/conti/documenti?id={doc["documento"]["id"]}'); ok(s == 200 and f[:4] == b'\x89PNG', 'lo skipper riapre il suo scontrino')
-s, f = adm('GET', f'/api/conti/documenti?id={doc["documento"]["id"]}'); ok(s == 200 and f[:4] == b'\x89PNG', 'la gestione apre lo scontrino')
 
 s, m3 = adm('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': '2026-08-20', 'barca': 'comune', 'categoria': 'marketing', 'importo': '1.220,00'.replace('.', ''), 'aliquota_iva': 22, 'fornitore': 'Tipografia'})
 ok(s == 200 and m3['movimento']['ivaDetraibile'], 'gestione: spesa comune di marketing con IVA detraibile')
@@ -109,11 +116,11 @@ s, r = adm('POST', '/api/conti/movimenti', {'tipo': 'spesa', 'data': '2026-08-10
 s, d = adm('GET', '/api/gestione/conti?anno=2026'); j = d['perBarca']['gruppo-1']; fl = d['flotta']
 ok(j['ricavi'] == 1600, f'ricavi Joker 28 con l\'entrata a mano: 1.600 € ({j["ricavi"]})')
 stag = int(ieri[:4]) + (1 if int(ieri[5:7]) >= 11 else 0)
-manut = 61 if stag == 2026 else 0
-ok(j['categorie']['carburante']['speso'] == 180 and j['categorie'].get('manutenzione', {}).get('speso', 0) == manut, f'lo scontrino del carburante non è contato due volte ({j["categorie"]["carburante"]})')
+manut = 61 + 4.5 if stag == 2026 else 0
+ok(j['categorie']['carburante']['speso'] == 180, f'carburante solo dalle spese di bordo ({j["categorie"]["carburante"]})')
 ok(d['perBarca']['comune']['spese'] == 1220 and fl['spese'] == round(67.5 + 240 + manut + 1220, 2), f'spese flotta = commissioni + bordo + manutenzione + marketing ({fl["spese"]})')
 # EBITDA = 1600/1,22 - (spese - IVA detraibile)
-iva = round(18000 * 22 / 122) + round(5000 * 22 / 122) + round(1000 * 22 / 122) + round(122000 * 22 / 122) + (round(6100 * 22 / 122) if manut else 0)
+iva = round(18000 * 22 / 122) + round(5000 * 22 / 122) + round(1000 * 22 / 122) + round(122000 * 22 / 122) + ((round(6100 * 22 / 122) + round(450 * 22 / 122)) if manut else 0)
 atteso = round((160000 - round(160000 * 22 / 122) - (round((67.5 + 240 + manut + 1220) * 100) - iva))) / 100
 ok(abs(fl['ebitda'] - atteso) < 0.02, f'EBITDA flotta calcolato bene ({fl["ebitda"]} = {atteso})')
 
@@ -122,8 +129,7 @@ s, r = adm('POST', '/api/gestione/conti', {'anno': 2027, 'barca': 'cannigione', 
 s, d = adm('GET', '/api/gestione/conti?anno=2027'); o = d['perBarca']['cannigione']['obiettivo']
 ok(o['ricaviMese']['7'] == 30000 and o['uscite'] == 130 and o['spese_categorie']['carburante'] == 9000 and o['ricaviMese']['8'] == 30670, 'obiettivi salvati, gli altri mesi restano')
 s, r = skc('DELETE', f'/api/conti/movimenti?id={m3["movimento"]["id"]}'); ok(s == 404, 'lo skipper non cancella i movimenti degli altri')
-s, r = skc('DELETE', f'/api/conti/movimenti?id={m1["movimento"]["id"]}'); ok(s == 200, 'lo skipper cancella il suo scontrino')
-s, r = adm('GET', f'/api/conti/documenti?id={doc["documento"]["id"]}'); ok(s == 404, 'con il movimento se ne va anche il file')
+s, r = skc('DELETE', f'/api/conti/movimenti?id={m1["movimento"]["id"]}'); ok(s == 200, 'lo skipper cancella una sua spesa')
 s, l = adm('GET', '/api/conti/movimenti?anno=2026&tipo=spesa&barca=comune'); ok(s == 200 and len(l['movimenti']) == 1, 'filtri dei movimenti per gommone e tipo')
 s, d = adm('GET', '/api/gestione/conti?anno=1999'); ok(s == 400, 'anno non valido')
 adm('POST', '/api/gestione/conti', {'anno': 2027, 'barca': 'cannigione', 'ricaviMese': {'7': '28275'}, 'uscite': 125, 'spese': {'carburante': '8470'}})  # obiettivi come prima

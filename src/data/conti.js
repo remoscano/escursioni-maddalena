@@ -1,4 +1,5 @@
-// Conti della stagione (scheda "Conti" della gestione, 8 dicembre 2026): categorie, IVA e obiettivi.
+// Conti della stagione (scheda "Conti" della gestione, 8 dicembre 2026): categorie, IVA, commissioni e obiettivi.
+import { canaliEsterni } from './prenotazioni.js';
 // Importi in euro, IVA inclusa. Gli obiettivi qui sotto servono solo a riempire la prima volta la tabella `obiettivi`
 // del database (migrazione 0008): dopo si cambiano dalla gestione, scheda Conti → Obiettivi.
 
@@ -32,12 +33,16 @@ export const categorieEntrata = [
 
 export const aliquoteIva = [22, 10, 5, 4, 0];
 
-// Commissioni delle piattaforme (GetYourGuide, Viator...) sulle prenotazioni inserite a mano: il sistema non le conosce,
-// quindi la dashboard le stima con questa percentuale sul totale. Se le fatture vere delle piattaforme si caricano come
-// spese (categoria Commissioni), mettere 0 qui per non contarle due volte.
-export const stimaCommissioniPiattaforme = 25;
-// Canali inseriti a mano che NON pagano commissioni.
+// Commissioni dei canali di vendita: una percentuale per canale, sul totale delle prenotazioni di quel canale.
+// Si cambiano dalla gestione (scheda Conti → Commissioni) e stanno nella tabella `commissioni` del database.
+// Finché non si cambiano valgono queste: 25% per le piattaforme è solo un punto di partenza, da sostituire con la
+// percentuale dei contratti veri. Le strutture partner hanno la loro provvigione già scritta in ogni prenotazione.
 export const canaliSenzaCommissione = ['Telefono o WhatsApp', 'Al molo', 'Altro'];
+export const canaliCommissione = [
+  { id: 'sito', nome: 'Sito (pagamenti con carta o PayPal)' },
+  ...canaliEsterni.map((c) => ({ id: c, nome: c })),
+];
+export const commissionePredefinita = (canale) => (canale === 'sito' || canaliSenzaCommissione.includes(canale) ? 0 : 25);
 
 // I conti si fanno per stagione: la stagione 2027 va dal 1 novembre 2026 al 31 ottobre 2027, così le spese
 // dell'inverno (rimessaggio, lavori, assicurazioni, marketing) contano per la stagione che stanno preparando.

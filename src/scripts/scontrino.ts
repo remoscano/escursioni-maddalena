@@ -1,12 +1,12 @@
-// Caricamento di scontrini e fatture (gestione e app di bordo): riduce le foto nel browser, le manda al server
-// e restituisce quello che la lettura automatica ha trovato (data, totale, IVA, fornitore, categoria).
+// Lettura di scontrini e fatture (gestione e app di bordo): riduce le foto nel browser, le manda al server, che le legge
+// senza salvarle, e restituisce quello che ha trovato (data, totale, IVA, fornitore, categoria). Il file non resta da nessuna parte.
 import { ErroreApi } from './comune';
 
 export interface Lettura {
   data: string | null; totale: number | null; aliquota: number | null; categoria: string | null;
   fornitore: string | null; descrizione: string | null; litri: number | null;
 }
-export interface EsitoCaricamento { documento: { id: number; nome: string; tipo: string }; stato: string; lettura: Lettura | null; messaggio: string | null }
+export interface EsitoLettura { stato: string; lettura: Lettura | null; messaggio: string | null }
 
 const LATO_MAX = 1800;
 const MAX_BYTE = 1_800_000;
@@ -28,7 +28,7 @@ async function riduciFoto(file: File): Promise<Blob> {
   return file;
 }
 
-export async function caricaScontrino(file: File, leggi = true): Promise<EsitoCaricamento> {
+export async function leggiScontrino(file: File): Promise<EsitoLettura> {
   const pdf = file.type === 'application/pdf';
   if (!pdf && !file.type.startsWith('image/')) throw new Error('Carica una foto (JPG, PNG) o un PDF.');
   const dati = pdf ? file : await riduciFoto(file);
@@ -36,12 +36,11 @@ export async function caricaScontrino(file: File, leggi = true): Promise<EsitoCa
   const modulo = new FormData();
   const nome = pdf ? file.name : file.name.replace(/\.[^.]+$/, '') + '.jpg';
   modulo.append('file', new File([dati], nome || 'scontrino.jpg', { type: pdf ? 'application/pdf' : dati.type || 'image/jpeg' }));
-  modulo.append('leggi', leggi ? '1' : '0');
   const r = await fetch('/api/conti/documenti', { method: 'POST', body: modulo, credentials: 'same-origin' });
   let corpo: any = {};
   try { corpo = await r.json(); } catch { /* vuota */ }
-  if (!r.ok) throw new ErroreApi(r.status, corpo.errore || 'Caricamento non riuscito. Riprova tra poco.');
-  return corpo as EsitoCaricamento;
+  if (!r.ok) throw new ErroreApi(r.status, corpo.errore || 'Lettura non riuscita. Riprova tra poco.');
+  return corpo as EsitoLettura;
 }
 
 // Riempie i campi di un modulo con la lettura (solo quelli trovati; gli altri restano come sono).

@@ -1,6 +1,6 @@
 // Scheda "Conti e obiettivi" della gestione: dashboard obiettivi/realizzato, entrate e spese a mano, scontrini, obiettivi.
 import { api, h, euro, dataBreve, oggiRoma } from './comune';
-import { caricaScontrino, riempiDaLettura } from './scontrino';
+import { leggiScontrino, riempiDaLettura } from './scontrino';
 import { scaricaXlsx } from './xlsx';
 
 const NOMI_MESI = ['', 'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
@@ -21,6 +21,7 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
   const filtri = $<HTMLFormElement>('[data-filtri-conti]');
   const modulo = $<HTMLFormElement>('[data-modulo-movimento]');
   const moduloOb = $<HTMLFormElement>('[data-modulo-obiettivi]');
+  const moduloComm = $<HTMLFormElement>('[data-modulo-commissioni]');
   let dati: any = null;
   let movimenti: any[] = [];
   let pronto = false;
@@ -72,6 +73,7 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
       disegna();
       await caricaMovimenti();
       campiObiettivi();
+      campiCommissioni();
     } catch (e) { box.innerHTML = ''; errore(e); }
   }
 
@@ -116,7 +118,13 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
     html += `<div class="area-scheda"><h2>Spese per categoria</h2><div class="tabella-box"><table class="tabella">
       <thead><tr><th>Categoria</th><th class="num">Speso</th><th class="num">Budget</th><th>Usato</th><th class="num">Resta</th></tr></thead>
       <tbody>${cats.length ? cats.map((c: any) => `<tr${c.budget && c.speso > c.budget ? ' class="riga-mancante"' : ''}><td>${h(c.nome)}</td><td class="num">${euro(c.speso)}</td><td class="num">${c.budget ? euro(c.budget) : '—'}</td><td>${barra(c.speso, c.budget, true)}</td><td class="num">${c.budget ? euro(c.budget - c.speso) : '—'}</td></tr>`).join('') : '<tr><td class="vuota" colspan="5">Nessuna spesa e nessun budget.</td></tr>'}</tbody></table></div>
-      <p class="testo-2">Entrano da sole: carburante, bevande e cibo dalle spese di bordo degli skipper; provvigioni delle strutture; commissioni delle piattaforme stimate al ${dati.stimaCommissioniPiattaforme}% sulle prenotazioni inserite a mano.</p></div>`;
+      <p class="testo-2">Entrano da sole: carburante, bevande e cibo dalle spese di bordo degli skipper; provvigioni delle strutture; commissioni dei canali, con le percentuali scritte qui sotto in "Commissioni dei canali".</p></div>`;
+    if (vista === 'flotta') {
+      html += `<div class="area-scheda"><h2>Vendite per canale</h2><div class="tabella-box"><table class="tabella">
+        <thead><tr><th>Canale</th><th class="num">Prenotazioni</th><th class="num">Incassato</th><th class="num">Commissione</th><th class="num">Commissioni</th><th class="num">Resta</th></tr></thead>
+        <tbody>${dati.canali.length ? dati.canali.map((c: any) => `<tr><td>${h(c.nome)}</td><td class="num">${intero(c.prenotazioni)}</td><td class="num">${euro(c.lordo)}</td><td class="num">${c.percentuale === null ? 'provvigione' : `${String(c.percentuale).replace('.', ',')}%`}</td><td class="num">${euro(c.commissioni)}</td><td class="num">${euro(c.lordo - c.commissioni)}</td></tr>`).join('')
+          : '<tr><td class="vuota" colspan="6">Nessuna escursione fatta ancora in questa stagione.</td></tr>'}</tbody></table></div></div>`;
+    }
     $('[data-conti]').innerHTML = html;
   }
   filtri.vista.addEventListener('change', () => { if (dati) { disegna(); caricaMovimenti(); } });
@@ -135,13 +143,12 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
     const d = await api(`/api/conti/movimenti?anno=${dati.anno}${vista && vista !== 'flotta' ? `&barca=${encodeURIComponent(vista)}` : ''}`);
     movimenti = d.movimenti;
     $('[data-movimenti]').innerHTML = `<div class="tabella-box"><table class="tabella">
-      <thead><tr><th>Data</th><th>Tipo</th><th>Gommone</th><th>Categoria</th><th>Fornitore e descrizione</th><th class="num">Importo</th><th>Documento</th><th class="non-stampare"></th></tr></thead>
+      <thead><tr><th>Data</th><th>Tipo</th><th>Gommone</th><th>Categoria</th><th>Fornitore e descrizione</th><th class="num">Importo</th><th class="non-stampare"></th></tr></thead>
       <tbody>${movimenti.length ? movimenti.map((m) => `<tr><td>${h(dataBreve(m.data))}</td><td><span class="stato${m.tipo === 'entrata' ? ' stato--ok' : ''}">${m.tipo === 'entrata' ? 'Entrata' : 'Spesa'}</span></td>
-        <td>${h(m.gommone)}</td><td>${h(nomeCat(m.categoria))}</td><td>${h(m.fornitore || '')}${m.fornitore && m.descrizione ? '<br>' : ''}<span class="testo-2">${h(m.descrizione || '')}</span><br><span class="testo-2">Scritto da ${h(m.creatoDaNome || m.creatoDa)}</span>${m.nelRendiconto ? '<br><span class="stato">Già nelle spese di bordo: non contata due volte</span>' : ''}</td>
+        <td>${h(m.gommone)}</td><td>${h(nomeCat(m.categoria))}</td><td>${h(m.fornitore || '')}${m.fornitore && m.descrizione ? '<br>' : ''}<span class="testo-2">${h(m.descrizione || '')}</span><br><span class="testo-2">Scritto da ${h(m.creatoDaNome || m.creatoDa)}</span></td>
         <td class="num">${euro(m.importo)}<br><span class="testo-2">IVA ${m.aliquotaIva}%${m.tipo === 'spesa' ? (m.ivaDetraibile ? ' detraibile' : ' non detraibile') : ''}</span></td>
-        <td>${m.documentoId ? `<a href="/api/conti/documenti?id=${m.documentoId}" target="_blank" rel="noopener">Apri</a>` : '—'}</td>
         <td class="non-stampare"><div class="azioni-riga"><button class="btn btn--bordo btn--piccolo" type="button" data-modifica-mov="${m.id}">Modifica</button><button class="btn btn--bordo btn--piccolo" type="button" data-cancella-mov="${m.id}">Cancella</button></div></td></tr>`).join('')
-        : '<tr><td class="vuota" colspan="8">Niente ancora per questa vista.</td></tr>'}</tbody></table></div>`;
+        : '<tr><td class="vuota" colspan="7">Niente ancora per questa vista.</td></tr>'}</tbody></table></div>`;
   }
   $('[data-movimenti]').addEventListener('click', async (ev) => {
     const t = ev.target as Element;
@@ -159,36 +166,32 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
         modulo.importo.value = String(m.importo).replace('.', ','); modulo.aliquota_iva.value = String(m.aliquotaIva);
         modulo.fornitore.value = m.fornitore || ''; modulo.descrizione.value = m.descrizione || '';
         (modulo.elements.namedItem('iva_detraibile') as HTMLInputElement).checked = m.ivaDetraibile;
-        (modulo.elements.namedItem('documento_id') as HTMLInputElement).value = m.documentoId || '';
         (modulo.elements.namedItem('id') as HTMLInputElement).value = m.id;
-        (modulo.elements.namedItem('nel_rendiconto') as HTMLInputElement).value = m.nelRendiconto ? '1' : '';
         $('[data-salva-movimento]').textContent = 'Salva le modifiche';
-        $('[data-esito-lettura]').textContent = m.documentoId ? 'Lo scontrino allegato resta. Puoi caricarne un altro per sostituirlo.' : '';
+        $('[data-esito-lettura]').textContent = '';
         modulo.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } catch (e) { errore(e); }
   });
 
-  // Scontrino o fattura: si carica subito e si prova a leggerlo.
+  // Scontrino o fattura: si legge subito; il file non si salva e il campo si svuota.
   $<HTMLInputElement>('[data-file-movimento]').addEventListener('change', async (ev) => {
     const input = ev.target as HTMLInputElement;
     const file = input.files?.[0];
     const esito = $('[data-esito-lettura]');
     if (!file) return;
-    esito.textContent = 'Carico e leggo il documento…';
+    esito.textContent = 'Leggo il documento…';
     try {
-      const r = await caricaScontrino(file);
-      (modulo.elements.namedItem('documento_id') as HTMLInputElement).value = String(r.documento.id);
+      const r = await leggiScontrino(file);
       if (r.lettura) { modulo.tipo.value = 'spesa'; aggiornaCategorie(); }
       const fatti = riempiDaLettura(modulo, r.lettura);
-      esito.textContent = fatti.length ? `Documento caricato. Ho letto: ${fatti.join(', ')}. Controlla i dati prima di salvare.` : `Documento caricato. ${r.messaggio || 'Compila i campi a mano.'}`;
-    } catch (e) { esito.textContent = (e as Error).message; input.value = ''; }
+      esito.textContent = fatti.length ? `Ho letto: ${fatti.join(', ')}. Controlla i dati prima di salvare. Il file non è stato salvato.` : (r.messaggio || 'Non ho trovato dati da leggere: compila i campi a mano.');
+    } catch (e) { esito.textContent = (e as Error).message; }
+    input.value = '';
   });
 
   modulo.addEventListener('reset', () => setTimeout(() => {
-    (modulo.elements.namedItem('documento_id') as HTMLInputElement).value = '';
     (modulo.elements.namedItem('id') as HTMLInputElement).value = '';
-    (modulo.elements.namedItem('nel_rendiconto') as HTMLInputElement).value = '';
     modulo.data.value = oggiRoma();
     $('[data-salva-movimento]').textContent = 'Salva';
     $('[data-esito-lettura]').textContent = '';
@@ -204,8 +207,7 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
       await api('/api/conti/movimenti', { corpo: {
         id: Number(val('id')) || undefined, tipo: val('tipo'), data: val('data'), barca: val('barca'), categoria: val('categoria'),
         importo: val('importo'), aliquota_iva: Number(val('aliquota_iva')), iva_detraibile: (modulo.elements.namedItem('iva_detraibile') as HTMLInputElement).checked,
-        fornitore: val('fornitore'), descrizione: val('descrizione'), documento_id: Number(val('documento_id')) || null,
-        nel_rendiconto: val('nel_rendiconto') === '1',
+        fornitore: val('fornitore'), descrizione: val('descrizione'),
       } });
       modulo.reset();
       ok.textContent = 'Salvato. La dashboard è aggiornata.';
@@ -244,6 +246,21 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
     } catch (e) { errore(e); }
   });
 
+  // ---------- Commissioni dei canali ----------
+  function campiCommissioni() {
+    $('[data-campi-commissioni]').innerHTML = dati.commissioni.map((c: any) =>
+      `<div class="campo"><label for="cm-${h(c.id)}">${h(c.nome)} (%)</label><input id="cm-${h(c.id)}" data-canale="${h(c.id)}" inputmode="decimal" value="${String(c.percentuale).replace('.', ',')}" /></div>`).join('');
+  }
+  moduloComm.addEventListener('submit', async (ev) => {
+    ev.preventDefault(); pulisciErrore();
+    const valori = Object.fromEntries([...moduloComm.querySelectorAll<HTMLInputElement>('[data-canale]')].map((i) => [i.dataset.canale, i.value.trim() || '0']));
+    try {
+      await api('/api/gestione/conti', { corpo: { commissioni: valori } });
+      await carica();
+      $('[data-ok-commissioni]').hidden = false;
+    } catch (e) { errore(e); }
+  });
+
   // ---------- Excel ----------
   $('[data-excel-conti]').addEventListener('click', async () => {
     if (!dati) await carica();
@@ -261,8 +278,9 @@ export function avviaConti({ errore, pulisciErrore }: { errore: (e: unknown) => 
     for (const c of dati.categorieSpesa) cat.push([c.nome, ...dati.barche.map((b: any) => dati.perBarca[b.id].categorie[c.id]?.speso ?? 0), dati.flotta.categorie[c.id]?.speso ?? 0, dati.flotta.categorie[c.id]?.budget ?? 0]);
     fogli.push({ nome: 'Spese per categoria', righe: cat });
     const tutti = (await api(`/api/conti/movimenti?anno=${dati.anno}`)).movimenti;
-    fogli.push({ nome: 'Movimenti a mano', righe: [['Data', 'Tipo', 'Gommone', 'Categoria', 'Fornitore', 'Descrizione', 'Importo €', 'IVA %', 'IVA detraibile', 'Documento', 'Scritto da'],
-      ...tutti.map((m: any) => [m.data, m.tipo, m.gommone, nomeCat(m.categoria), m.fornitore || '', m.descrizione || '', m.importo, m.aliquotaIva, m.tipo === 'spesa' ? (m.ivaDetraibile ? 'sì' : 'no') : '', m.documentoId ? `${location.origin}/api/conti/documenti?id=${m.documentoId}` : '', m.creatoDaNome || ''])] });
+    fogli.push({ nome: 'Vendite per canale', righe: [['Canale', 'Prenotazioni', 'Incassato €', 'Commissione %', 'Commissioni €'], ...dati.canali.map((c: any) => [c.nome, c.prenotazioni, c.lordo, c.percentuale ?? 'provvigione', c.commissioni])] });
+    fogli.push({ nome: 'Movimenti a mano', righe: [['Data', 'Tipo', 'Gommone', 'Categoria', 'Fornitore', 'Descrizione', 'Importo €', 'IVA %', 'IVA detraibile', 'Scritto da'],
+      ...tutti.map((m: any) => [m.data, m.tipo, m.gommone, nomeCat(m.categoria), m.fornitore || '', m.descrizione || '', m.importo, m.aliquotaIva, m.tipo === 'spesa' ? (m.ivaDetraibile ? 'sì' : 'no') : '', m.creatoDaNome || ''])] });
     scaricaXlsx(`conti-stagione-${dati.anno}.xlsx`, fogli);
   });
 

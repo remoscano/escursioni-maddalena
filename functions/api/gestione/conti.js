@@ -1,10 +1,11 @@
 // Dashboard dei conti: obiettivi contro realizzato, per gommone e per tutta la flotta.
 // GET  /api/gestione/conti?anno= → tutto quello che serve alla scheda Conti
 // POST /api/gestione/conti { anno, barca, ricaviMese: {5: euro, ...}, uscite, passeggeri, spese: {categoria: euro} } → salva gli obiettivi
-import { categorieSpesa, categorieEntrata, aliquoteIva, mesiStagione, stimaCommissioniPiattaforme, COMUNE, ordineMesi, periodoStagione, stagioneDi } from '../../../src/data/conti.js';
+//      /api/gestione/conti { commissioni: { GetYourGuide: 25, ... } } → salva le percentuali di commissione dei canali
+import { categorieSpesa, categorieEntrata, aliquoteIva, mesiStagione, canaliCommissione, COMUNE, ordineMesi, periodoStagione, stagioneDi } from '../../../src/data/conti.js';
 import { registra } from '../../_lib/db.js';
 import { richiedi } from '../../_lib/accessi.js';
-import { conteggi, ebitda, salvaObiettivi, barcheConti, barcaValida } from '../../_lib/conti.js';
+import { conteggi, ebitda, salvaObiettivi, salvaCommissioni, barcheConti, barcaValida } from '../../_lib/conti.js';
 import { Errore, json, leggiJson, controllaOrigine, oraRoma } from '../../_lib/util.js';
 
 const e = (c) => Math.round(c) / 100;
@@ -41,7 +42,7 @@ export async function onRequestGet({ request, env }) {
   const oggi = oraRoma().data;
   const anno = Number(new URL(request.url).searchParams.get('anno')) || Math.max(stagioneDi(oggi), 2027);
   if (anno < 2026 || anno > 2100) throw new Errore(400, 'Anno non valido.');
-  const { barche, obiettivi } = await conteggi(env.DB, { anno, oggi });
+  const { barche, obiettivi, canali, percentuali } = await conteggi(env.DB, { anno, oggi });
   // Flotta = somma di tutti i gommoni e delle spese comuni.
   const flotta = { ricavi: 0, prenotato: 0, uscite: new Set(), passeggeri: 0, spese: 0, ivaDetraibile: 0, perCategoria: {}, perMese: {} };
   const obFlotta = { ricaviMese: {}, uscite: 0, passeggeri: 0, spese: {} };
@@ -62,7 +63,11 @@ export async function onRequestGet({ request, env }) {
   return json({
     anno, oggi, periodo: periodoStagione(anno),
     barche: barcheConti(),
-    categorieSpesa, categorieEntrata, aliquoteIva, stimaCommissioniPiattaforme,
+    categorieSpesa, categorieEntrata, aliquoteIva,
+    commissioni: canaliCommissione.map((c) => ({ ...c, percentuale: percentuali[c.id] })),
+    canali: [...canali.entries()].map(([id, c]) => ({ id, nome: id === 'struttura' ? 'Strutture partner' : canaliCommissione.find((x) => x.id === id)?.nome ?? id,
+      prenotazioni: c.prenotazioni, lordo: e(c.lordo), commissioni: e(c.commissioni), percentuale: id === 'struttura' ? null : percentuali[id] ?? 0 }))
+      .sort((a, b) => b.lordo - a.lordo),
     flotta: riepilogo(flotta, obFlotta),
     perBarca: Object.fromEntries(barcheConti().map((b) => [b.id, riepilogo(barche.get(b.id), obiettivi.get(b.id))])),
   });
@@ -72,6 +77,11 @@ export async function onRequestPost({ request, env }) {
   controllaOrigine(request);
   const u = await richiedi(env.DB, request, 'gestione');
   const b = await leggiJson(request, 8000);
+  if (b.commissioni) {
+    const n = await salvaCommissioni(env.DB, b.commissioni);
+    await registra(env.DB, `gestione:${u.id}`, 'commissioni-salvate', { canali: n });
+    return json({ ok: true });
+  }
   const anno = Number(b.anno);
   if (!Number.isInteger(anno) || anno < 2026 || anno > 2100) throw new Errore(400, 'Anno non valido.');
   if (!barcaValida(b.barca)) throw new Errore(400, 'Gommone non valido.');

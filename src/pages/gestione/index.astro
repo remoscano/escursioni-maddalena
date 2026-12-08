@@ -195,7 +195,8 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
           <div class="area-scheda non-stampare" style="margin-top:20px">
             <h2>Scrivi un'entrata o una spesa</h2>
             <form class="riga-campi" data-modulo-movimento novalidate>
-              <div class="campo intero-riga"><label for="mv-file">Scontrino o fattura (foto o PDF, facoltativo)</label><input id="mv-file" name="file" type="file" accept="image/*,application/pdf" data-file-movimento /></div>
+              <div class="campo intero-riga"><label for="mv-file">Leggi i dati da uno scontrino o da una fattura (foto o PDF, facoltativo)</label><input id="mv-file" name="file" type="file" accept="image/*,application/pdf" data-file-movimento /></div>
+              <p class="testo-2 intero-riga">Il file serve solo a leggere i dati: non viene salvato e si cancella subito dopo la lettura.</p>
               <p class="testo-2 intero-riga" data-esito-lettura aria-live="polite"></p>
               <div class="campo"><label for="mv-tipo">Tipo</label><select id="mv-tipo" name="tipo"><option value="spesa">Spesa</option><option value="entrata">Entrata</option></select></div>
               <div class="campo"><label for="mv-data">Data</label><input id="mv-data" name="data" type="date" required /></div>
@@ -206,8 +207,6 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
               <div class="campo"><label for="mv-fornitore">Fornitore o cliente</label><input id="mv-fornitore" name="fornitore" maxlength="120" /></div>
               <div class="campo"><label for="mv-descr">Descrizione</label><input id="mv-descr" name="descrizione" maxlength="300" /></div>
               <label class="spunta-riga" data-riga-detraibile><input type="checkbox" name="iva_detraibile" checked /> IVA detraibile (c'è fattura)</label>
-              <input type="hidden" name="documento_id" />
-              <input type="hidden" name="nel_rendiconto" />
               <input type="hidden" name="id" />
               <div class="azioni-riga intero-riga"><button class="btn btn--wa btn--piccolo" type="submit" data-salva-movimento>Salva</button><button class="btn btn--bordo btn--piccolo" type="reset">Svuota</button></div>
               <p class="messaggio-ok intero-riga" data-ok-movimento hidden></p>
@@ -218,6 +217,16 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
             <h2>Entrate e spese scritte a mano</h2>
             <div data-movimenti></div>
           </div>
+
+          <details class="area-scheda non-stampare" style="margin-top:20px" data-box-commissioni>
+            <summary><h2 style="display:inline">Commissioni dei canali</h2> <span class="testo-2">(percentuale trattenuta da ogni piattaforma)</span></summary>
+            <form class="pila" style="gap:14px;margin-top:14px" data-modulo-commissioni novalidate>
+              <p class="testo-2">Si applica al totale di ogni prenotazione di quel canale e finisce tra le spese, categoria Commissioni. Scrivi le percentuali dei vostri contratti: il 25% di partenza è solo una stima. Le strutture partner non sono qui: la loro provvigione è già in ogni prenotazione.</p>
+              <div class="riga-campi" data-campi-commissioni></div>
+              <div class="azioni-riga"><button class="btn btn--wa btn--piccolo" type="submit">Salva le commissioni</button></div>
+              <p class="messaggio-ok" data-ok-commissioni hidden>Commissioni salvate. La dashboard è aggiornata.</p>
+            </form>
+          </details>
 
           <details class="area-scheda non-stampare" style="margin-top:20px" data-box-obiettivi>
             <summary><h2 style="display:inline">Obiettivi</h2> <span class="testo-2">(si cambiano qui, gommone per gommone)</span></summary>
