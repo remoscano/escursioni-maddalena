@@ -27,7 +27,7 @@ const it = {
     nonTrovato: 'Buono non trovato',
     buono: (per) => `Buono regalo${per ? ` per ${per}` : ''}`,
     da: (nome) => `Da ${nome}`,
-    vale: (fino, indirizzo) => `Vale su tutte le escursioni in gommone nell'Arcipelago di La Maddalena${fino ? `, fino al ${fino}` : ''}. Per usarlo prenota su ${indirizzo} e scrivi il codice nel riepilogo.`,
+    vale: (fino, indirizzo) => `Vale su tutte le escursioni in gommone nell'Arcipelago di La Maddalena${fino ? `, fino a ${fino}` : ''}. Per usarlo prenota su ${indirizzo} e scrivi il codice nel riepilogo.`,
     credito: (importo) => `Credito ancora disponibile: ${importo}`,
     stampa: 'Stampa o salva in PDF', prenota: "Prenota un'escursione",
     waHo: (c) => `Ciao! Ho il buono regalo ${c}.`,
