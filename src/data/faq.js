@@ -1,6 +1,7 @@
 // Domande frequenti. "risposta" può contenere un segnaposto: se "mancante" è valorizzato,
 // sul sito compare un segnaposto rosa al posto del dato ancora da inserire.
 // "regola" collega la risposta a un campo di sito.regole: quando lo compili, il segnaposto sparisce.
+import { portiEsclusiveIn } from './traduzioni.js';
 import { cifra } from './formato.js';
 
 import { regole as regoleP, testoChiusuraOnline, testoDopoChiusura, prezzoDa, offerte } from './prenotazioni.js';
@@ -42,7 +43,12 @@ export const faq = [
         // Ricerche "escursioni la maddalena da palau" (Semrush, 16 novembre 2026).
         id: 'palau',
         domanda: 'Si può salire a bordo a Palau?',
-        risposta: `Sì. Palau è uno dei nostri tre imbarchi, con La Maddalena e Cannigione. Nelle uscite di gruppo si parte da Palau alle ${palauMattina} e a fine giornata si rientra a Palau. In esclusiva (tour privato e Corsica) scegli tu se partire da La Maddalena, da Palau o da Cannigione. Il prezzo è lo stesso.`,
+        risposta: `Sì. Palau è uno dei nostri tre imbarchi, con La Maddalena e Cannigione. Nelle uscite di gruppo si parte da Palau alle ${palauMattina} e a fine giornata si rientra a Palau. In esclusiva (tour privato e Corsica) scegli tu se partire da La Maddalena, da Palau o da Cannigione: il prezzo è lo stesso. In esclusiva si parte anche da altri porti del nord Sardegna.`,
+      },
+      {
+        id: 'porti',
+        domanda: 'Da quali porti si parte in esclusiva?',
+        risposta: `Dai nostri tre imbarchi, La Maddalena, Palau e Cannigione, e anche da ${portiEsclusiveIn('o')}. Vale per il tour privato, la Corsica e il Sunset in esclusiva. Dagli altri porti l'orario lo concordiamo con te; il carburante è a parte, come in tutte le esclusive.`,
       },
       {
         id: 'cancellare',

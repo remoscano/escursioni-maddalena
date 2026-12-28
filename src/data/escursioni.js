@@ -3,7 +3,7 @@
 // I valori vuoti ('') diventano segnaposto rosa sul sito.
 import { cifra } from './formato.js';
 
-import { prezzoDa, offerte, gommoniPer, imbarchiPer, postiPer, regole } from './prenotazioni.js';
+import { prezzoDa, offerte, gommoniPer, imbarchiPer, postiPer, regole, portiEsclusive } from './prenotazioni.js';
 import { sito } from './sito.js';
 
 const pranzo7 = sito.pranzo7; // testo unico del pranzo del Tour delle 7 isole
@@ -224,7 +224,7 @@ export const escursioni = [
     titolo: 'Tour privato in esclusiva',
     titoloSeo: 'Gommone con skipper La Maddalena: tour privato in esclusiva',
     titoloPagina: 'Gommone con skipper a La Maddalena: tour privato in esclusiva',
-    descrizioneSeo: `Noleggio gommone con skipper a La Maddalena: tour privato in esclusiva per la giornata intera, fino a ${posti('tour-privato')} persone, da La Maddalena, Palau o Cannigione. Da ${cifra(da('tour-privato').barca)} €.`,
+    descrizioneSeo: `Gommone con skipper a La Maddalena: tour privato in esclusiva di un giorno, fino a ${posti('tour-privato')} persone, da La Maddalena, Palau, Cannigione e altri porti. Da ${cifra(da('tour-privato').barca)} €.`,
     etichette: ['Esclusiva', 'Su misura'],
     breve: 'Il gommone in esclusiva per famiglie, amici o aziende, con l\'itinerario su misura.',
     intro:
@@ -237,7 +237,7 @@ export const escursioni = [
     prezzoBambini: null,
     prezzoGommone: true,
     postiMax: posti('tour-privato'),
-    fatti: [`Imbarco a ${daDove('tour-privato')}`, 'Itinerario su misura'],
+    fatti: [`Imbarco a ${daDove('tour-privato')} e in altri ${portiEsclusive.length} porti`, 'Itinerario su misura'],
     foto: {
       copertina: 'Il gommone all\'ancora nell\'acqua trasparente, con un ospite che nuota con la maschera',
       galleria: [
@@ -252,7 +252,7 @@ export const escursioni = [
     numeri: [],
     programma: [
       // In esclusiva si sale da un solo porto (Remo, 16 novembre 2026).
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione.` },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione. Oppure da un altro porto del nord Sardegna, da ${portiEsclusive[0].nome} a ${portiEsclusive.at(-1).nome}: l'orario lo concordiamo con te.` },
       { tipo: 'sosta', n: '1', titolo: 'Le soste che scegliete voi', luogo: 'Su misura', testo: "Il giro delle 7 isole o solo le cale più tranquille: lo skipper vi propone l'itinerario in base al vento del giorno. Per la Corsica c'è l'escursione dedicata, anche quella in esclusiva." },
       { tipo: 'rientro', titolo: 'Rientro', testo: 'Quando volete, entro la durata concordata.' },
     ],
@@ -270,7 +270,7 @@ export const escursioni = [
     nomeLink: 'Escursione in Corsica', // testo dei link interni: le parole delle ricerche
     titoloSeo: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
     titoloPagina: 'Escursione in Corsica da La Maddalena: Lavezzi e Bonifacio',
-    descrizioneSeo: `Escursione in barca dalla Sardegna alla Corsica, da ${daDove('corsica')}: isola Lavezzi, pranzo a Bonifacio e isola Piana, in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
+    descrizioneSeo: `Escursione in Corsica da La Maddalena, Palau, Cannigione e altri porti: isola Lavezzi, pranzo a Bonifacio e isola Piana, in esclusiva. Da ${cifra(da('corsica').barca)} €.`,
     etichette: ['Esclusiva', 'Giornata intera'],
     breve: "Gommone in esclusiva, giornata intera: isola Lavezzi, pranzo a Bonifacio (se vuoi) e isola Piana.",
     intro:
@@ -282,7 +282,7 @@ export const escursioni = [
     prezzoBambini: null,
     prezzoGommone: true,
     postiMax: posti('corsica'),
-    fatti: ['Gommone in esclusiva', `Imbarco a ${daDove('corsica')}`, "Serve un documento valido per l'espatrio"],
+    fatti: ['Gommone in esclusiva', `Imbarco a ${daDove('corsica')} e in altri ${portiEsclusive.length} porti`, "Serve un documento valido per l'espatrio"],
     foto: {
       copertina: "L'isola Lavezzi vista dal mare",
       galleria: [
@@ -296,7 +296,7 @@ export const escursioni = [
     mappa: false,
     numeri: [],
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.cannigione)[0]} da Cannigione: scegli tu il porto più comodo.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.cannigione)[0]} da Cannigione: scegli tu il porto più comodo. Oppure da un altro porto del nord Sardegna, da ${portiEsclusive[0].nome} a ${portiEsclusive.at(-1).nome}: l'orario lo concordiamo con te.` },
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: il cuore della riserva naturale delle Bocche di Bonifacio, con graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Lavezzi e Piana.

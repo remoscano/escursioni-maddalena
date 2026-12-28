@@ -5,6 +5,7 @@ import BoxInfo from '../components/BoxInfo.astro';
 import Icona from '../components/Icona.astro';
 import Dato from '../components/Dato.astro';
 import SezioneRichiesta from '../components/SezioneRichiesta.astro';
+import PortiEsclusive from '../components/PortiEsclusive.astro';
 import { datiLingua } from '../data/lingua.js';
 import { regole, offerte } from '../data/prenotazioni.js';
 const L = datiLingua(Astro.url);
@@ -52,6 +53,12 @@ const porti = [
               : <p><Dato e="Link Google Maps del punto di ritrovo" /></p>}
           </div>
         ))}
+        <div class="box">
+          <span class="box__icona"><Icona nome="ancora" size={24} tratto={1.8} /></span>
+          <h3>{L.testi.escursione.pratiche.altriPorti}</h3>
+          <p>{L.testi.escursione.pratiche.altriPortiTesto}</p>
+          <PortiEsclusive />
+        </div>
       </div>
     </div>
   </section>

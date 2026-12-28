@@ -1,6 +1,7 @@
 // English version of src/data/faq.js. Same ids, so pages pick the same questions in both languages.
 // Answers describe booking on WhatsApp; with online booking on, src/data/faq-online.js changes some of them.
 // Prices come from the single price list (src/data/prenotazioni.js), never typed by hand.
+import { portiEsclusiveIn } from '../traduzioni.js';
 import { cifra } from '../formato.js';
 
 import { prezzoDa, offerte, regole } from '../prenotazioni.js';
@@ -33,7 +34,12 @@ const gruppi = [
       {
         id: 'palau',
         domanda: 'Can I board in Palau?',
-        risposta: `Yes. Palau is one of our three boarding points, with La Maddalena and Cannigione. On group tours we leave from Palau at ${palauMattina} and come back to Palau at the end of the day. On private tours (private boat tour and Corsica) you choose whether to leave from La Maddalena, Palau or Cannigione. The price is the same.`,
+        risposta: `Yes. Palau is one of our three boarding points, with La Maddalena and Cannigione. On group tours we leave from Palau at ${palauMattina} and come back to Palau at the end of the day. On private tours (private boat tour and Corsica) you choose whether to leave from La Maddalena, Palau or Cannigione: the price is the same. Private tours can also leave from other ports in northern Sardinia.`,
+      },
+      {
+        id: 'porti',
+        domanda: 'Which ports do private tours leave from?',
+        risposta: `From our three boarding points, La Maddalena, Palau and Cannigione, and also from ${portiEsclusiveIn('or')}. This applies to the private boat tour, Corsica and the Private Sunset. From the other ports we agree the time with you; fuel is extra, as on all private tours.`,
       },
       {
         id: 'cancellare',

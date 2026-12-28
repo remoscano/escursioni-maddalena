@@ -9,6 +9,7 @@ import Mappa from '../components/Mappa.astro';
 import Faq from '../components/Faq.astro';
 import SezioneRichiesta from '../components/SezioneRichiesta.astro';
 import DatiStrutturati from '../components/DatiStrutturati.astro';
+import PortiEsclusive from '../components/PortiEsclusive.astro';
 import { datiLingua } from '../data/lingua.js';
 import { fotoGalleria, fotoPiatto, fotoCopertina } from '../data/foto.js';
 import { Image } from 'astro:assets';
@@ -25,10 +26,10 @@ const toni = ['acqua', 'rosa', 'acqua', 'sabbia', 'acqua'] as const;
 
 const faqPerEscursione: Record<string, string[]> = {
   'tour-7-isole': ['prezzi', 'palau', 'maestrale', 'cancellare', 'minimo', 'pranzo', 'spiaggia-rosa', 'bambini', 'pagare', 'animali'],
-  'corsica': ['pagare', 'maestrale', 'cancellare', 'bambini', 'animali'],
+  'corsica': ['porti', 'pagare', 'maestrale', 'cancellare', 'bambini', 'animali'],
   'mezza-giornata': ['prezzi', 'palau', 'maestrale', 'cancellare', 'minimo', 'bambini', 'pagare', 'animali'],
   tramonto: ['maestrale', 'cancellare', 'minimo', 'bambini', 'pagare', 'animali'],
-  'tour-privato': ['pagare', 'maestrale', 'cancellare', 'bambini', 'animali'],
+  'tour-privato': ['porti', 'pagare', 'maestrale', 'cancellare', 'bambini', 'animali'],
 };
 const suRichiesta = e.prezzoAdulti === 'su richiesta';
 const prenotabile = L.prenotaOnline && Boolean(offerte[e.slug]);
@@ -233,6 +234,13 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
             <p><Dato v={imbarchi.cannigione.molo} e={T.pratiche.moloIndirizzo} />, {T.pratiche.ritrovo(regole.anticipoRitrovo.cannigione)}{orarioRitrovo && <Fragment>{` (${T.pratiche.alle} `}<Dato v={imbarchi.cannigione.ritrovo} e="ora" />{` ${T.pratiche.usciteMattino})`}</Fragment>}.</p>
             <p>{T.pratiche.comodoCannigione}</p>
             <p><a href={paginaCannigione.href} class="link-freccia">{paginaCannigione.titoloPagina}<Icona nome="destra" size={18} /></a></p>
+          </div>
+        )}
+        {(esclusiva || e.slug === 'tramonto') && (
+          <div class="box">
+            <h3>{esclusiva ? T.pratiche.altriPorti : T.pratiche.altriPortiSunset}</h3>
+            <p>{esclusiva ? T.pratiche.altriPortiTesto : T.pratiche.altriPortiTestoSunset}</p>
+            <PortiEsclusive />
           </div>
         )}
         <div class="box">

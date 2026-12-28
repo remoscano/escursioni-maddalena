@@ -1,7 +1,7 @@
 // Strumenti comuni alle traduzioni (src/data/en/, es/, fr/, de/): orari e prezzi presi dal listino unico
 // (prenotazioni.js), così ogni lingua scrive solo le parole e mai i numeri.
 
-import { prezzoDa, offerte, imbarchiPer, gommoni } from './prenotazioni.js';
+import { prezzoDa, offerte, imbarchiPer, gommoni, portiEsclusive } from './prenotazioni.js';
 import { escursioni as escursioniIt } from './escursioni.js';
 import { sito as sitoIt } from './sito.js';
 
@@ -33,6 +33,12 @@ export const minimoGruppo = offerte['tour-7-isole'].minimo;
 
 // "La Maddalena, Palau o Cannigione" nella lingua giusta (tre imbarchi alla pari, Remo 3 dicembre 2026).
 // Il primo argomento non si usa più (era la parola per "passaggio a Palau"): resta per non cambiare le chiamate.
+// Gli altri porti delle esclusive (Santa Teresa Gallura ... Porto Cervo), nella lingua giusta: "A, B o C".
+export const portiEsclusiveIn = (o) => {
+  const n = portiEsclusive.map((p) => p.nome);
+  return `${n.slice(0, -1).join(', ')} ${o} ${n.at(-1)}`;
+};
+
 export const daDoveIn = (_passaggio, o) => (slug) => {
   const id = imbarchiPer(slug).map((i) => i.id);
   const nomi = [id.includes('maddalena') && 'La Maddalena', id.includes('palau') && 'Palau', id.includes('cannigione') && 'Cannigione'].filter(Boolean);

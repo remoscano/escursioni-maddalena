@@ -1,0 +1,10 @@
+---
+// Elenco dei porti delle sole esclusive (Santa Teresa Gallura ... Porto Cervo).
+// In italiano ogni nome porta alla pagina del porto; nelle lingue senza quelle pagine resta solo il nome.
+import { datiLingua } from '../data/lingua.js';
+import { portiEsclusive } from '../data/prenotazioni.js';
+const L = datiLingua(Astro.url);
+const pagine = L.pagineImbarco.filter((p: any) => p.soloEsclusive);
+const porti = portiEsclusive.map((p) => ({ nome: p.nome, href: pagine.find((x: any) => x.id === p.id)?.href }));
+---
+<p class="link-porti">{porti.map((p, i) => <Fragment>{i > 0 && ' · '}{p.href ? <a href={p.href}>{p.nome}</a> : <span>{p.nome}</span>}</Fragment>)}</p>
