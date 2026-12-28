@@ -215,6 +215,7 @@ Senza i punti 2–3 si può comunque aprire il sito "vetrina" con prenotazione s
 - [ ] IN ATTESA (Remo, 8 dicembre 2026): forse si toglieranno le mezze giornate da tutti i gommoni. Non fare niente finché Remo non conferma
 
 ### 28 dicembre 2026
+- [x] SEO tecnica delle pagine dei porti (Remo, 28 dicembre 2026, obiettivo "escursione alla Maddalena + porto"): dati per Google `TouristTrip` + briciole + domande anche nelle pagine di Palau, Cannigione e dei 9 porti (`tipo="imbarco"` in `DatiStrutturati.astro`), due domande per porto (`domandeExtra` in `imbarchi.js`: si può partire da lì? ci sono uscite di gruppo?), porti delle esclusive in `areaServed`; nuovo `/llms.txt` generato dai dati (`src/pages/llms.txt.js`): escursioni con prezzi, imbarchi, 9 porti, fatti utili, lingue
 - [x] Porti delle sole esclusive, menu a tendina dell'imbarco e 9 pagine dei porti (vedi "Tecnica"), ramo `imbarchi-esclusive`
 - [x] Esclusive solo giornata intera su tutto il sito e in 5 lingue; Sunset in esclusiva separato dal tour privato (prezzo e voce propri); porti nuovi con orari da concordare e carburante a parte
 - [ ] Se il prezzo cambia in base al porto: da chiedere al cliente

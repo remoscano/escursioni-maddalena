@@ -18,6 +18,8 @@ const T = L.testi.imbarco;
 const euro = L.testi.scheda.euro;
 const richiesta = (slug: string) => (L.prenotaOnline ? L.link(`/prenota/?escursione=${slug}`) : L.link(`/richiesta/?escursione=${slug}`));
 const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
+// Domande: prima quelle sul porto (solo nelle pagine dei porti delle esclusive), poi quelle comuni.
+const domande = [...(p.domandeExtra ?? []), ...L.domande(p.faq)];
 // Foto delle pagine dei porti: quella del porto se il file c'è, altrimenti quella di riserva.
 const fotoPagina = (p.foto ?? []).map((f: any) => {
   const scelta = foto(f.porto.percorso) ? f.porto : f.riserva;
@@ -25,7 +27,7 @@ const fotoPagina = (p.foto ?? []).map((f: any) => {
 });
 ---
 <Base titolo={p.titoloSeo} descrizione={p.descrizioneSeo}>
-  <DatiStrutturati slot="head" tipo="faq" domande={L.domande(p.faq)} />
+  <DatiStrutturati slot="head" tipo="imbarco" pagina={p} domande={domande} />
   <section class="testa-tour" aria-labelledby="imbarco-titolo">
     <div class="contenitore">
       <nav class="briciole" aria-label={L.testi.escursione.seiQui}>
@@ -108,7 +110,7 @@ const fotoPagina = (p.foto ?? []).map((f: any) => {
         <h2 id="faq-titolo" class="titolo-sezione">{p.titoloDomande}</h2>
         <a href={L.link('/domande-frequenti/')} class="link-freccia">{L.testi.escursione.faq.tutte}<Icona nome="destra" size={18} /></a>
       </div>
-      <Faq domande={L.domande(p.faq)} />
+      <Faq domande={domande} />
     </div>
   </section>
 

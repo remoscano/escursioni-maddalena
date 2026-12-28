@@ -238,7 +238,18 @@ const pagineEsclusive = portiEsclusive.map((x) => {
     ritrovoTesto: `Ritrovo ${anticipoDi(x.id)} minuti prima della partenza concordata`,
     escursioni: esclusiveDa(x.id),
     nota: `Da ${x.nome} partono solo le escursioni in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva. Gli orari sono flessibili e il carburante è a parte.`,
-    faq: ['prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
+    // Domande sul porto, con le parole delle ricerche ("escursione arcipelago della Maddalena da ...").
+    domandeExtra: [
+      {
+        domanda: `Si può fare un'escursione all'arcipelago della Maddalena partendo da ${x.nome}?`,
+        risposta: `Sì, in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva, con gommone e skipper. Il punto d'imbarco a ${x.nome} e l'orario li concordiamo con te; il carburante è a parte.`,
+      },
+      {
+        domanda: `Da ${x.nome} ci sono anche le uscite di gruppo?`,
+        risposta: `No: da ${x.nome} partono solo le escursioni in esclusiva. Le uscite di gruppo (Tour delle 7 isole, mezza giornata, Sunset) partono da La Maddalena, Palau e Cannigione.`,
+      },
+    ],
+    faq: ['porti', 'prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
     foto: [1, 2, 3].map((n) => fotoPorto(x.id, n)),
   };
 });

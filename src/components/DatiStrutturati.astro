@@ -2,14 +2,15 @@
 // Dati per Google (schema.org, JSON-LD): chi siamo, le escursioni con i prezzi, le domande frequenti, il percorso nel sito.
 // Solo dati veri: quelli ancora vuoti in sito.js (indirizzo, P. IVA...) non vengono scritti.
 import { datiLingua } from '../data/lingua.js';
-import { offerte, prezzoDa, regole } from '../data/prenotazioni.js';
+import { offerte, prezzoDa, regole, portiEsclusive } from '../data/prenotazioni.js';
 
 interface Props {
-  tipo: 'attivita' | 'escursione' | 'faq';
+  tipo: 'attivita' | 'escursione' | 'faq' | 'imbarco';
   slug?: string;
+  pagina?: any;
   domande?: { domanda: string; risposta?: string; regola?: string }[];
 }
-const { tipo, slug, domande = [] } = Astro.props;
+const { tipo, slug, pagina: p, domande = [] } = Astro.props;
 const L = datiLingua(Astro.url);
 const { sito, escursioni } = L;
 const T = L.testi.datiStrutturati;
@@ -28,7 +29,7 @@ const attivita = {
   ...(sito.contatti.email ? { email: sito.contatti.email } : {}),
   ...(sito.azienda.indirizzo ? { address: { '@type': 'PostalAddress', streetAddress: sito.azienda.indirizzo, addressCountry: 'IT' } } : {}),
   ...(sito.azienda.partitaIva ? { vatID: sito.azienda.partitaIva } : {}),
-  areaServed: [T.arcipelago, 'La Maddalena', 'Palau', 'Cannigione'].map((name) => ({ '@type': 'Place', name })),
+  areaServed: [T.arcipelago, 'La Maddalena', 'Palau', 'Cannigione', ...portiEsclusive.map((x) => x.nome)].map((name) => ({ '@type': 'Place', name })),
   priceRange: '€€',
   ...((() => {
     const sameAs = [sito.recensioniGoogle, sito.social?.instagram, sito.social?.facebook].filter(Boolean);
@@ -78,9 +79,49 @@ if (tipo === 'escursione' && slug) {
     },
   ];
 }
+// Pagine dei punti di partenza (Palau, Cannigione e i porti delle esclusive): escursione con partenza da quel porto.
+if (tipo === 'imbarco' && p) {
+  const indirizzo = `${base}${p.href}`;
+  // Prezzo "da": il gommone in esclusiva nei porti delle sole esclusive, la mezza giornata a persona a Palau e Cannigione.
+  const prezzo = p.soloEsclusive ? prezzoDa('tour-privato') : prezzoDa('mezza-giornata');
+  dati = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: p.titoloPagina,
+      description: p.descrizioneSeo,
+      url: indirizzo,
+      touristType: p.soloEsclusive ? T.pubblicoEsclusiva : T.pubblicoGruppo,
+      provider: { '@id': idAttivita },
+      itinerary: { '@type': 'ItemList', itemListElement: [
+        { '@type': 'ListItem', position: 1, item: { '@type': 'Place', name: p.imbarco } },
+        { '@type': 'ListItem', position: 2, item: { '@type': 'TouristDestination', name: T.arcipelago } },
+      ] },
+      ...(prezzo ? { offers: {
+        '@type': 'Offer',
+        price: String(p.soloEsclusive ? prezzo.barca : prezzo.adulto),
+        priceCurrency: 'EUR',
+        description: p.soloEsclusive ? T.prezzoGommone : T.prezzoPersona,
+        url: indirizzo,
+        availability: L.prenotaOnline ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+        validFrom: regole.stagione.dal,
+        validThrough: regole.stagione.al,
+      } } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}${L.link('/')}` },
+        { '@type': 'ListItem', position: 2, name: T.escursioni, item: `${base}${L.link('/escursioni/')}` },
+        { '@type': 'ListItem', position: 3, name: p.briciola, item: indirizzo },
+      ],
+    },
+  ];
+}
 // Domande frequenti: solo quelle con una risposta già scritta.
 const risposte = domande.map((d) => ({ d, r: d.risposta || (d.regola ? (sito.regole as Record<string, string>)[d.regola] : '') })).filter((x) => x.r);
-if (risposte.length && (tipo === 'faq' || tipo === 'escursione')) {
+if (risposte.length && tipo !== 'attivita') {
   dati.push({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
