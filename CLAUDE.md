@@ -219,7 +219,7 @@ Senza i punti 2–3 si può comunque aprire il sito "vetrina" con prenotazione s
 - [x] Esclusive solo giornata intera su tutto il sito e in 5 lingue; Sunset in esclusiva separato dal tour privato (prezzo e voce propri); porti nuovi con orari da concordare e carburante a parte
 - [ ] Se il prezzo cambia in base al porto: da chiedere al cliente
 - [ ] Traduzioni delle 9 pagine dei porti
-- [ ] Foto vere dei porti (18 scatti, 2 per porto) da Remo: oggi foto di riserva
+- [x] Foto dei porti (18, due per porto) date da Remo il 28 dicembre 2026, in `src/assets/foto/porti/`; la terza resta di riserva (gommone). Alcune sembrano generate: da verificare prima del lancio come le altre foto
 
 ### 3 dicembre 2026
 - [x] Tre imbarchi alla pari (Remo): tolta in tutto il sito, in 5 lingue, la dicitura "passaggio a Palau" e le frasi "ti passiamo a prendere / il gommone passa a prendere" (e traduzioni), anche in condizioni, domande frequenti, pagina "da Palau", mappe, nota della prenotazione ed email di promemoria (note vuote, non si mostrano). Ora "La Maddalena, Palau e Cannigione" ovunque; vedi la regola "Porti"

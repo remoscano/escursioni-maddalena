@@ -182,16 +182,17 @@ const testiPorti = {
 
 // Foto delle pagine dei porti (28 dicembre 2026): 1 il porto, 2 un luogo del posto, 3 il gommone in esclusiva.
 // Il file src/assets/foto/porti/<id>-<n>.jpg, quando c'è, prende il posto della foto di riserva (presa dalle escursioni in esclusiva).
+// Testi alternativi delle foto date da Remo il 28 dicembre 2026, scritti su quello che si vede negli scatti.
 const scatti = {
-  'santa-teresa': ['Il porto di Santa Teresa Gallura, con le barche ormeggiate', 'Le rocce di granito di Capo Testa sul mare'],
-  'porto-pozzo': ["L'insenatura di Porto Pozzo con le barche ormeggiate", 'Il borgo di Porto Pozzo e la sua insenatura dall\'alto'],
-  'porto-rafael': ['Il pontile dello Yacht Club di Porto Rafael', 'La piazzetta di Porto Rafael sul mare'],
-  'cala-capra': ['La marina di Cala Capra, a Capo d\'Orso', "La Roccia dell'Orso, il masso di granito a forma di orso"],
-  'portu-mannu': ['Il pontile di Portu Mannu, a Palau', 'La costa di Palau di fronte all\'arcipelago'],
-  'le-saline': ['I pontili Le Saline, a Palau', 'Il mare di Palau con le isole dell\'arcipelago sullo sfondo'],
-  'baja-sardinia': ['Il porticciolo di Baja Sardinia', 'Una spiaggia di Baja Sardinia con l\'acqua turchese'],
-  'liscia-di-vacca': ['Il pontile di Liscia di Vacca', 'Una caletta della Costa Smeralda tra Liscia di Vacca e Porto Cervo'],
-  'porto-cervo': ['La marina di Porto Cervo con gli yacht ormeggiati', 'Il borgo di Porto Cervo visto dal mare'],
+  'santa-teresa': ['Una spiaggia di sabbia bianca con l\'acqua turchese a Santa Teresa Gallura', 'Le rocce di granito di Capo Testa e una caletta di acqua trasparente'],
+  'porto-pozzo': ['Scogli di granito e acqua trasparente sulla costa di Porto Pozzo', "L'insenatura di Porto Pozzo con i pontili, vista dall'alto"],
+  'porto-rafael': ['La caletta di Porto Rafael con i pontili e le case tra il granito', 'La piazzetta di Porto Rafael sul mare, con i tavolini all\'ombra'],
+  'cala-capra': ['La marina di Cala Capra con i pontili e le barche sul mare turchese', "La Roccia dell'Orso, il masso di granito a forma di orso sopra Palau"],
+  'portu-mannu': ['Un lungo pontile su una baia turchese, con le case tra la macchia', 'Palau dall\'alto, con una spiaggia e le isole dell\'arcipelago'],
+  'le-saline': ['Un pontile di legno sul mare calmo, con barche a vela all\'ancora', 'Il faro bianco e verde tra le rocce di granito, a Palau'],
+  'baja-sardinia': ['Il porticciolo con le barche e il mare dell\'arcipelago sullo sfondo', 'La spiaggia di Baja Sardinia con l\'acqua turchese e le barche in rada'],
+  'liscia-di-vacca': ['Una spiaggia con i pontili sul mare turchese e le case tra il verde', 'Un gommone ancorato in una caletta tra le rocce di granito'],
+  'porto-cervo': ['La marina di Porto Cervo dall\'alto, con le barche a vela e gli yacht ormeggiati', 'Il borgo di Porto Cervo e il porto con gli yacht, dall\'alto'],
 };
 // Foto di riserva, diverse da una pagina all'altra: [cartella/file, slug dell'escursione, indice della galleria (-1 = copertina)].
 const riserve = [
