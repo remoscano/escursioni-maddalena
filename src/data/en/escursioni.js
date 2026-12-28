@@ -8,7 +8,7 @@ import { prezzoDa, portiEsclusive } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
-  daDoveIn, escursioniTradotte,
+  daDoveIn, portiEsclusiveIn, escursioniTradotte,
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
@@ -179,7 +179,7 @@ const testi = {
     durata: 'Full day',
     orari: 'to be agreed',
     durataTesto: '7 hours',
-    fatti: [`Board in ${daDove('tour-privato')} or ${portiEsclusive.length} other ports`, 'Tailor-made route'],
+    fatti: ['Full day', 'Tailor-made route'],
     foto: {
       copertina: 'The RIB at anchor in clear water, with a guest snorkelling',
       galleria: [
@@ -191,7 +191,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Departure from ${daDove('tour-privato')}`, luogo: 'You choose where to board', testo: `Full day ${breve(privatoGiornata.orario)} from La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} from Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} from Cannigione. Or from another port in northern Sardinia, from ${portiEsclusive[0].nome} to ${portiEsclusive.at(-1).nome}: we agree the time with you.` },
+      { tipo: 'imbarco', titolo: `Departure from ${daDove('tour-privato')}`, luogo: 'You choose where to board', testo: `Full day ${breve(privatoGiornata.orario)} from La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} from Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} from Cannigione. Or from ${portiEsclusiveIn('or')}: we agree the time with you.` },
       { tipo: 'sosta', n: '1', titolo: 'The stops you choose', luogo: 'Tailor-made', testo: "The 7 islands route or just the quietest coves: the skipper suggests the route based on the day's wind. For Corsica there is a dedicated tour, also private." },
       { tipo: 'rientro', titolo: 'Return', testo: 'Whenever you like, within the agreed duration.' },
     ],
@@ -212,7 +212,7 @@ const testi = {
     durata: 'Full day',
     orari: `${breve(corsica.orario)} (from Palau ${breve(corsica.orariImbarco.palau)}, from Cannigione ${breve(corsica.orariImbarco.cannigione)})`,
     durataTesto: '7 hours',
-    fatti: ['Private RIB', `Board in ${daDove('corsica')} or ${portiEsclusive.length} other ports`, 'A valid ID card or passport for travel abroad is required'],
+    fatti: ['Private RIB', 'A valid ID card or passport for travel abroad is required'],
     foto: {
       copertina: 'Lavezzi island seen from the sea',
       galleria: [
@@ -224,7 +224,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Departure from ${daDove('corsica')}`, luogo: 'You choose where to board', testo: `At ${partenzaCorsica} from La Maddalena, at ${ore(corsica.orariImbarco.palau)[0]} from Palau or at ${ore(corsica.orariImbarco.cannigione)[0]} from Cannigione: you choose the most convenient port. Or from another port in northern Sardinia, from ${portiEsclusive[0].nome} to ${portiEsclusive.at(-1).nome}: we agree the time with you.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Departure from ${daDove('corsica')}`, luogo: 'You choose where to board', testo: `At ${partenzaCorsica} from La Maddalena, at ${ore(corsica.orariImbarco.palau)[0]} from Palau or at ${ore(corsica.orariImbarco.cannigione)[0]} from Cannigione: you choose the most convenient port. Or from ${portiEsclusiveIn('or')}: we agree the time with you.` },
       { tipo: 'sosta', n: '1', titolo: 'Lavezzi island', luogo: 'Nature reserve · swim', testo: "The first taste of Corsica, just across the Strait: the heart of the Bonifacio Strait nature reserve, with wind-smoothed granite, little coves and turquoise water. The skipper picks the most sheltered cove of the day." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Lunch break', testo: 'If you like, we go to Bonifacio for lunch: the old town on white cliffs, with its harbour at the end of a long inlet. The restaurant is at your expense; if you prefer a packed lunch, the skipper picks a cove where you can eat on board.' },
       { tipo: 'sosta', n: '3', titolo: 'Piana island', luogo: 'Strait of Bonifacio · swim', testo: "A low islet with shallow, clear water, where we stop for a last swim before crossing back." },

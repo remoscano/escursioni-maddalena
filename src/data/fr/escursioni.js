@@ -5,7 +5,7 @@ import { prezzoDa, portiEsclusive } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
-  daDoveIn, escursioniTradotte,
+  daDoveIn, portiEsclusiveIn, escursioniTradotte,
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
@@ -177,7 +177,7 @@ const testi = {
     durata: 'Journée entière',
     orari: 'à convenir',
     durataTesto: '7 heures',
-    fatti: [`Embarquement à ${daDove('tour-privato')} ou dans ${portiEsclusive.length} autres ports`, 'Itinéraire sur mesure'],
+    fatti: ['Journée entière', 'Itinéraire sur mesure'],
     foto: {
       copertina: "Le semi-rigide au mouillage dans l'eau transparente, avec un passager qui nage avec masque",
       galleria: [
@@ -189,7 +189,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Ou depuis un autre port du nord de la Sardaigne, de ${portiEsclusive[0].nome} à ${portiEsclusive.at(-1).nome} : nous convenons de l'horaire avec vous.` },
+      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Ou depuis ${portiEsclusiveIn('ou')} : nous convenons de l'horaire avec vous.` },
       { tipo: 'sosta', n: '1', titolo: 'Les escales que vous choisissez', luogo: 'Sur mesure', testo: "Le tour des 7 îles ou seulement les criques les plus calmes : le skipper vous propose l'itinéraire selon le vent du jour. Pour la Corse, il y a l'excursion dédiée, elle aussi privatisée." },
       { tipo: 'rientro', titolo: 'Retour', testo: 'Quand vous voulez, dans la durée convenue.' },
     ],
@@ -210,7 +210,7 @@ const testi = {
     durata: 'Journée entière',
     orari: `${breve(corsica.orario)} (depuis Palau ${breve(corsica.orariImbarco.palau)}, depuis Cannigione ${breve(corsica.orariImbarco.cannigione)})`,
     durataTesto: '7 heures',
-    fatti: ['Semi-rigide privatisé', `Embarquement à ${daDove('corsica')} ou dans ${portiEsclusive.length} autres ports`, "Pièce d'identité valable pour l'étranger obligatoire"],
+    fatti: ['Semi-rigide privatisé', "Pièce d'identité valable pour l'étranger obligatoire"],
     foto: {
       copertina: "L'île Lavezzi vue de la mer",
       galleria: [
@@ -222,7 +222,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Départ de ${daDove('corsica')}`, luogo: "Vous choisissez d'où partir", testo: `À ${partenzaCorsica} depuis La Maddalena, à ${ore(corsica.orariImbarco.palau)[0]} depuis Palau ou à ${ore(corsica.orariImbarco.cannigione)[0]} depuis Cannigione : vous choisissez le port le plus pratique. Ou depuis un autre port du nord de la Sardaigne, de ${portiEsclusive[0].nome} à ${portiEsclusive.at(-1).nome} : nous convenons de l'horaire avec vous.` },
+      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Départ de ${daDove('corsica')}`, luogo: "Vous choisissez d'où partir", testo: `À ${partenzaCorsica} depuis La Maddalena, à ${ore(corsica.orariImbarco.palau)[0]} depuis Palau ou à ${ore(corsica.orariImbarco.cannigione)[0]} depuis Cannigione : vous choisissez le port le plus pratique. Ou depuis ${portiEsclusiveIn('ou')} : nous convenons de l'horaire avec vous.` },
       { tipo: 'sosta', n: '1', titolo: 'Île Lavezzi', luogo: 'Réserve naturelle · baignade', testo: "Le premier avant-goût de la Corse, juste après la traversée des Bouches : le cœur de la réserve naturelle des Bouches de Bonifacio, avec son granit poli par le vent, ses petites criques et son eau turquoise. Le skipper choisit la crique la plus abritée du jour." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pause déjeuner', testo: "Si vous le souhaitez, on déjeune à Bonifacio : la vieille ville sur ses falaises blanches, avec le port au fond d'une longue calanque. Le restaurant est à votre charge ; si vous préférez le pique-nique, le skipper choisit une crique pour manger à bord." },
       { tipo: 'sosta', n: '3', titolo: 'Île Piana', luogo: 'Bouches de Bonifacio · baignade', testo: "Un îlot bas avec une eau peu profonde et transparente, où l'on s'arrête pour une dernière baignade avant la traversée du retour." },

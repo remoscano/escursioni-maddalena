@@ -34,7 +34,7 @@ const gruppi = [
       {
         id: 'palau',
         domanda: 'Can I board in Palau?',
-        risposta: `Yes. Palau is one of our three boarding points, with La Maddalena and Cannigione. On group tours we leave from Palau at ${palauMattina} and come back to Palau at the end of the day. On private tours (private boat tour and Corsica) you choose whether to leave from La Maddalena, Palau or Cannigione: the price is the same. Private tours can also leave from other ports in northern Sardinia.`,
+        risposta: `Yes. Palau is one of our three boarding points, with La Maddalena and Cannigione. On group tours we leave from Palau at ${palauMattina} and come back to Palau at the end of the day. On private tours (private boat tour and Corsica) you choose whether to leave from La Maddalena, Palau or Cannigione: the price is the same.`,
       },
       {
         id: 'porti',

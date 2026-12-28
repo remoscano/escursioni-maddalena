@@ -154,7 +154,7 @@ export const testi = {
     descrizione: (prezzo) => `Bootsausflüge im La-Maddalena-Archipel, ab La Maddalena, Palau und Cannigione: Inselrundfahrt, Halbtagestour, Sonnenuntergang, Korsika. Ab ${cifra(prezzo, 'de')} €.`,
     apertura: 'Einleitung',
     occhiello: 'Abfahrt ab La Maddalena, Palau und Cannigione · Sardinien',
-    testo: 'Bootsausflüge im Schlauchboot mit Skipper im La-Maddalena-Archipel: die Inselrundfahrt (7-Inseln-Tour), die Halbtagestour, der Aperitif bei Sonnenuntergang, die exklusive Privattour und der Ausflug nach Korsika. Wir starten ab La Maddalena, Palau und Cannigione; die Privattour und Korsika auch ab anderen Häfen, von Santa Teresa Gallura bis Porto Cervo.',
+    testo: 'Bootsausflüge im Schlauchboot mit Skipper im La-Maddalena-Archipel: die Inselrundfahrt (7-Inseln-Tour), die Halbtagestour, der Aperitif bei Sonnenuntergang, die exklusive Privattour und der Ausflug nach Korsika. Wir starten ab La Maddalena, Palau und Cannigione; die Privattour und Korsika auch ab Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca und Porto Cervo.',
     prenotaOnline: 'Online buchen',
     chiediWa: 'Verfügbarkeit auf WhatsApp anfragen',
     scegli: 'Ausflug wählen',
