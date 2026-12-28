@@ -6,7 +6,6 @@ import { cifra } from './formato.js';
 import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi, prezzoDa } from './prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
-import { foto } from './foto.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
 
@@ -182,6 +181,7 @@ const testiPorti = {
 
 // Foto delle pagine dei porti (28 dicembre 2026): 1 il porto, 2 un luogo del posto, 3 il gommone in esclusiva.
 // Il file src/assets/foto/porti/<id>-<n>.jpg, quando c'è, prende il posto della foto di riserva (presa dalle escursioni in esclusiva).
+// Qui solo i percorsi: le foto le cerca la pagina (Imbarco.astro), perché questo file lo usano anche le funzioni del server.
 // Testi alternativi delle foto date da Remo il 28 dicembre 2026, scritti su quello che si vede negli scatti.
 const scatti = {
   'santa-teresa': ['Una spiaggia di sabbia bianca con l\'acqua turchese a Santa Teresa Gallura', 'Le rocce di granito di Capo Testa e una caletta di acqua trasparente'],
@@ -203,10 +203,11 @@ const riserve = [
 const notaDi = (slug, i) => { const e = escursioni.find((x) => x.slug === slug); return i < 0 ? e.foto.copertina : e.foto.galleria[i]; };
 function fotoPorto(id, n) {
   const k = portiEsclusive.findIndex((x) => x.id === id);
-  const vera = foto(`porti/${id}-${n}`);
-  if (vera) return { src: vera, nota: n < 3 ? scatti[id][n - 1] : 'Il gommone in esclusiva nell\'arcipelago' };
   const [file, slug, i] = riserve[(k * 3 + n - 1) % riserve.length];
-  return { src: foto(file), nota: notaDi(slug, i) };
+  return {
+    porto: { percorso: `porti/${id}-${n}`, nota: n < 3 ? scatti[id][n - 1] : 'Il gommone in esclusiva nell\'arcipelago' },
+    riserva: { percorso: file, nota: notaDi(slug, i) },
+  };
 }
 
 const pagineEsclusive = portiEsclusive.map((x) => {
