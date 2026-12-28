@@ -243,6 +243,9 @@ export const testi = {
     didascalia7: 'Ungefähre Route: Die Reihenfolge der Stopps kann sich je nach Wind und Meer ändern.',
     durata: 'Dauer',
     imbarco: 'Einstieg',
+    imbarcoScelta: 'Der Hafen Ihrer Wahl',
+    vediPorti: 'Häfen ansehen',
+    partenzaScelta: 'Abfahrt ab dem Hafen Ihrer Wahl',
     ristoranti: 'Partnerrestaurants',
     pratiche: {
       occhiello: 'Praktische Informationen',

@@ -243,6 +243,9 @@ export const testi = {
     didascalia7: "Itinéraire indicatif : l'ordre des escales peut changer selon le vent et la mer.",
     durata: 'Durée',
     imbarco: 'Embarquement',
+    imbarcoScelta: 'Le port de votre choix',
+    vediPorti: 'Voir les ports',
+    partenzaScelta: 'Départ du port de votre choix',
     ristoranti: 'Restaurants partenaires',
     pratiche: {
       occhiello: 'Informations pratiques',

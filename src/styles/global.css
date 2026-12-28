@@ -646,3 +646,11 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .piatti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .piatti .foto { aspect-ratio: 1 / 1; }
 @media (max-width: 760px) { .piatti { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+/* Porti delle esclusive, divisi per comune */
+.porti-comuni { margin: 8px 0 0; display: grid; gap: 10px; }
+.porti-comuni dt { font-size: 13px; font-weight: 700; text-transform: none; color: var(--testo-2); margin: 0; }
+.porti-comuni dd { margin: 0; font-size: 16px; line-height: 1.5; }
+.porti-comuni a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--turchese); font-weight: 700; }
+.porti-comuni span { font-weight: 700; }
+.numeri dd a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--turchese); font-weight: 700; font-size: 16px; }

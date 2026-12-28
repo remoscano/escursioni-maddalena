@@ -1,10 +1,22 @@
 ---
-// Elenco dei porti delle sole esclusive (Santa Teresa Gallura ... Porto Cervo).
+// Porti delle sole esclusive, divisi per comune (Santa Teresa Gallura, Palau, Arzachena), da ovest a est.
 // In italiano ogni nome porta alla pagina del porto; nelle lingue senza quelle pagine resta solo il nome.
 import { datiLingua } from '../data/lingua.js';
 import { portiEsclusive } from '../data/prenotazioni.js';
 const L = datiLingua(Astro.url);
 const pagine = L.pagineImbarco.filter((p: any) => p.soloEsclusive);
-const porti = portiEsclusive.map((p) => ({ nome: p.nome, href: pagine.find((x: any) => x.id === p.id)?.href }));
+const gruppi: { comune: string; porti: { nome: string; href?: string }[] }[] = [];
+for (const p of portiEsclusive) {
+  let g = gruppi.find((x) => x.comune === p.comune);
+  if (!g) gruppi.push((g = { comune: p.comune, porti: [] }));
+  g.porti.push({ nome: p.nome, href: pagine.find((x: any) => x.id === p.id)?.href });
+}
 ---
-<p class="link-porti">{porti.map((p, i) => <Fragment>{i > 0 && ' · '}{p.href ? <a href={p.href}>{p.nome}</a> : <span>{p.nome}</span>}</Fragment>)}</p>
+<dl class="porti-comuni">
+  {gruppi.map((g) => (
+    <div>
+      <dt>{g.comune}</dt>
+      <dd>{g.porti.map((p, i) => <Fragment>{i > 0 && ' · '}{p.href ? <a href={p.href}>{p.nome}</a> : <span>{p.nome}</span>}</Fragment>)}</dd>
+    </div>
+  ))}
+</dl>

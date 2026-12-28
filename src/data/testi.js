@@ -247,6 +247,9 @@ export const testi = {
     didascalia7: "Percorso indicativo: l'ordine delle tappe può cambiare con vento e mare.",
     durata: 'Durata',
     imbarco: 'Imbarco',
+    imbarcoScelta: 'Il porto che scegli tu',
+    vediPorti: 'Vedi i porti',
+    partenzaScelta: 'Partenza dal porto che scegli tu',
     ristoranti: 'Ristoranti convenzionati',
     pratiche: {
       occhiello: 'Informazioni pratiche',

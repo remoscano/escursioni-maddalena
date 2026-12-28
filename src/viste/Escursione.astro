@@ -13,7 +13,7 @@ import PortiEsclusive from '../components/PortiEsclusive.astro';
 import { datiLingua } from '../data/lingua.js';
 import { fotoGalleria, fotoPiatto, fotoCopertina } from '../data/foto.js';
 import { Image } from 'astro:assets';
-import { regole, offerte, portiEsclusive, testoChiusuraOnline, testoDopoChiusura } from '../data/prenotazioni.js';
+import { regole, offerte, testoChiusuraOnline, testoDopoChiusura } from '../data/prenotazioni.js';
 
 interface Props { e: any }
 const { e } = Astro.props;
@@ -40,8 +40,6 @@ const serale = Boolean(offerte[e.slug]?.turni.every((t: any) => t.indicativo));
 const orarioRitrovo = !serale && offerte[e.slug]?.tipo === 'gruppo';
 const durata = e.durataTesto ?? (e.ore ? T.ore(e.ore) : '');
 const esclusiva = offerte[e.slug]?.tipo === 'esclusiva';
-// Nelle esclusive l'elenco completo dei porti, uno per uno (Remo, 28 dicembre 2026: niente "e altri porti").
-const tuttiIPorti = ['La Maddalena', 'Palau', 'Cannigione', ...portiEsclusive.map((p) => p.nome)].join(', ');
 // Ora di partenza da Palau al mattino, dal listino (per la frase "non devi alzarti presto").
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
 const paginaPalau = pagineImbarco.find((p: any) => p.id === 'palau');
@@ -151,6 +149,7 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
                   {t.moloDi && <Fragment>{` ${T.molo}: `}<Dato v={imbarchi[t.moloDi as 'palau'].molo} e={T.moloSegnaposto} />.</Fragment>}
                   {!t.testo && t.mancante && <Dato e={t.mancante} />}
                 </p>
+                {t.altriPorti && <p><a href="#altri-porti" class="link-freccia">{T.vediPorti}<Icona nome="giu" size={18} /></a></p>}
               </div>
             </li>
           ))}
@@ -161,7 +160,7 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
           <dl class="numeri">
             {e.numeri.map((n: any) => <div><dt>{n.etichetta}</dt><dd>{n.valore}</dd></div>)}
             {!e.soloNumeri && <div><dt>{T.durata}</dt><dd><Dato v={durata} e="ore" /></dd></div>}
-            {!e.soloNumeri && <div><dt>{T.imbarco}</dt><dd>{esclusiva ? tuttiIPorti : e.daDove}</dd></div>}
+            {!e.soloNumeri && <div><dt>{T.imbarco}</dt><dd>{esclusiva ? <Fragment>{T.imbarcoScelta}<br /><a href="#altri-porti">{T.vediPorti}</a></Fragment> : e.daDove}</dd></div>}
           </dl>
           {e.note.length > 0 && (
             <ul class="note">
@@ -239,7 +238,7 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
           </div>
         )}
         {(esclusiva || e.slug === 'tramonto') && (
-          <div class="box">
+          <div class="box" id="altri-porti">
             <h3>{esclusiva ? T.pratiche.altriPorti : T.pratiche.altriPortiSunset}</h3>
             <p>{esclusiva ? T.pratiche.altriPortiTesto : T.pratiche.altriPortiTestoSunset}</p>
             <PortiEsclusive />

@@ -243,6 +243,9 @@ export const testi = {
     didascalia7: 'Ruta orientativa: el orden de las paradas puede cambiar según el viento y el mar.',
     durata: 'Duración',
     imbarco: 'Embarque',
+    imbarcoScelta: 'El puerto que elijas',
+    vediPorti: 'Ver los puertos',
+    partenzaScelta: 'Salida desde el puerto que elijas',
     ristoranti: 'Restaurantes colaboradores',
     pratiche: {
       occhiello: 'Información práctica',

@@ -5,7 +5,7 @@ import { prezzoDa, portiEsclusive } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
-  daDoveIn, portiEsclusiveIn, escursioniTradotte,
+  daDoveIn, escursioniTradotte,
 } from '../traduzioni.js';
 
 const pranzo7 = sito.pranzo7;
@@ -189,7 +189,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Ou depuis ${portiEsclusiveIn('ou')} : nous convenons de l'horaire avec vous.` },
+      { tipo: 'imbarco', altriPorti: true, titolo: 'Départ du port de votre choix', testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Depuis les autres ports, indiqués plus bas, nous convenons de l'horaire avec vous.` },
       { tipo: 'sosta', n: '1', titolo: 'Les escales que vous choisissez', luogo: 'Sur mesure', testo: "Le tour des 7 îles ou seulement les criques les plus calmes : le skipper vous propose l'itinéraire selon le vent du jour. Pour la Corse, il y a l'excursion dédiée, elle aussi privatisée." },
       { tipo: 'rientro', titolo: 'Retour', testo: 'Quand vous voulez, dans la durée convenue.' },
     ],
@@ -222,7 +222,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Départ de ${daDove('corsica')}`, luogo: "Vous choisissez d'où partir", testo: `À ${partenzaCorsica} depuis La Maddalena, à ${ore(corsica.orariImbarco.palau)[0]} depuis Palau ou à ${ore(corsica.orariImbarco.cannigione)[0]} depuis Cannigione : vous choisissez le port le plus pratique. Ou depuis ${portiEsclusiveIn('ou')} : nous convenons de l'horaire avec vous.` },
+      { tipo: 'imbarco', altriPorti: true, ora: partenzaCorsica, titolo: 'Départ du port de votre choix', testo: `À ${partenzaCorsica} depuis La Maddalena, à ${ore(corsica.orariImbarco.palau)[0]} depuis Palau ou à ${ore(corsica.orariImbarco.cannigione)[0]} depuis Cannigione : vous choisissez le port le plus pratique. Depuis les autres ports, indiqués plus bas, nous convenons de l'horaire avec vous.` },
       { tipo: 'sosta', n: '1', titolo: 'Île Lavezzi', luogo: 'Réserve naturelle · baignade', testo: "Le premier avant-goût de la Corse, juste après la traversée des Bouches : le cœur de la réserve naturelle des Bouches de Bonifacio, avec son granit poli par le vent, ses petites criques et son eau turquoise. Le skipper choisit la crique la plus abritée du jour." },
       { tipo: 'sosta', n: '2', titolo: 'Bonifacio', luogo: 'Pause déjeuner', testo: "Si vous le souhaitez, on déjeune à Bonifacio : la vieille ville sur ses falaises blanches, avec le port au fond d'une longue calanque. Le restaurant est à votre charge ; si vous préférez le pique-nique, le skipper choisit une crique pour manger à bord." },
       { tipo: 'sosta', n: '3', titolo: 'Île Piana', luogo: 'Bouches de Bonifacio · baignade', testo: "Un îlot bas avec une eau peu profonde et transparente, où l'on s'arrête pour une dernière baignade avant la traversée du retour." },

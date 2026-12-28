@@ -7,9 +7,6 @@ import { prezzoDa, offerte, gommoniPer, imbarchiPer, postiPer, regole, portiEscl
 import { sito } from './sito.js';
 
 const pranzo7 = sito.pranzo7;
-// Gli altri porti delle esclusive, uno per uno: "Santa Teresa Gallura, Porto Pozzo, ... o Porto Cervo".
-const nomiPorti = portiEsclusive.map((p) => p.nome);
-const elencoPorti = `${nomiPorti.slice(0, -1).join(', ')} o ${nomiPorti.at(-1)}`; // testo unico del pranzo del Tour delle 7 isole
 
 // Prezzi "da" e posti arrivano da src/data/prenotazioni.js (listino unico per sito e prenotazioni).
 const da = (slug) => prezzoDa(slug) ?? {};
@@ -255,7 +252,7 @@ export const escursioni = [
     numeri: [],
     programma: [
       // In esclusiva si sale da un solo porto (Remo, 16 novembre 2026).
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione. Oppure da ${elencoPorti}: l'orario lo concordiamo con te.` },
+      { tipo: 'imbarco', altriPorti: true, titolo: 'Partenza dal porto che scegli tu', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione. Dagli altri porti, elencati più sotto, l'orario lo concordiamo con te.` },
       { tipo: 'sosta', n: '1', titolo: 'Le soste che scegliete voi', luogo: 'Su misura', testo: "Il giro delle 7 isole o solo le cale più tranquille: lo skipper vi propone l'itinerario in base al vento del giorno. Per la Corsica c'è l'escursione dedicata, anche quella in esclusiva." },
       { tipo: 'rientro', titolo: 'Rientro', testo: 'Quando volete, entro la durata concordata.' },
     ],
@@ -299,7 +296,7 @@ export const escursioni = [
     mappa: false,
     numeri: [],
     programma: [
-      { tipo: 'imbarco', ora: partenzaCorsica, titolo: `Partenza da ${daDove('corsica')}`, luogo: 'Scegli tu da dove partire', testo: `Alle ${partenzaCorsica} da La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.cannigione)[0]} da Cannigione: scegli tu il porto più comodo. Oppure da ${elencoPorti}: l'orario lo concordiamo con te.` },
+      { tipo: 'imbarco', altriPorti: true, ora: partenzaCorsica, titolo: 'Partenza dal porto che scegli tu', testo: `Alle ${partenzaCorsica} da La Maddalena, alle ${ore(offerte['corsica'].turni[0].orariImbarco.palau)[0]} da Palau oppure alle ${ore(offerte['corsica'].turni[0].orariImbarco.cannigione)[0]} da Cannigione: scegli tu il porto più comodo. Dagli altri porti, elencati più sotto, l'orario lo concordiamo con te.` },
       // Testi delle soste scritti da Claude su richiesta di Remo (13 novembre 2026): solo cose note dei luoghi, niente tempi di sosta.
       { tipo: 'sosta', n: '1', titolo: 'Isola Lavezzi', luogo: 'Riserva naturale · bagno', testo: "Il primo assaggio di Corsica, appena attraversate le Bocche: il cuore della riserva naturale delle Bocche di Bonifacio, con graniti levigati dal vento, calette e acqua turchese. Lo skipper sceglie la cala più riparata del giorno." },
       // Bonifacio al posto di Cavallo (Remo, 1 dicembre 2026): pausa pranzo facoltativa, tra Lavezzi e Piana.

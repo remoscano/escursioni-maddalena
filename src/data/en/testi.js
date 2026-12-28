@@ -243,6 +243,9 @@ export const testi = {
     didascalia7: 'Approximate route: the order of the stops may change with wind and sea.',
     durata: 'Duration',
     imbarco: 'Boarding',
+    imbarcoScelta: 'The port you choose',
+    vediPorti: 'See the ports',
+    partenzaScelta: 'Departure from the port you choose',
     ristoranti: 'Partner restaurants',
     pratiche: {
       occhiello: 'Practical information',
