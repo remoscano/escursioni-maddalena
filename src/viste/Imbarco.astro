@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Icona from '../components/Icona.astro';
 import Dato from '../components/Dato.astro';
+import Foto from '../components/Foto.astro';
 import Faq from '../components/Faq.astro';
 import SezioneRichiesta from '../components/SezioneRichiesta.astro';
 import DatiStrutturati from '../components/DatiStrutturati.astro';
@@ -40,6 +41,17 @@ const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
       </div>
     </div>
   </section>
+
+  {p.foto?.length > 0 && (
+    <section aria-label={L.testi.escursione.galleria} style="padding-bottom:56px">
+      <div class="contenitore galleria">
+        <Foto nota={p.foto[0].nota} src={p.foto[0].src} class="galleria__grande" priorita sizes="(max-width: 760px) 100vw, 60vw" />
+        <div class="galleria__piccole galleria__piccole--due">
+          {p.foto.slice(1).map((f: any) => <Foto nota={f.nota} src={f.src} sizes="(max-width: 760px) 50vw, 20vw" />)}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section id="escursioni" class="sezione sezione--calda" aria-labelledby="elenco-titolo">
     <div class="contenitore pila">

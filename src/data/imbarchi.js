@@ -6,6 +6,7 @@ import { cifra } from './formato.js';
 import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi, prezzoDa } from './prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
+import { foto } from './foto.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
 
@@ -179,6 +180,34 @@ const testiPorti = {
   },
 };
 
+// Foto delle pagine dei porti (28 dicembre 2026): 1 il porto, 2 un luogo del posto, 3 il gommone in esclusiva.
+// Il file src/assets/foto/porti/<id>-<n>.jpg, quando c'è, prende il posto della foto di riserva (presa dalle escursioni in esclusiva).
+const scatti = {
+  'santa-teresa': ['Il porto di Santa Teresa Gallura, con le barche ormeggiate', 'Le rocce di granito di Capo Testa sul mare'],
+  'porto-pozzo': ["L'insenatura di Porto Pozzo con le barche ormeggiate", 'Il borgo di Porto Pozzo e la sua insenatura dall\'alto'],
+  'porto-rafael': ['Il pontile dello Yacht Club di Porto Rafael', 'La piazzetta di Porto Rafael sul mare'],
+  'cala-capra': ['La marina di Cala Capra, a Capo d\'Orso', "La Roccia dell'Orso, il masso di granito a forma di orso"],
+  'portu-mannu': ['Il pontile di Portu Mannu, a Palau', 'La costa di Palau di fronte all\'arcipelago'],
+  'le-saline': ['I pontili Le Saline, a Palau', 'Il mare di Palau con le isole dell\'arcipelago sullo sfondo'],
+  'baja-sardinia': ['Il porticciolo di Baja Sardinia', 'Una spiaggia di Baja Sardinia con l\'acqua turchese'],
+  'liscia-di-vacca': ['Il pontile di Liscia di Vacca', 'Una caletta della Costa Smeralda tra Liscia di Vacca e Porto Cervo'],
+  'porto-cervo': ['La marina di Porto Cervo con gli yacht ormeggiati', 'Il borgo di Porto Cervo visto dal mare'],
+};
+// Foto di riserva, diverse da una pagina all'altra: [cartella/file, slug dell'escursione, indice della galleria (-1 = copertina)].
+const riserve = [
+  ['tour-privato/copertina', 'tour-privato', -1], ['corsica/galleria-2', 'corsica', 1], ['tour-privato/galleria-3', 'tour-privato', 2],
+  ['tour-privato/galleria-2', 'tour-privato', 1], ['corsica/galleria-3', 'corsica', 2], ['tour-privato/galleria-1', 'tour-privato', 0],
+  ['corsica/copertina', 'corsica', -1], ['tramonto/galleria-4', 'tramonto', 3], ['tour-privato/galleria-5', 'tour-privato', 4],
+];
+const notaDi = (slug, i) => { const e = escursioni.find((x) => x.slug === slug); return i < 0 ? e.foto.copertina : e.foto.galleria[i]; };
+function fotoPorto(id, n) {
+  const k = portiEsclusive.findIndex((x) => x.id === id);
+  const vera = foto(`porti/${id}-${n}`);
+  if (vera) return { src: vera, nota: n < 3 ? scatti[id][n - 1] : 'Il gommone in esclusiva nell\'arcipelago' };
+  const [file, slug, i] = riserve[(k * 3 + n - 1) % riserve.length];
+  return { src: foto(file), nota: notaDi(slug, i) };
+}
+
 const pagineEsclusive = portiEsclusive.map((x) => {
   const t = testiPorti[x.id];
   return {
@@ -208,6 +237,7 @@ const pagineEsclusive = portiEsclusive.map((x) => {
     escursioni: esclusiveDa(x.id),
     nota: `Da ${x.nome} partono solo le escursioni in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva. Gli orari sono flessibili e il carburante è a parte.`,
     faq: ['prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
+    foto: [1, 2, 3].map((n) => fotoPorto(x.id, n)),
   };
 });
 

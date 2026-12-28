@@ -509,6 +509,9 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .galleria__piccole .foto { min-height: 252px; border-radius: 22px; }
 .galleria__piccole .foto--vuota { padding: 14px; }
 .galleria__piccole .foto__nota { font-size: 12px; padding: 6px 11px; }
+/* Pagine dei porti: due foto piccole una sopra l'altra, alte come la grande (sul telefono affiancate). */
+.galleria__piccole--due { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .galleria__piccole--due { grid-template-columns: repeat(2, minmax(0, 1fr)); } .galleria__piccole--due .foto { min-height: 180px; } }
 @media (max-width: 640px) {
   .galleria__grande { min-height: 340px; }
   .galleria__piccole { grid-template-columns: 1fr 1fr; }
