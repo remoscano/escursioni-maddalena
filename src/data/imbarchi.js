@@ -8,7 +8,6 @@ import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
-const testoCarburanteBreve = `Come in tutte le esclusive, il carburante è a parte: ${regole.carburante}.`;
 
 // Escursioni che partono da un imbarco, con gli orari di quell'imbarco.
 function escursioniDa(imbarco) {
@@ -93,7 +92,7 @@ export const pagineImbarco = [
 // ---------- Porti delle sole esclusive (28 dicembre 2026) ----------
 // Lista confermata dal cliente: da Santa Teresa Gallura a Porto Cervo. Da qui partono solo tour privato e Corsica.
 // Parola chiave scelta da Remo: "escursione all'arcipelago della Maddalena con partenza da [porto]".
-// Il punto esatto d'imbarco e l'ora si concordano: gli orari sono quelli indicativi di Palau o Cannigione (orariDa).
+// Orari flessibili e carburante a parte (Remo, 28 dicembre 2026): niente orari scritti, solo giornata intera o Sunset.
 // Testi scritti da Claude solo con fatti noti dei luoghi: niente distanze, tempi di navigazione o prezzi diversi.
 const sunset = 'partenza tra le 18:30 e le 19:00';
 const prezzoEsclusiva = Math.min(...escursioni.filter((e) => offerte[e.slug]?.tipo === 'esclusiva').map((e) => Number(e.prezzoAdulti)));
@@ -101,7 +100,7 @@ const prezzoEsclusiva = Math.min(...escursioni.filter((e) => offerte[e.slug]?.ti
 function esclusiveDa(id) {
   return escursioni
     .filter((e) => offerte[e.slug]?.tipo === 'esclusiva' && offerte[e.slug].imbarchi.includes(id))
-    .map((e) => ({ e, turni: offerte[e.slug].turni.map((t) => ({ nome: t.nome, orario: t.indicativo ? sunset : breve(orarioDi(t, null, id)) })) }));
+    .map((e) => ({ e, turni: offerte[e.slug].turni.map((t) => ({ nome: t.nome, orario: t.indicativo ? sunset : orarioDi(t, null, id) ? breve(orarioDi(t, null, id)) : 'orario da concordare' })) }));
 }
 
 // Testi propri di ogni porto: introduzione e due motivi per partire da lì.
@@ -138,7 +137,7 @@ const testiPorti = {
     intro: "nel comune di Palau. Il gommone in esclusiva parte da qui per un tour privato nell'arcipelago o per la giornata in Corsica.",
     punti: [
       "Comodo se dormi nei dintorni di Palau e preferisci non arrivare fino al porto del paese.",
-      "Gli stessi programmi in esclusiva di tutti i nostri porti: mezza giornata, giornata intera, Sunset al tramonto e Corsica.",
+      "Gli stessi programmi in esclusiva di tutti i nostri porti: giornata intera nell'arcipelago, Sunset al tramonto e Corsica.",
     ],
   },
   'le-saline': {
@@ -191,14 +190,14 @@ const pagineEsclusive = portiEsclusive.map((x) => {
       titolo: `Perché partire da ${x.nome}`,
       punti: [
         ...t.punti,
-        `Orari indicativi: il punto esatto d'imbarco e l'ora te li confermiamo con un messaggio. Ritrovo ${anticipoDi(x.id)} minuti prima della partenza.`,
-        `${testoCarburanteBreve}`,
+        `Orari flessibili: il punto esatto d'imbarco e l'ora li concordiamo con te. Ritrovo ${anticipoDi(x.id)} minuti prima della partenza.`,
+        'Il carburante è a parte, come in tutte le esclusive.',
       ],
     },
     molo: { nome: x.nome, molo: `a ${x.nome}, nel punto che concordiamo con te`, ritrovo: '', mappa: '' },
     ritrovoTesto: `Ritrovo ${anticipoDi(x.id)} minuti prima della partenza concordata`,
     escursioni: esclusiveDa(x.id),
-    nota: `Da ${x.nome} partono solo le escursioni in esclusiva. ${sito.notaOrariEsclusiva}`,
+    nota: `Da ${x.nome} partono solo le escursioni in esclusiva, per la giornata intera o per il Sunset. Gli orari sono flessibili e il carburante è a parte.`,
     faq: ['prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
   };
 });

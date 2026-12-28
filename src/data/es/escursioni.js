@@ -173,7 +173,7 @@ const testi = {
     etichette: ['Exclusiva', 'A medida'],
     breve: 'La neumática en exclusiva para familias, amigos o empresas, con la ruta a medida.',
     intro: 'La neumática con patrón en exclusiva para tu grupo: familias, amigos, empresas o una ocasión especial. La ruta y las paradas se deciden junto con el patrón.',
-    durata: 'Medio día, día completo o Sunset',
+    durata: 'Día completo o Sunset',
     orari: 'a convenir',
     durataTesto: 'De 2 horas y media a 7 horas',
     fatti: [`Embarque en ${daDove('tour-privato')}`, 'Ruta a medida'],
@@ -188,7 +188,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tour-privato')}`, luogo: 'Tú eliges desde dónde salir', testo: `Día completo ${breve(privatoGiornata.orario)} desde La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} desde Palau. Medio día ${breve(mattina.orario)} o ${breve(pomeriggio.orario)} desde La Maddalena, ${breve(mattina.orariImbarco.palau)} o ${breve(pomeriggio.orariImbarco.palau)} desde Palau. Desde Cannigione: día completo ${breve(privatoGiornata.orariImbarco.cannigione)}, medio día ${breve(mattina.orariImbarco.cannigione)} o ${breve(pomeriggio.orariImbarco.cannigione)}. Sunset entre las 18:30 y las 19:00.` },
+      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tour-privato')}`, luogo: 'Tú eliges desde dónde salir', testo: `Día completo ${breve(privatoGiornata.orario)} desde La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} desde Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} desde Cannigione. Sunset entre las 18:30 y las 19:00.` },
       { tipo: 'sosta', n: '1', titolo: 'Las paradas que elegís vosotros', luogo: 'A medida', testo: 'La ruta de las 7 islas o solo las calas más tranquilas: el patrón os propone el itinerario según el viento del día. Para Córcega está la excursión dedicada, también en exclusiva.' },
       { tipo: 'rientro', titolo: 'Vuelta', testo: 'Cuando queráis, dentro de la duración acordada.' },
     ],

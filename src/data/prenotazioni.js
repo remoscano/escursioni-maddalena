@@ -7,7 +7,7 @@
 // - esclusiva: barca  = prezzo del gommone solo per il gruppo
 //
 // Listini dal cliente (8 novembre 2026):
-// - giornata intera e mezza giornata, a persona e in esclusiva;
+// - giornata intera e mezza giornata a persona; in esclusiva solo giornata intera (e Sunset) dal 28 dicembre 2026;
 // - tramonto, "Sunset": listino suo, da 100 € a persona (gruppo, minimo 6 e massimo 10 persone) e da 700 a 800 € in esclusiva
 //   (Remo, 13 novembre 2026); periodi e ridotti proposti da Claude, confermati da Remo il 13 novembre 2026
 // - Corsica: solo in esclusiva, stesso prezzo delle altre giornate intere in esclusiva;
@@ -79,18 +79,18 @@ export const testoChiusuraOnline = `Online puoi prenotare fino alle ${regole.chi
 
 // Altri punti d'imbarco, solo per le esclusive (tour privato e Corsica). Lista confermata dal cliente il 28 dicembre 2026,
 // da Santa Teresa Gallura a Porto Cervo. Il punto esatto del porto si concorda con l'ufficio.
-// "orariDa": in attesa degli orari veri, valgono come indicativi quelli del porto più vicino tra Palau e Cannigione.
+// Orari flessibili, da concordare con l'ufficio (Remo, 28 dicembre 2026): orarioDi() restituisce '' e sul sito si legge "te lo confermiamo".
 // "lato": per scegliere prima il gommone che sta più vicino (vedi latoDi).
 export const portiEsclusive = [
-  { id: 'santa-teresa', nome: 'Santa Teresa Gallura', comune: 'Santa Teresa Gallura', orariDa: 'palau', lato: 'nord' },
-  { id: 'porto-pozzo', nome: 'Porto Pozzo', comune: 'Santa Teresa Gallura', orariDa: 'palau', lato: 'nord' },
-  { id: 'porto-rafael', nome: 'Porto Rafael', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
-  { id: 'cala-capra', nome: 'Cala Capra', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
-  { id: 'portu-mannu', nome: 'Portu Mannu', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
-  { id: 'le-saline', nome: 'Le Saline', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
-  { id: 'baja-sardinia', nome: 'Baja Sardinia', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
-  { id: 'liscia-di-vacca', nome: 'Liscia di Vacca', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
-  { id: 'porto-cervo', nome: 'Porto Cervo', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
+  { id: 'santa-teresa', nome: 'Santa Teresa Gallura', comune: 'Santa Teresa Gallura', lato: 'nord' },
+  { id: 'porto-pozzo', nome: 'Porto Pozzo', comune: 'Santa Teresa Gallura', lato: 'nord' },
+  { id: 'porto-rafael', nome: 'Porto Rafael', comune: 'Palau', lato: 'nord' },
+  { id: 'cala-capra', nome: 'Cala Capra', comune: 'Palau', lato: 'nord' },
+  { id: 'portu-mannu', nome: 'Portu Mannu', comune: 'Palau', lato: 'nord' },
+  { id: 'le-saline', nome: 'Le Saline', comune: 'Palau', lato: 'nord' },
+  { id: 'baja-sardinia', nome: 'Baja Sardinia', comune: 'Arzachena', lato: 'cannigione' },
+  { id: 'liscia-di-vacca', nome: 'Liscia di Vacca', comune: 'Arzachena', lato: 'cannigione' },
+  { id: 'porto-cervo', nome: 'Porto Cervo', comune: 'Arzachena', lato: 'cannigione' },
 ];
 const idPortiEsclusive = portiEsclusive.map((x) => x.id);
 const tuttiIPorti = ['maddalena', 'palau', 'cannigione', ...idPortiEsclusive];
@@ -159,11 +159,6 @@ const giornataEsclusiva = [
   { dal: '09-01', al: '09-30', barca: 1500 },
   { dal: '10-01', al: '10-31', barca: 1200 },
 ];
-const mezzaEsclusiva = [
-  { dal: '05-01', al: '06-30', barca: 780 },
-  { dal: '07-01', al: '08-31', barca: 900 },
-  { dal: '09-01', al: '10-31', barca: 780 },
-];
 
 // Ogni turno occupa uno o più blocchi della giornata (mattina, pomeriggio, sera):
 // un gommone non può fare due uscite diverse nello stesso blocco.
@@ -225,9 +220,8 @@ export const offerte = {
     carburanteEscluso: true,
     imbarchi: tuttiIPorti,
     gommoni: tuttiIGommoni,
+    // Esclusive solo giornata intera, da qualsiasi porto (Remo, 28 dicembre 2026); resta il Sunset in esclusiva.
     turni: [
-      { id: 'mattina', nome: 'Mezza giornata, mattina', orario: '10:30 – 14:00', orariImbarco: { palau: '11:00 – 13:30', cannigione: '9:30 – 13:30' }, blocchi: ['mattina'], prezzi: mezzaEsclusiva },
-      { id: 'pomeriggio', nome: 'Mezza giornata, pomeriggio', orario: '14:30 – 18:00', orariImbarco: { palau: '15:00 – 17:30', cannigione: '14:00 – 18:00' }, blocchi: ['pomeriggio', 'sera'], prezzi: mezzaEsclusiva },
       { id: 'tramonto', nome: 'Sunset, aperitivo al tramonto', orario: '18:30 – 21:00', indicativo: true, blocchi: ['sera'], prezzi: tramontoEsclusiva },
       { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30', cannigione: '9:30 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataEsclusiva },
     ],
@@ -258,9 +252,8 @@ export const turnoDi = (slug, turno) => offerte[slug]?.turni.find((t) => t.id ==
 export function orarioDi(turno, data, imbarco) {
   if (!turno) return '';
   if (imbarco && turno.orariImbarco?.[imbarco]) return turno.orariImbarco[imbarco];
-  // Porti delle esclusive: orari indicativi del porto più vicino (Palau o Cannigione).
-  const vicino = portiEsclusive.find((x) => x.id === imbarco)?.orariDa;
-  if (vicino && turno.orariImbarco?.[vicino]) return turno.orariImbarco[vicino];
+  // Porti delle esclusive: orario da concordare (resta solo la fascia indicativa del Sunset).
+  if (!turno.indicativo && portiEsclusive.some((x) => x.id === imbarco)) return '';
   const riga = data && turno.orari ? rigaPrezzo(turno.orari, data) : null;
   return riga?.orario ?? turno.orario ?? '';
 }

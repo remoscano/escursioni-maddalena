@@ -229,7 +229,7 @@ export const escursioni = [
     breve: 'Il gommone in esclusiva per famiglie, amici o aziende, con l\'itinerario su misura.',
     intro:
       "Il gommone con skipper in esclusiva per il tuo gruppo: famiglie, amici, aziende o un'occasione speciale. Itinerario e soste si decidono insieme allo skipper.",
-    durata: 'Mezza giornata, giornata intera o Sunset',
+    durata: 'Giornata intera o Sunset',
     orari: 'da concordare', // niente orari ripetuti in testata: sono nel programma
     ore: '',
     durataTesto: 'Da 2 ore e mezza a 7 ore',
@@ -252,7 +252,7 @@ export const escursioni = [
     numeri: [],
     programma: [
       // In esclusiva si sale da un solo porto (Remo, 16 novembre 2026).
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau. Mezza giornata ${breveOrario(mattina.orario)} o ${breveOrario(pomeriggio.orario)} da La Maddalena, ${breveOrario(mattina.orariImbarco.palau)} o ${breveOrario(pomeriggio.orariImbarco.palau)} da Palau. Da Cannigione giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)}, mezza giornata ${breveOrario(mattina.orariImbarco.cannigione)} o ${breveOrario(pomeriggio.orariImbarco.cannigione)}. Sunset tra le 18:30 e le 19:00.` },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione. Sunset tra le 18:30 e le 19:00.` },
       { tipo: 'sosta', n: '1', titolo: 'Le soste che scegliete voi', luogo: 'Su misura', testo: "Il giro delle 7 isole o solo le cale più tranquille: lo skipper vi propone l'itinerario in base al vento del giorno. Per la Corsica c'è l'escursione dedicata, anche quella in esclusiva." },
       { tipo: 'rientro', titolo: 'Rientro', testo: 'Quando volete, entro la durata concordata.' },
     ],

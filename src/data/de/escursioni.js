@@ -173,7 +173,7 @@ const testi = {
     etichette: ['Exklusiv', 'Nach Maß'],
     breve: 'Das Boot exklusiv für Familien, Freunde oder Firmen, mit einer Route nach Maß.',
     intro: 'Das Boot mit Skipper exklusiv für Ihre Gruppe: Familien, Freunde, Firmen oder ein besonderer Anlass. Route und Stopps legen Sie gemeinsam mit dem Skipper fest.',
-    durata: 'Halber Tag, ganzer Tag oder Sunset',
+    durata: 'Ganzer Tag oder Sunset',
     orari: 'nach Absprache',
     durataTesto: '2,5 bis 7 Stunden',
     fatti: [`Einstieg in ${daDove('tour-privato')}`, 'Route nach Maß'],
@@ -188,7 +188,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tour-privato')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Ganzer Tag ${breve(privatoGiornata.orario)} ab La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} ab Palau. Halber Tag ${breve(mattina.orario)} oder ${breve(pomeriggio.orario)} ab La Maddalena, ${breve(mattina.orariImbarco.palau)} oder ${breve(pomeriggio.orariImbarco.palau)} ab Palau. Ab Cannigione: ganzer Tag ${breve(privatoGiornata.orariImbarco.cannigione)}, halber Tag ${breve(mattina.orariImbarco.cannigione)} oder ${breve(pomeriggio.orariImbarco.cannigione)}. Sunset zwischen 18:30 und 19:00 Uhr.` },
+      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tour-privato')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Ganzer Tag ${breve(privatoGiornata.orario)} ab La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} ab Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} ab Cannigione. Sunset zwischen 18:30 und 19:00 Uhr.` },
       { tipo: 'sosta', n: '1', titolo: 'Die Stopps, die Sie wählen', luogo: 'Nach Maß', testo: 'Die 7-Inseln-Route oder nur die ruhigsten Buchten: Der Skipper schlägt Ihnen die Route je nach Wind des Tages vor. Für Korsika gibt es den eigenen Ausflug, ebenfalls exklusiv.' },
       { tipo: 'rientro', titolo: 'Rückkehr', testo: 'Wann Sie möchten, innerhalb der vereinbarten Dauer.' },
     ],

@@ -173,7 +173,7 @@ const testi = {
     etichette: ['Privatisé', 'Sur mesure'],
     breve: "Le semi-rigide privatisé pour les familles, les amis ou les entreprises, avec l'itinéraire sur mesure.",
     intro: "Le semi-rigide avec skipper privatisé pour votre groupe : familles, amis, entreprises ou une occasion spéciale. L'itinéraire et les escales se décident avec le skipper.",
-    durata: 'Demi-journée, journée entière ou Sunset',
+    durata: 'Journée entière ou Sunset',
     orari: 'à convenir',
     durataTesto: 'De 2 heures et demie à 7 heures',
     fatti: [`Embarquement à ${daDove('tour-privato')}`, 'Itinéraire sur mesure'],
@@ -188,7 +188,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau. Demi-journée ${breve(mattina.orario)} ou ${breve(pomeriggio.orario)} depuis La Maddalena, ${breve(mattina.orariImbarco.palau)} ou ${breve(pomeriggio.orariImbarco.palau)} depuis Palau. Depuis Cannigione : journée entière ${breve(privatoGiornata.orariImbarco.cannigione)}, demi-journée ${breve(mattina.orariImbarco.cannigione)} ou ${breve(pomeriggio.orariImbarco.cannigione)}. Sunset entre 18h30 et 19h.` },
+      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Sunset entre 18h30 et 19h.` },
       { tipo: 'sosta', n: '1', titolo: 'Les escales que vous choisissez', luogo: 'Sur mesure', testo: "Le tour des 7 îles ou seulement les criques les plus calmes : le skipper vous propose l'itinéraire selon le vent du jour. Pour la Corse, il y a l'excursion dédiée, elle aussi privatisée." },
       { tipo: 'rientro', titolo: 'Retour', testo: 'Quand vous voulez, dans la durée convenue.' },
     ],
