@@ -201,6 +201,7 @@ export const testi = {
     },
   },
   catalogo: {
+    altriPorti: 'Privattour und Korsika auch ab',
     titolo: 'Bootsausflüge La Maddalena: Touren und Preise',
     h1: 'Bootsausflüge in La Maddalena: Touren im Schlauchboot und Preise',
     descrizione: (prezzo) => `Bootsausflüge und Touren in La Maddalena: Inselrundfahrt, Halbtagestour, Aperitif bei Sonnenuntergang, Boot mit Skipper und Korsika. Ab ${cifra(prezzo, 'de')} € pro Person.`,
@@ -265,7 +266,7 @@ export const testi = {
       palauEsclusiva: 'Bei Privattouren starten Sie in La Maddalena, in Palau, in Cannigione oder in einem der Häfen unten: Sie wählen den bequemsten.',
       altriPorti: 'Weitere Abfahrtshäfen',
       altriPortiSunset: 'Exklusiver Sunset: weitere Häfen',
-      altriPortiTesto: 'Bei einer Privattour können Sie auch in einem dieser Häfen einsteigen. Die Uhrzeit vereinbaren wir mit Ihnen; der Treibstoff wird extra berechnet, wie bei allen exklusiven Touren.',
+      altriPortiTesto: 'Bei einer Privattour können Sie auch in einem dieser Häfen einsteigen, zum gleichen Preis. Die Uhrzeit vereinbaren wir mit Ihnen; nur der Treibstoff ändert sich, er wird extra berechnet.',
       altriPortiTestoSunset: 'Der exklusive Sunset kann auch in einem dieser Häfen starten. Die Uhrzeit vereinbaren wir mit Ihnen; der Treibstoff wird extra berechnet.',
       palauGruppo: 'Sie können auch in Palau einsteigen: gleiche Ausflüge, gleiche Preise.',
       comodoPalau: 'Praktisch, wenn Sie in der Gallura wohnen',
@@ -291,6 +292,7 @@ export const testi = {
     altre: 'Weitere Bootsausflüge in La Maddalena',
   },
   imbarco: {
+    altriPorti: 'Privattour und Korsika: die weiteren Abfahrtshäfen',
     imbarco: 'Einstieg',
     moloIndirizzo: 'Anleger und Adresse',
     apriMaps: 'In Google Maps öffnen',

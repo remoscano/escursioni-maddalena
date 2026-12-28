@@ -42,7 +42,7 @@ const datiPerLingua = {
 function indirizziDi(d) {
   const m = { ...d.pagine };
   for (const e of escursioni) m[`/escursioni/${e.indirizzo}/`] = `${d.pagine['/escursioni/']}${d.escursioni.find((x) => x.slug === e.slug).indirizzo}/`;
-  // Le pagine dei porti delle esclusive (28 dicembre 2026) per ora ci sono solo in italiano: senza traduzione si saltano.
+  // Pagine dei punti di partenza e dei porti delle esclusive (tradotte dal 28 dicembre 2026); una pagina senza traduzione si salta.
   for (const p of pagineImbarco) { const t = d.pagineImbarco.find((x) => x.id === p.id); if (t) m[p.href] = t.href; }
   return m;
 }

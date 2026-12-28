@@ -201,6 +201,7 @@ export const testi = {
     },
   },
   catalogo: {
+    altriPorti: 'Private tour and Corsica also from',
     titolo: 'La Maddalena Boat Trips: RIB Tours and Prices',
     h1: 'Boat trips in La Maddalena: RIB tours and prices',
     descrizione: (prezzo) => `Boat trips and tours in La Maddalena: island tour, half-day tour, sunset aperitivo, private RIB with skipper and Corsica. From €${cifra(prezzo, 'en')} per person.`,
@@ -265,7 +266,7 @@ export const testi = {
       palauEsclusiva: 'On private tours you leave from La Maddalena, Palau, Cannigione or one of the other ports below: you choose the most convenient.',
       altriPorti: 'Other boarding ports',
       altriPortiSunset: 'Private Sunset: other ports',
-      altriPortiTesto: 'On a private tour you can also board in one of these ports. We agree the time with you; fuel is extra, as on all private tours.',
+      altriPortiTesto: 'On a private tour you can also board in one of these ports, at the same price. We agree the time with you; only the fuel changes, and it is charged separately.',
       altriPortiTestoSunset: 'The Private Sunset can also leave from one of these ports. We agree the time with you; fuel is extra.',
       palauGruppo: 'You can also board in Palau: same tours, same prices.',
       comodoPalau: "Handy if you're staying in Gallura",
@@ -291,6 +292,7 @@ export const testi = {
     altre: 'More boat tours in La Maddalena',
   },
   imbarco: {
+    altriPorti: 'Private tour and Corsica: the other departure ports',
     imbarco: 'Boarding',
     moloIndirizzo: 'pier and address',
     apriMaps: 'Open in Google Maps',

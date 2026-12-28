@@ -201,6 +201,7 @@ export const testi = {
     },
   },
   catalogo: {
+    altriPorti: 'Sortie privée et Corse aussi depuis',
     titolo: 'Excursions en bateau La Maddalena : sorties et prix',
     h1: 'Excursions en bateau à La Maddalena : sorties en semi-rigide et prix',
     descrizione: (prezzo) => `Excursions en bateau à La Maddalena : tour des îles, demi-journée, apéritif au coucher du soleil, semi-rigide avec skipper et Corse. Dès ${cifra(prezzo, 'fr')} € par personne.`,
@@ -265,7 +266,7 @@ export const testi = {
       palauEsclusiva: "En sortie privatisée, vous partez de La Maddalena, de Palau, de Cannigione ou de l'un des autres ports ci-dessous : vous choisissez le plus pratique.",
       altriPorti: "Autres ports d'embarquement",
       altriPortiSunset: 'Sunset privatisé : autres ports',
-      altriPortiTesto: "En sortie privatisée, vous pouvez aussi partir de l'un de ces ports. Nous convenons de l'horaire avec vous ; le carburant est en sus, comme pour toutes les sorties privatisées.",
+      altriPortiTesto: "En sortie privatisée, vous pouvez aussi partir de l'un de ces ports, au même prix. Nous convenons de l'horaire avec vous ; seul le carburant change, et il est en sus.",
       altriPortiTestoSunset: "Le Sunset privatisé peut aussi partir de l'un de ces ports. Nous convenons de l'horaire avec vous ; le carburant est en sus.",
       palauGruppo: 'Vous pouvez aussi embarquer à Palau : mêmes excursions, mêmes prix.',
       comodoPalau: 'Pratique si vous logez en Gallura',
@@ -291,6 +292,7 @@ export const testi = {
     altre: 'Autres excursions en bateau à La Maddalena',
   },
   imbarco: {
+    altriPorti: 'Sortie privée et Corse : les autres ports de départ',
     imbarco: 'Embarquement',
     moloIndirizzo: 'quai et adresse',
     apriMaps: 'Ouvrir dans Google Maps',

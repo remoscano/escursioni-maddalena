@@ -48,7 +48,7 @@ export const faq = [
       {
         id: 'porti',
         domanda: 'Da quali porti si parte in esclusiva?',
-        risposta: `Dai nostri tre imbarchi, La Maddalena, Palau e Cannigione, e anche da ${portiEsclusiveIn('o')}. Vale per il tour privato, la Corsica e il Sunset in esclusiva. Dagli altri porti l'orario lo concordiamo con te; il carburante è a parte, come in tutte le esclusive.`,
+        risposta: `Dai nostri tre imbarchi, La Maddalena, Palau e Cannigione, e anche da ${portiEsclusiveIn('o')}. Vale per il tour privato, la Corsica e il Sunset in esclusiva. Dagli altri porti l'orario lo concordiamo con te. Il prezzo è lo stesso da tutti i porti: cambia solo il carburante, che è a parte.`,
       },
       {
         id: 'cancellare',

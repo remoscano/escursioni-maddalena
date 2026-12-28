@@ -39,7 +39,7 @@ const gruppi = [
       {
         id: 'porti',
         domanda: 'Which ports do private tours leave from?',
-        risposta: `From our three boarding points, La Maddalena, Palau and Cannigione, and also from ${portiEsclusiveIn('or')}. This applies to the private boat tour, Corsica and the Private Sunset. From the other ports we agree the time with you; fuel is extra, as on all private tours.`,
+        risposta: `From our three boarding points, La Maddalena, Palau and Cannigione, and also from ${portiEsclusiveIn('or')}. This applies to the private boat tour, Corsica and the Private Sunset. From the other ports we agree the time with you. The price is the same from every port: only the fuel changes, and it is charged separately.`,
       },
       {
         id: 'cancellare',

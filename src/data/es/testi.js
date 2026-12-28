@@ -201,6 +201,7 @@ export const testi = {
     },
   },
   catalogo: {
+    altriPorti: 'Tour privado y Córcega también desde',
     titolo: 'Excursiones en barco La Maddalena: tours y precios',
     h1: 'Excursiones en barco en La Maddalena: tours en neumática y precios',
     descrizione: (prezzo) => `Excursiones y tours en barco en La Maddalena: vuelta a las islas, medio día, aperitivo al atardecer, neumática con patrón y Córcega. Desde ${cifra(prezzo, 'es')} € por persona.`,
@@ -265,7 +266,7 @@ export const testi = {
       palauEsclusiva: 'En exclusiva sales desde La Maddalena, desde Palau, desde Cannigione o desde uno de los otros puertos de abajo: tú eliges el más cómodo.',
       altriPorti: 'Otros puertos de embarque',
       altriPortiSunset: 'Sunset en exclusiva: otros puertos',
-      altriPortiTesto: 'En exclusiva también puedes salir desde uno de estos puertos. La hora la acordamos contigo; el combustible se paga aparte, como en todas las salidas en exclusiva.',
+      altriPortiTesto: 'En exclusiva también puedes salir desde uno de estos puertos, al mismo precio. La hora la acordamos contigo; solo cambia el combustible, que se paga aparte.',
       altriPortiTestoSunset: 'El Sunset en exclusiva también puede salir desde uno de estos puertos. La hora la acordamos contigo; el combustible se paga aparte.',
       palauGruppo: 'También puedes embarcar en Palau: mismas excursiones, mismos precios.',
       comodoPalau: 'Cómodo si te alojas en Gallura',
@@ -291,6 +292,7 @@ export const testi = {
     altre: 'Más excursiones en barco en La Maddalena',
   },
   imbarco: {
+    altriPorti: 'Tour privado y Córcega: los otros puertos de salida',
     imbarco: 'Embarque',
     moloIndirizzo: 'muelle y dirección',
     apriMaps: 'Abrir en Google Maps',

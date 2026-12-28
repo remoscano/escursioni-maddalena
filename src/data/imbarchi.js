@@ -195,7 +195,7 @@ const scatti = {
   'porto-cervo': ['La marina di Porto Cervo dall\'alto, con le barche a vela e gli yacht ormeggiati', 'Il borgo di Porto Cervo e il porto con gli yacht, dall\'alto'],
 };
 // Foto di riserva, diverse da una pagina all'altra: [cartella/file, slug dell'escursione, indice della galleria (-1 = copertina)].
-const riserve = [
+export const riserve = [
   ['tour-privato/copertina', 'tour-privato', -1], ['corsica/galleria-2', 'corsica', 1], ['tour-privato/galleria-3', 'tour-privato', 2],
   ['tour-privato/galleria-2', 'tour-privato', 1], ['corsica/galleria-3', 'corsica', 2], ['tour-privato/galleria-1', 'tour-privato', 0],
   ['corsica/copertina', 'corsica', -1], ['tramonto/galleria-4', 'tramonto', 3], ['tour-privato/galleria-5', 'tour-privato', 4],
@@ -231,7 +231,7 @@ const pagineEsclusive = portiEsclusive.map((x) => {
       punti: [
         ...t.punti,
         `Orari flessibili: il punto esatto d'imbarco e l'ora li concordiamo con te. Ritrovo ${anticipoDi(x.id)} minuti prima della partenza.`,
-        'Il carburante è a parte, come in tutte le esclusive.',
+        'Il prezzo è lo stesso da tutti i nostri porti: cambia solo il carburante, che è a parte.',
       ],
     },
     molo: { nome: x.nome, molo: `a ${x.nome}, nel punto che concordiamo con te`, ritrovo: '', mappa: '' },
@@ -242,7 +242,7 @@ const pagineEsclusive = portiEsclusive.map((x) => {
     domandeExtra: [
       {
         domanda: `Si può fare un'escursione all'arcipelago della Maddalena partendo da ${x.nome}?`,
-        risposta: `Sì, in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva, con gommone e skipper. Il punto d'imbarco a ${x.nome} e l'orario li concordiamo con te; il carburante è a parte.`,
+        risposta: `Sì, in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva, con gommone e skipper. Il punto d'imbarco a ${x.nome} e l'orario li concordiamo con te. Il prezzo è lo stesso di tutti i nostri porti: cambia solo il carburante, che è a parte.`,
       },
       {
         domanda: `Da ${x.nome} ci sono anche le uscite di gruppo?`,
