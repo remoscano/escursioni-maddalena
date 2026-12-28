@@ -134,6 +134,9 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   color: var(--turchese); font-size: 16px; font-weight: 700;
 }
+/* Elenco in riga dei porti delle esclusive (28 dicembre 2026): bersagli alti 44 px. */
+.link-porti { margin: 0; font-size: 16px; color: var(--testo-2); }
+.link-porti a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--turchese); font-weight: 700; }
 
 .etichette { display: flex; flex-wrap: wrap; gap: 8px; }
 .etichetta {

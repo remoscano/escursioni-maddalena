@@ -3,11 +3,12 @@
 // Orari, prezzi e moli arrivano da prenotazioni.js e sito.js: qui non si scrivono a mano.
 import { cifra } from './formato.js';
 
-import { offerte, gommoni, regole } from './prenotazioni.js';
+import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi } from './prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
+const testoCarburanteBreve = `Come in tutte le esclusive, il carburante è a parte: ${regole.carburante}.`;
 
 // Escursioni che partono da un imbarco, con gli orari di quell'imbarco.
 function escursioniDa(imbarco) {
@@ -57,7 +58,7 @@ export const pagineImbarco = [
     },
     molo: sito.imbarchi.palau,
     escursioni: daPalau,
-    nota: 'In esclusiva (tour privato e Corsica) scegli tu da dove partire: La Maddalena, Palau o Cannigione.',
+    nota: 'In esclusiva (tour privato e Corsica) scegli tu da dove partire: La Maddalena, Palau, Cannigione o uno dei porti da Santa Teresa a Porto Cervo.',
     faq: ['palau', 'prezzi', 'pranzo', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
   {
@@ -88,3 +89,118 @@ export const pagineImbarco = [
     faq: ['prezzi', 'maestrale', 'pagare', 'cancellare', 'minimo', 'bambini'],
   },
 ];
+
+// ---------- Porti delle sole esclusive (28 dicembre 2026) ----------
+// Lista confermata dal cliente: da Santa Teresa Gallura a Porto Cervo. Da qui partono solo tour privato e Corsica.
+// Parola chiave scelta da Remo: "escursione all'arcipelago della Maddalena con partenza da [porto]".
+// Il punto esatto d'imbarco e l'ora si concordano: gli orari sono quelli indicativi di Palau o Cannigione (orariDa).
+// Testi scritti da Claude solo con fatti noti dei luoghi: niente distanze, tempi di navigazione o prezzi diversi.
+const sunset = 'partenza tra le 18:30 e le 19:00';
+const prezzoEsclusiva = Math.min(...escursioni.filter((e) => offerte[e.slug]?.tipo === 'esclusiva').map((e) => Number(e.prezzoAdulti)));
+
+function esclusiveDa(id) {
+  return escursioni
+    .filter((e) => offerte[e.slug]?.tipo === 'esclusiva' && offerte[e.slug].imbarchi.includes(id))
+    .map((e) => ({ e, turni: offerte[e.slug].turni.map((t) => ({ nome: t.nome, orario: t.indicativo ? sunset : breve(orarioDi(t, null, id)) })) }));
+}
+
+// Testi propri di ogni porto: introduzione e due motivi per partire da lì.
+const testiPorti = {
+  'santa-teresa': {
+    intro: "sulla punta più a nord della Sardegna. Si sale a bordo al porto del paese e si parte verso le isole con il gommone in esclusiva: tour privato o giornata in Corsica.",
+    punti: [
+      "Da Santa Teresa la Corsica è di fronte, oltre le Bocche di Bonifacio: è il porto giusto per la giornata all'isola Lavezzi, a Bonifacio e all'isola Piana.",
+      "Se dormi a Santa Teresa o a Capo Testa non devi guidare fino a Palau né prendere il traghetto per La Maddalena.",
+    ],
+  },
+  'porto-pozzo': {
+    intro: "il borgo di Santa Teresa Gallura in fondo a una lunga insenatura riparata, tra Santa Teresa e Palau. Il gommone in esclusiva ti aspetta qui, per un tour privato o per la Corsica.",
+    punti: [
+      "Comodo se sei in vacanza tra Santa Teresa e Palau, nei villaggi e nelle case della zona.",
+      "Uscendo dall'insenatura, le isole più vicine sono quelle del nord dell'arcipelago: Spargi, Budelli, Razzoli e Santa Maria.",
+    ],
+  },
+  'porto-rafael': {
+    intro: "il borgo di Palau nato alla fine degli anni Cinquanta, con la piazzetta sul mare, di fronte all'arcipelago. Si sale a bordo al pontile dello Yacht Club.",
+    punti: [
+      "Imbarco al pontile dello Yacht Club di Porto Rafael.",
+      "Se hai una villa o una casa tra Porto Rafael e Punta Sardegna, l'imbarco è vicino a te.",
+    ],
+  },
+  'cala-capra': {
+    intro: "la marina privata dell'Hotel Capo d'Orso, a Palau, affacciata sull'arcipelago e sulla Costa Smeralda.",
+    punti: [
+      "Comodo se soggiorni all'Hotel Capo d'Orso o nella zona di Capo d'Orso.",
+      "Poco lontano c'è la Roccia dell'Orso, il masso di granito a forma di orso che dà il nome al capo.",
+    ],
+  },
+  'portu-mannu': {
+    intro: "nel comune di Palau. Il gommone in esclusiva parte da qui per un tour privato nell'arcipelago o per la giornata in Corsica.",
+    punti: [
+      "Comodo se dormi nei dintorni di Palau e preferisci non arrivare fino al porto del paese.",
+      "Gli stessi programmi in esclusiva di tutti i nostri porti: mezza giornata, giornata intera, Sunset al tramonto e Corsica.",
+    ],
+  },
+  'le-saline': {
+    intro: "nel comune di Palau: si sale a bordo ai suoi pontili. Da qui parte il gommone in esclusiva, per un tour privato o per la Corsica.",
+    punti: [
+      "Comodo se hai la casa o l'albergo vicino ai pontili Le Saline.",
+      "Nessun traghetto e nessun trasferimento a La Maddalena: sali a bordo vicino a dove dormi.",
+    ],
+  },
+  'baja-sardinia': {
+    intro: "in Costa Smeralda, nel comune di Arzachena. Il gommone in esclusiva attraversa il mare verso Caprera e le altre isole del Parco.",
+    punti: [
+      "Comodo se soggiorni negli hotel e nei residence di Baja Sardinia o della costa vicina.",
+      "Dalla Costa Smeralda si arriva nell'arcipelago senza passare da Palau: niente auto e niente parcheggio da cercare.",
+    ],
+  },
+  'liscia-di-vacca': {
+    intro: "in Costa Smeralda, tra Baja Sardinia e Porto Cervo. Il gommone in esclusiva ti porta nell'arcipelago o in Corsica.",
+    punti: [
+      "Comodo se hai una villa o soggiorni negli hotel tra Liscia di Vacca e Porto Cervo.",
+      "L'itinerario lo decidi con lo skipper: Caprera, Santo Stefano, Spargi o le isole del nord, meteo permettendo.",
+    ],
+  },
+  'porto-cervo': {
+    intro: "il cuore della Costa Smeralda, nato nei primi anni Sessanta attorno alla sua marina. Da qui il gommone in esclusiva parte verso l'arcipelago o la Corsica.",
+    punti: [
+      "Per chi è in vacanza a Porto Cervo o nei dintorni: niente auto fino a Palau o a La Maddalena.",
+      "Dalla Costa Smeralda verso Caprera, Santo Stefano e le altre isole del Parco: l'itinerario lo decidi con lo skipper.",
+    ],
+  },
+};
+
+const pagineEsclusive = portiEsclusive.map((x) => {
+  const t = testiPorti[x.id];
+  return {
+    id: x.id,
+    soloEsclusive: true,
+    imbarco: x.nome, // valore del modulo WhatsApp
+    href: `/escursioni-la-maddalena-da-${x.id}/`,
+    titoloSeo: `Escursione all'arcipelago della Maddalena da ${x.nome}`,
+    titoloPagina: `Escursione all'arcipelago della Maddalena con partenza da ${x.nome}`,
+    titoloElenco: `In esclusiva da ${x.nome}: orari e prezzi`,
+    titoloDomande: `Partire da ${x.nome}: le domande`,
+    titoloRichiesta: `Parti da ${x.nome}: scegli la data`,
+    briciola: `Da ${x.nome}`,
+    descrizioneSeo: `Escursione all'arcipelago della Maddalena con partenza da ${x.nome}: gommone in esclusiva con skipper, tour privato o Corsica. Da ${cifra(prezzoEsclusiva)} € a gommone.`,
+    breve: `Tour privato e Corsica con partenza da ${x.nome}.`,
+    intro: `Escursione in gommone con skipper all'arcipelago della Maddalena con partenza da ${x.nome}, ${t.intro}`,
+    perche: {
+      titolo: `Perché partire da ${x.nome}`,
+      punti: [
+        ...t.punti,
+        `Orari indicativi: il punto esatto d'imbarco e l'ora te li confermiamo con un messaggio. Ritrovo ${anticipoDi(x.id)} minuti prima della partenza.`,
+        `${testoCarburanteBreve}`,
+      ],
+    },
+    molo: { nome: x.nome, molo: `a ${x.nome}, nel punto che concordiamo con te`, ritrovo: '', mappa: '' },
+    ritrovoTesto: `Ritrovo ${anticipoDi(x.id)} minuti prima della partenza concordata`,
+    escursioni: esclusiveDa(x.id),
+    nota: `Da ${x.nome} partono solo le escursioni in esclusiva. ${sito.notaOrariEsclusiva}`,
+    faq: ['prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
+  };
+});
+
+pagineImbarco.push(...pagineEsclusive);

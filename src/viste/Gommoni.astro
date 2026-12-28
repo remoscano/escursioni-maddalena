@@ -17,7 +17,7 @@ const T = L.testi.gommoni;
 const barche = sito.flotta.map((f: any) => {
   const g = gommoni.find((x) => x.id === f.id)!;
   const uso = g.base === 'cannigione' ? L.testi.gommone.usoCannigione : g.tipo === 'esclusiva' ? L.testi.gommone.usoEsclusive : L.testi.gommone.usoGruppo;
-  const porti = imbarchiPrenotazione.filter((i) => g.imbarchi.includes(i.id)).map((i) => i.nome);
+  const porti = imbarchiPrenotazione.filter((i) => !i.soloEsclusive && g.imbarchi.includes(i.id)).map((i) => i.nome);
   const partenze = porti.length > 1 ? `${porti.slice(0, -1).join(', ')}${T.e}${porti.at(-1)}` : porti.join('');
   const fa = escursioni.filter((e: any) => gommoniPer(e.slug).some((x) => x.id === f.id));
   const dotazioni = f.dotazioni ? f.dotazioni.split(',').map((d: string) => d.trim()) : [];

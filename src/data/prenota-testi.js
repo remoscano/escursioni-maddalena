@@ -33,6 +33,8 @@ const it = {
   legenda: { libero: 'Posti liberi', pochi: 'Ultimi posti', pieno: 'Pieno o chiuso' },
   statoGiorno: { libero: 'posti liberi', pochi: 'ultimi posti', pieno: 'pieno', chiuso: 'non prenotabile online' },
   palau: '',
+  // Porti delle sole esclusive (28 dicembre 2026): il punto esatto e l'orario si concordano.
+  portoConcordato: "Da questo porto l'orario è indicativo: il punto esatto d'imbarco e l'ora te li confermiamo con un messaggio.",
 
   // Lista d'attesa
   attesa: {
@@ -178,6 +180,7 @@ const en = {
   legenda: { libero: 'Seats available', pochi: 'Last seats', pieno: 'Full or closed' },
   statoGiorno: { libero: 'seats available', pochi: 'last seats', pieno: 'full', chiuso: 'not bookable online' },
   palau: '',
+  portoConcordato: 'From this harbour the time is approximate: we confirm the exact boarding point and time by message.',
 
   attesa: {
     apri: 'Is the day you want full? Tell me if a seat comes free',
@@ -317,6 +320,7 @@ const es = {
   legenda: { libero: 'Plazas libres', pochi: 'Últimas plazas', pieno: 'Completo o cerrado' },
   statoGiorno: { libero: 'plazas libres', pochi: 'últimas plazas', pieno: 'completo', chiuso: 'no se puede reservar online' },
   palau: '',
+  portoConcordato: 'Desde este puerto el horario es orientativo: te confirmamos por mensaje el punto exacto de embarque y la hora.',
 
   attesa: {
     apri: '¿El día que quieres está completo? Avísame si queda una plaza libre',
@@ -456,6 +460,7 @@ const fr = {
   legenda: { libero: 'Places libres', pochi: 'Dernières places', pieno: 'Complet ou fermé' },
   statoGiorno: { libero: 'places libres', pochi: 'dernières places', pieno: 'complet', chiuso: 'non réservable en ligne' },
   palau: '',
+  portoConcordato: "Depuis ce port, l'horaire est indicatif : nous vous confirmons par message le point d'embarquement exact et l'heure.",
 
   attesa: {
     apri: 'Le jour souhaité est complet ? Prévenez-moi si une place se libère',
@@ -595,6 +600,7 @@ const de = {
   legenda: { libero: 'Freie Plätze', pochi: 'Letzte Plätze', pieno: 'Ausgebucht oder geschlossen' },
   statoGiorno: { libero: 'freie Plätze', pochi: 'letzte Plätze', pieno: 'ausgebucht', chiuso: 'online nicht buchbar' },
   palau: '',
+  portoConcordato: 'Ab diesem Hafen ist die Uhrzeit ein Richtwert: Den genauen Einstiegspunkt und die Uhrzeit bestätigen wir Ihnen per Nachricht.',
 
   attesa: {
     apri: 'Ihr Wunschtag ist ausgebucht? Benachrichtigen Sie mich, wenn ein Platz frei wird',

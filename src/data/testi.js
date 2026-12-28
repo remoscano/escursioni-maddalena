@@ -212,6 +212,7 @@ export const testi = {
     intro: `Tour in barca nell'arcipelago di La Maddalena, in gommone con skipper, con ${sito.partenze.frase}, prenotabili con un messaggio WhatsApp.`,
     elenco: 'Le escursioni',
     daDove: 'Da dove si parte',
+    altriPorti: 'Tour privato e Corsica anche da',
   },
   escursione: {
     seiQui: 'Sei qui',
@@ -299,6 +300,7 @@ export const testi = {
     programma: 'Il programma',
     prenota: 'Prenota',
     chiediWa: 'Chiedi su WhatsApp',
+    altriPorti: 'Tour privato e Corsica: gli altri porti di partenza',
   },
   gommoni: {
     titolo: 'Maxi gommone La Maddalena: i nostri gommoni con skipper',

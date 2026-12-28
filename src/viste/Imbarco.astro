@@ -35,7 +35,7 @@ const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
         <p class="testa-tour__intro">{p.intro}</p>
         <ul class="fatti">
           <li><Icona nome="ancora" size={18} />{T.imbarco}: <Dato v={p.molo.molo} e={T.moloIndirizzo} />{p.molo.mappa && <Fragment>{' · '}<a href={p.molo.mappa} target="_blank" rel="noopener">{T.apriMaps}</a></Fragment>}</li>
-          <li><Icona nome="orologio" size={18} />{T.ritrovo(p.molo.ritrovo)}</li>
+          <li><Icona nome="orologio" size={18} />{p.ritrovoTesto ?? T.ritrovo(p.molo.ritrovo)}</li>
         </ul>
       </div>
     </div>
@@ -73,7 +73,13 @@ const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
       <ul class="note">
         {p.perche.punti.map((x: string) => <li><Icona nome="spunta" />{x}</li>)}
       </ul>
-      {altre.map((x: any) => <a href={x.href} class="link-freccia">{x.titoloPagina}<Icona nome="destra" size={18} /></a>)}
+      {altre.filter((x: any) => !x.soloEsclusive).map((x: any) => <a href={x.href} class="link-freccia">{x.titoloPagina}<Icona nome="destra" size={18} /></a>)}
+      {altre.some((x: any) => x.soloEsclusive) && (
+        <Fragment>
+          <h3 class="titolo-medio" style="margin-top:16px">{T.altriPorti}</h3>
+          <p class="link-porti">{altre.filter((x: any) => x.soloEsclusive).map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.imbarco}</a></Fragment>)}</p>
+        </Fragment>
+      )}
     </div>
   </section>
 

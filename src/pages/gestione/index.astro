@@ -99,7 +99,7 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
             <div class="riga-campi">
               <div class="campo"><label for="n-adulti">Adulti</label><input id="n-adulti" name="adulti" type="number" min="1" max="20" value="2" required /></div>
               <div class="campo"><label for="n-bambini">Bambini 0–10</label><input id="n-bambini" name="bambini" type="number" min="0" max="20" value="0" /></div>
-              <div class="campo"><label for="n-imbarco">Imbarco</label><select id="n-imbarco" name="imbarco"><option value="maddalena">La Maddalena</option><option value="palau">Palau</option><option value="cannigione">Cannigione</option></select></div>
+              <div class="campo"><label for="n-imbarco">Imbarco</label><select id="n-imbarco" name="imbarco"></select></div>
             </div>
             <div class="riga-campi">
               <div class="campo"><label for="n-nome">Nome e cognome</label><input id="n-nome" name="nome" maxlength="100" required /></div>
@@ -396,7 +396,7 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
 </Base>
 
 <script>
-  import { offerte, canaliEsterni, calcolaPrenotazione, NOMI_REGOLE, regole } from '../../data/prenotazioni.js';
+  import { offerte, canaliEsterni, calcolaPrenotazione, NOMI_REGOLE, regole, imbarchiPer } from '../../data/prenotazioni.js';
   import { api, ErroreApi, h, euro, dataBreve, dataLunga, oggiRoma, aggiungiGiorni, persone } from '../../scripts/comune';
   import { svgQr, pngQr } from '../../scripts/qr';
   import { scaricaXlsx } from '../../scripts/xlsx';
@@ -590,6 +590,10 @@ const titoli = Object.fromEntries(escursioni.filter((e) => offerte[e.slug]).map(
   function aggiornaTurni() {
     const slug = $<HTMLSelectElement>('#n-esc').value;
     $<HTMLSelectElement>('#n-turno').innerHTML = offerte[slug].turni.map((t: any) => `<option value="${h(t.id)}">${h(t.nome)}${t.orari ? ' · orario secondo il mese' : t.orario ? ` · ${h(t.orario)}` : ''}</option>`).join('');
+    // Imbarchi dell'escursione: per tour privato e Corsica anche i porti da Santa Teresa a Porto Cervo (28 dicembre 2026).
+    const sel = $<HTMLSelectElement>('#n-imbarco'), prima = sel.value;
+    const porti = imbarchiPer(slug);
+    sel.innerHTML = porti.map((i: any) => `<option value="${h(i.id)}" ${i.id === prima ? 'selected' : ''}>${h(i.nome)}</option>`).join('');
     controllaPosti();
   }
   let richiestaPosti = 0;

@@ -25,7 +25,7 @@ export const regole = {
   chiusuraOnline: { giorniPrima: 1, ora: '20:00' },
   // Ritrovo al molo: quanti minuti prima della partenza da quel molo. Le partenze cambiano per imbarco
   // (orariImbarco nei turni); l'orario esatto ai clienti lo conferma l'ufficio con un messaggio (Remo, 13 novembre 2026).
-  anticipoRitrovo: { maddalena: 15, palau: 15, cannigione: 15 },
+  anticipoRitrovo: { maddalena: 15, palau: 15, cannigione: 15 }, // gli altri porti: come La Maddalena
   // Per quanti minuti i posti restano tenuti da parte mentre il cliente paga.
   minutiPerPagare: 30,
   // Rimborso completo se il cliente annulla almeno 48 ore prima.
@@ -77,23 +77,42 @@ export const testoRitrovo = (orario, imbarco = 'maddalena') => {
 // Frase unica su chiusura online e gruppi grandi (pagina Prenota, FAQ, condizioni, pagine escursione).
 export const testoChiusuraOnline = `Online puoi prenotare fino alle ${regole.chiusuraOnline.ora} del giorno prima della partenza.`;
 
+// Altri punti d'imbarco, solo per le esclusive (tour privato e Corsica). Lista confermata dal cliente il 28 dicembre 2026,
+// da Santa Teresa Gallura a Porto Cervo. Il punto esatto del porto si concorda con l'ufficio.
+// "orariDa": in attesa degli orari veri, valgono come indicativi quelli del porto più vicino tra Palau e Cannigione.
+// "lato": per scegliere prima il gommone che sta più vicino (vedi latoDi).
+export const portiEsclusive = [
+  { id: 'santa-teresa', nome: 'Santa Teresa Gallura', comune: 'Santa Teresa Gallura', orariDa: 'palau', lato: 'nord' },
+  { id: 'porto-pozzo', nome: 'Porto Pozzo', comune: 'Santa Teresa Gallura', orariDa: 'palau', lato: 'nord' },
+  { id: 'porto-rafael', nome: 'Porto Rafael', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
+  { id: 'cala-capra', nome: 'Cala Capra', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
+  { id: 'portu-mannu', nome: 'Portu Mannu', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
+  { id: 'le-saline', nome: 'Le Saline', comune: 'Palau', orariDa: 'palau', lato: 'nord' },
+  { id: 'baja-sardinia', nome: 'Baja Sardinia', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
+  { id: 'liscia-di-vacca', nome: 'Liscia di Vacca', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
+  { id: 'porto-cervo', nome: 'Porto Cervo', comune: 'Arzachena', orariDa: 'cannigione', lato: 'cannigione' },
+];
+const idPortiEsclusive = portiEsclusive.map((x) => x.id);
+const tuttiIPorti = ['maddalena', 'palau', 'cannigione', ...idPortiEsclusive];
+
 // I gommoni. "posti" conta tutte le persone a bordo, bambini compresi.
 // "imbarchi" = da dove può partire. "base" = il porto dove sta di solito: a parità, il sistema sceglie prima i gommoni
 // che stanno in quel porto (a Cannigione l'Honda, a La Maddalena e Palau gli altri).
 // Remo, 8 dicembre 2026: "tutti i mezzi fanno tutto": ogni gommone fa tutte le escursioni e parte da tutti e tre i porti.
 export const gommoni = [
-  { id: 'gruppo-1', nome: 'Joker Clubman 28', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
-  { id: 'gruppo-2', nome: 'BWA 30', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
+  { id: 'gruppo-1', nome: 'Joker Clubman 28', tipo: 'gruppo', posti: 12, imbarchi: tuttiIPorti, base: 'maddalena' },
+  { id: 'gruppo-2', nome: 'BWA 30', tipo: 'gruppo', posti: 12, imbarchi: tuttiIPorti, base: 'maddalena' },
   // Joker 35: il più grande, ma fa solo esclusive con massimo 6 persone (Remo, 8 novembre 2026).
-  { id: 'esclusiva', nome: 'Joker 35', tipo: 'esclusiva', posti: 6, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'maddalena' },
+  { id: 'esclusiva', nome: 'Joker 35', tipo: 'esclusiva', posti: 6, imbarchi: tuttiIPorti, base: 'maddalena' },
   // Honda 9.50: il gommone che sta a Cannigione; fa tutto, anche da La Maddalena e Palau (Remo, 8 dicembre 2026).
-  { id: 'cannigione', nome: 'Honda 9.50', tipo: 'gruppo', posti: 12, imbarchi: ['maddalena', 'palau', 'cannigione'], base: 'cannigione' },
+  { id: 'cannigione', nome: 'Honda 9.50', tipo: 'gruppo', posti: 12, imbarchi: tuttiIPorti, base: 'cannigione' },
 ];
 
 // Lato del porto: La Maddalena e Palau stanno sullo stesso giro (nelle uscite di gruppo il gommone parte da tutti e due),
 // Cannigione è più a sud. Un gommone di gruppo non mescola nello stesso turno chi parte da Cannigione con chi parte
 // da La Maddalena o Palau (prenotazioni vecchie senza imbarco = La Maddalena).
-export const latoDi = (imbarco) => (imbarco === 'cannigione' ? 'cannigione' : 'nord');
+// I porti delle esclusive hanno il loro lato in portiEsclusive.
+export const latoDi = (imbarco) => (imbarco === 'cannigione' ? 'cannigione' : portiEsclusive.find((x) => x.id === imbarco)?.lato ?? 'nord');
 
 // Le esclusive possono usare tutti i gommoni: il sistema sceglie il più piccolo che basta,
 // così i gommoni da 12 restano liberi per le uscite di gruppo finché possibile.
@@ -173,7 +192,7 @@ export const offerte = {
     tipo: 'esclusiva',
     carburanteEscluso: true,
     documento: true,
-    imbarchi: ['maddalena', 'palau', 'cannigione'],
+    imbarchi: tuttiIPorti, // anche i porti delle esclusive (28 dicembre 2026)
     gommoni: tuttiIGommoni,
     turni: [
       // Da Cannigione 9:30 – 17:30 (Remo, 8 dicembre 2026).
@@ -204,7 +223,7 @@ export const offerte = {
   'tour-privato': {
     tipo: 'esclusiva',
     carburanteEscluso: true,
-    imbarchi: ['maddalena', 'palau', 'cannigione'],
+    imbarchi: tuttiIPorti,
     gommoni: tuttiIGommoni,
     turni: [
       { id: 'mattina', nome: 'Mezza giornata, mattina', orario: '10:30 – 14:00', orariImbarco: { palau: '11:00 – 13:30', cannigione: '9:30 – 13:30' }, blocchi: ['mattina'], prezzi: mezzaEsclusiva },
@@ -226,6 +245,8 @@ export const imbarchiPrenotazione = [
   { id: 'maddalena', nome: 'La Maddalena' },
   { id: 'palau', nome: 'Palau' },
   { id: 'cannigione', nome: 'Cannigione' },
+  // Poi i porti delle sole esclusive, da Santa Teresa a Porto Cervo.
+  ...portiEsclusive.map((x) => ({ id: x.id, nome: x.nome, soloEsclusive: true })),
 ];
 
 // ---------- Calcoli usati sia dal sito sia dal server ----------
@@ -237,6 +258,9 @@ export const turnoDi = (slug, turno) => offerte[slug]?.turni.find((t) => t.id ==
 export function orarioDi(turno, data, imbarco) {
   if (!turno) return '';
   if (imbarco && turno.orariImbarco?.[imbarco]) return turno.orariImbarco[imbarco];
+  // Porti delle esclusive: orari indicativi del porto più vicino (Palau o Cannigione).
+  const vicino = portiEsclusive.find((x) => x.id === imbarco)?.orariDa;
+  if (vicino && turno.orariImbarco?.[vicino]) return turno.orariImbarco[vicino];
   const riga = data && turno.orari ? rigaPrezzo(turno.orari, data) : null;
   return riga?.orario ?? turno.orario ?? '';
 }

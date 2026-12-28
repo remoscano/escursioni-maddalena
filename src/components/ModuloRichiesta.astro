@@ -3,13 +3,14 @@
 // Nessun dato passa dal sito: il testo viene composto nel browser e aperto in WhatsApp.
 import Icona from './Icona.astro';
 import { datiLingua } from '../data/lingua.js';
+import { imbarchiPrenotazione, offerte } from '../data/prenotazioni.js';
 
 interface Props {
   escursione?: string;   // slug: se presente, l'escursione è già scelta e il menu non compare
   titolo?: string;
   chiaro?: boolean;      // stile per sfondo chiaro
   id?: string;
-  imbarco?: string;      // 'La Maddalena' | 'Palau' | 'Cannigione': punto d'imbarco già scelto
+  imbarco?: string;      // nome del punto d'imbarco già scelto ('La Maddalena', 'Palau', 'Porto Cervo'...)
 }
 const L = datiLingua(Astro.url);
 const { escursioni, sito } = L;
@@ -18,6 +19,13 @@ const { escursione, titolo = T.titolo, chiaro = false, id = 'modulo', imbarco = 
 const fissa = escursione ? escursioni.find((e: any) => e.slug === escursione) : undefined;
 // Testi del messaggio WhatsApp, letti dallo script qui sotto.
 const messaggio = { ...T.messaggio, locale: T.locale };
+// Punti d'imbarco (28 dicembre 2026): i tre di sempre per tutte le escursioni; per le esclusive anche i porti
+// da Santa Teresa a Porto Cervo, che compaiono nel menu solo quando l'escursione scelta è in esclusiva.
+const porti = imbarchiPrenotazione;
+const esclusive = Object.keys(offerte).filter((s) => offerte[s].tipo === 'esclusiva');
+const soloEsclusiva = porti.find((x: any) => x.nome === imbarco)?.soloEsclusive;
+// Su una pagina di un porto delle esclusive, nel menu delle escursioni parte già scelto il tour privato.
+const scelta = soloEsclusiva ? escursioni.find((e: any) => e.slug === 'tour-privato')?.slug : undefined;
 ---
 <form
   class={`modulo ${chiaro ? 'modulo--chiaro' : ''}`}
@@ -25,18 +33,19 @@ const messaggio = { ...T.messaggio, locale: T.locale };
   data-numero={sito.contatti.whatsapp}
   data-nome-sito={sito.nome}
   data-testi={JSON.stringify(messaggio)}
+  data-esclusive={JSON.stringify(esclusive)}
   aria-labelledby={`${id}-titolo`}
   novalidate
 >
   <h3 id={`${id}-titolo`}>{titolo}</h3>
 
   {fissa ? (
-    <input type="hidden" name="escursione" value={fissa.titolo} />
+    <input type="hidden" name="escursione" value={fissa.titolo} data-slug={fissa.slug} />
   ) : (
     <div class="campo">
       <label for={`${id}-escursione`}>{T.escursione}</label>
       <select id={`${id}-escursione`} name="escursione">
-        {escursioni.map((e: any) => <option value={e.titolo} data-slug={e.slug}>{e.titolo}</option>)}
+        {escursioni.map((e: any) => <option value={e.titolo} data-slug={e.slug} selected={e.slug === scelta}>{e.titolo}</option>)}
       </select>
     </div>
   )}
@@ -56,14 +65,12 @@ const messaggio = { ...T.messaggio, locale: T.locale };
     </div>
   </div>
 
-  <fieldset>
-    <legend>{T.imbarco}</legend>
-    <div class="scelte">
-      <label class="scelta"><input type="radio" name="imbarco" value="La Maddalena" checked={imbarco === 'La Maddalena'} />La Maddalena</label>
-      <label class="scelta"><input type="radio" name="imbarco" value="Palau" checked={imbarco === 'Palau'} />Palau</label>
-      <label class="scelta"><input type="radio" name="imbarco" value="Cannigione" checked={imbarco === 'Cannigione'} />Cannigione</label>
-    </div>
-  </fieldset>
+  <div class="campo">
+    <label for={`${id}-imbarco`}>{T.imbarco}</label>
+    <select id={`${id}-imbarco`} name="imbarco">
+      {porti.map((x: any) => <option value={x.nome} data-esclusive={x.soloEsclusive ? '' : undefined} selected={x.nome === imbarco}>{x.nome}</option>)}
+    </select>
+  </div>
 
   <div class="campo">
     <label for={`${id}-nome`}>{T.nome}</label>
@@ -133,6 +140,19 @@ const messaggio = { ...T.messaggio, locale: T.locale };
         nome ? t.firma.replace('{nome}', nome) : t.grazie,
       ].join('\n');
     };
+
+    // I porti delle esclusive si possono scegliere solo con un'escursione in esclusiva.
+    const esclusive: string[] = JSON.parse(form.dataset.esclusive ?? '[]');
+    const menuImbarco = form.querySelector<HTMLSelectElement>('select[name="imbarco"]');
+    const slugScelto = () => select ? select.selectedOptions[0]?.dataset.slug ?? '' : form.querySelector<HTMLInputElement>('input[name="escursione"]')?.dataset.slug ?? '';
+    const filtraPorti = () => {
+      if (!menuImbarco) return;
+      const ok = esclusive.includes(slugScelto());
+      menuImbarco.querySelectorAll<HTMLOptionElement>('option[data-esclusive]').forEach((o) => { o.hidden = !ok; o.disabled = !ok; });
+      if (menuImbarco.selectedOptions[0]?.disabled) menuImbarco.selectedIndex = 0;
+    };
+    select?.addEventListener('change', filtraPorti);
+    filtraPorti();
 
     const aggiorna = () => { anteprima.textContent = messaggio(); };
     form.addEventListener('input', aggiorna);
