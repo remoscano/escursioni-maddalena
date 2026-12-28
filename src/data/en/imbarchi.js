@@ -8,7 +8,7 @@ import { sito } from './sito.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
 
 // Names of the time slots (the Italian ones are in prenotazioni.js, "nome" of each turno).
-const nomiTurni = { giornata: 'Full day', mattina: 'Morning', pomeriggio: 'Afternoon', tramonto: 'At sunset' };
+const nomiTurni = { giornata: 'Full day', tramonto: 'At sunset' };
 const nomiTurniPrivato = { giornata: 'Full day', mattina: 'Half day, morning', pomeriggio: 'Half day, afternoon', tramonto: 'Sunset aperitivo' };
 const escursioniDa = (imbarco) => escursioniDaImbarco(escursioni, imbarco, nomiTurni, nomiTurniPrivato, 'departure between 6:30 and 7 pm');
 const daPalau = escursioniDa('palau');

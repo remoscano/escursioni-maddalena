@@ -5,7 +5,7 @@ import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
 
-const nomiTurni = { giornata: 'Día completo', mattina: 'Mañana', pomeriggio: 'Tarde', tramonto: 'Al atardecer' };
+const nomiTurni = { giornata: 'Día completo', tramonto: 'Al atardecer' };
 const nomiTurniPrivato = { giornata: 'Día completo', mattina: 'Medio día, mañana', pomeriggio: 'Medio día, tarde', tramonto: 'Sunset, aperitivo al atardecer' };
 const escursioniDa = (imbarco) => escursioniDaImbarco(escursioni, imbarco, nomiTurni, nomiTurniPrivato, 'salida entre las 18:30 y las 19:00');
 const daPalau = escursioniDa('palau');

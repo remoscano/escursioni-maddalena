@@ -58,7 +58,7 @@ const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
             <p><strong>{T.da(euro(e.prezzoAdulti), e.prezzoGommone)}</strong>{e.prezzoBambini !== null && <Fragment>{` · ${T.ridotto} ${euro(e.prezzoBambini)}`}</Fragment>}</p>
             <p style="display:flex;flex-wrap:wrap;gap:8px 20px">
               <a href={L.urlEscursione(e.slug)} class="link-freccia">{T.programma}<Icona nome="destra" size={18} /></a>
-              <a href={richiesta(e.slug)} class="link-freccia">{L.prenotaOnline ? T.prenota : T.chiediWa}<Icona nome="destra" size={18} /></a>
+              <a href={richiesta(e.prenota ?? e.slug)} class="link-freccia">{L.prenotaOnline ? T.prenota : T.chiediWa}<Icona nome="destra" size={18} /></a>
             </p>
           </article>
         ))}

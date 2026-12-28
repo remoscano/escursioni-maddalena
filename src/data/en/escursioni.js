@@ -3,6 +3,7 @@
 // come from the Italian file and from src/data/prenotazioni.js (single price list).
 // If a tour changes in Italian (a stop, a text, what's included), change it here too.
 import { cifra } from '../formato.js';
+import { prezzoDa } from '../prenotazioni.js';
 
 import { sito } from './sito.js';
 import {
@@ -162,7 +163,7 @@ const testi = {
     nonIncluso: ['Dinner', 'Extra bottles of prosecco, if you ask for them: charged separately', snorkel],
     note: [
       'We leave between 6:30 and 7 pm, once the RIB is ready: we confirm the exact time by message.',
-      `On the group Sunset there are no more than ${posti('tramonto')} of you. With the private tour the RIB is all yours: you can go further to Spargi or Budelli, or ask for the sunset at Porto della Madonna or Caprera, weather permitting (fuel extra).`,
+      `On the group Sunset there are no more than ${posti('tramonto')} of you. There is also the private Sunset, from €${cifra(prezzoDa('tour-privato', ['tramonto']).barca, 'en')} per boat: you can go further to Spargi or Budelli, or ask for the sunset at Porto della Madonna or Caprera, weather permitting (fuel extra).`,
     ],
   },
   'tour-privato': {
@@ -171,13 +172,13 @@ const testi = {
     titolo: 'Private boat tour',
     titoloSeo: 'Private Boat Tour La Maddalena: RIB with Skipper',
     titoloPagina: 'Private boat tour in La Maddalena: RIB with skipper',
-    descrizioneSeo: `Private RIB with skipper in La Maddalena: up to ${posti('tour-privato')} people, also at sunset, from La Maddalena, Palau or Cannigione. From €${cifra(da('tour-privato').barca, 'en')}.`,
+    descrizioneSeo: `Private RIB with skipper in La Maddalena: full day, up to ${posti('tour-privato')} people, from La Maddalena, Palau or Cannigione. From €${cifra(da('tour-privato').barca, 'en')}.`,
     etichette: ['Private', 'Tailor-made'],
     breve: 'A private RIB for families, friends or companies, with a tailor-made route.',
-    intro: 'A private RIB with skipper just for your group: families, friends, companies or a special occasion. Route and stops are decided together with the skipper.',
-    durata: 'Full day or Sunset',
+    intro: 'A private RIB with skipper for your group: families, friends, companies or a special occasion. Route and stops are decided together with the skipper.',
+    durata: 'Full day',
     orari: 'to be agreed',
-    durataTesto: 'From 2½ to 7 hours',
+    durataTesto: '7 hours',
     fatti: [`Board in ${daDove('tour-privato')}`, 'Tailor-made route'],
     foto: {
       copertina: 'The RIB at anchor in clear water, with a guest snorkelling',
@@ -190,7 +191,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Departure from ${daDove('tour-privato')}`, luogo: 'You choose where to board', testo: `Full day ${breve(privatoGiornata.orario)} from La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} from Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} from Cannigione. Sunset between 6:30 and 7 pm.` },
+      { tipo: 'imbarco', titolo: `Departure from ${daDove('tour-privato')}`, luogo: 'You choose where to board', testo: `Full day ${breve(privatoGiornata.orario)} from La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} from Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} from Cannigione.` },
       { tipo: 'sosta', n: '1', titolo: 'The stops you choose', luogo: 'Tailor-made', testo: "The 7 islands route or just the quietest coves: the skipper suggests the route based on the day's wind. For Corsica there is a dedicated tour, also private." },
       { tipo: 'rientro', titolo: 'Return', testo: 'Whenever you like, within the agreed duration.' },
     ],

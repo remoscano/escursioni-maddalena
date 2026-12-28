@@ -1,6 +1,7 @@
 // Tedesco: le cinque escursioni (solo testi e indirizzi; prezzi, posti, orari e mappe arrivano dal file italiano
 // e dal listino unico). Se cambia un'escursione in italiano, va cambiata anche qui.
 import { cifra } from '../formato.js';
+import { prezzoDa } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
@@ -160,7 +161,7 @@ const testi = {
     nonIncluso: ['Abendessen', 'Weitere Flaschen Prosecco auf Wunsch: werden extra berechnet', snorkel],
     note: [
       'Abfahrt zwischen 18:30 und 19:00 Uhr, nachdem das Boot vorbereitet ist: Die genaue Uhrzeit bestätigen wir Ihnen per Nachricht.',
-      `Beim Gruppen-Sunset sind Sie höchstens ${posti('tramonto')} Personen. Mit der Privattour ist das Boot exklusiv: Sie können bis Spargi oder Budelli fahren oder den Sonnenuntergang in Porto della Madonna oder auf Caprera erleben, wenn das Wetter es zulässt (Treibstoff extra).`,
+      `Beim Gruppen-Sunset sind Sie höchstens ${posti('tramonto')} Personen. Es gibt auch den exklusiven Sunset, ab ${cifra(prezzoDa('tour-privato', ['tramonto']).barca, 'de')} € pro Boot: Sie können bis Spargi oder Budelli fahren oder den Sonnenuntergang in Porto della Madonna oder auf Caprera erleben, wenn das Wetter es zulässt (Treibstoff extra).`,
     ],
   },
   'tour-privato': {
@@ -169,13 +170,13 @@ const testi = {
     titolo: 'Private Bootstour',
     titoloSeo: 'Privates Boot mit Skipper in La Maddalena',
     titoloPagina: 'Privates Boot mit Skipper in La Maddalena: exklusive Tour',
-    descrizioneSeo: `Schlauchboot mit Skipper in La Maddalena mieten: exklusive Privattour für bis zu ${posti('tour-privato')} Personen, auch bei Sonnenuntergang, ab La Maddalena, Palau oder Cannigione. ${ab(da('tour-privato').barca)}.`,
+    descrizioneSeo: `Schlauchboot mit Skipper in La Maddalena mieten: exklusive Privattour für einen ganzen Tag, für bis zu ${posti('tour-privato')} Personen, ab La Maddalena, Palau oder Cannigione. ${ab(da('tour-privato').barca)}.`,
     etichette: ['Exklusiv', 'Nach Maß'],
     breve: 'Das Boot exklusiv für Familien, Freunde oder Firmen, mit einer Route nach Maß.',
     intro: 'Das Boot mit Skipper exklusiv für Ihre Gruppe: Familien, Freunde, Firmen oder ein besonderer Anlass. Route und Stopps legen Sie gemeinsam mit dem Skipper fest.',
-    durata: 'Ganzer Tag oder Sunset',
+    durata: 'Ganzer Tag',
     orari: 'nach Absprache',
-    durataTesto: '2,5 bis 7 Stunden',
+    durataTesto: '7 Stunden',
     fatti: [`Einstieg in ${daDove('tour-privato')}`, 'Route nach Maß'],
     foto: {
       copertina: 'Das Boot vor Anker im klaren Wasser, ein Gast schnorchelt',
@@ -188,7 +189,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tour-privato')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Ganzer Tag ${breve(privatoGiornata.orario)} ab La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} ab Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} ab Cannigione. Sunset zwischen 18:30 und 19:00 Uhr.` },
+      { tipo: 'imbarco', titolo: `Abfahrt ab ${daDove('tour-privato')}`, luogo: 'Sie wählen, wo Sie einsteigen', testo: `Ganzer Tag ${breve(privatoGiornata.orario)} ab La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} ab Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} ab Cannigione.` },
       { tipo: 'sosta', n: '1', titolo: 'Die Stopps, die Sie wählen', luogo: 'Nach Maß', testo: 'Die 7-Inseln-Route oder nur die ruhigsten Buchten: Der Skipper schlägt Ihnen die Route je nach Wind des Tages vor. Für Korsika gibt es den eigenen Ausflug, ebenfalls exklusiv.' },
       { tipo: 'rientro', titolo: 'Rückkehr', testo: 'Wann Sie möchten, innerhalb der vereinbarten Dauer.' },
     ],

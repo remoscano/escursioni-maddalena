@@ -214,7 +214,7 @@ export const escursioni = [
     nonInclusoMancante: null,
     note: [
       "Si parte tra le 18:30 e le 19:00, dopo aver preparato il gommone: l'orario esatto te lo confermiamo con un messaggio.",
-      `Al Sunset di gruppo siete al massimo ${posti('tramonto')} persone. Con il tour privato il gommone è in esclusiva: potete allungare fino a Spargi o Budelli, o chiedere il tramonto a Porto della Madonna o a Caprera, se il meteo lo permette (carburante a parte).`,
+      `Al Sunset di gruppo siete al massimo ${posti('tramonto')} persone. C'è anche il Sunset in esclusiva, da ${cifra(prezzoDa('tour-privato', ['tramonto']).barca)} € a gommone: potete allungare fino a Spargi o Budelli, o chiedere il tramonto a Porto della Madonna o a Caprera, se il meteo lo permette (carburante a parte).`,
     ],
   },
   {
@@ -224,15 +224,15 @@ export const escursioni = [
     titolo: 'Tour privato in esclusiva',
     titoloSeo: 'Gommone con skipper La Maddalena: tour privato in esclusiva',
     titoloPagina: 'Gommone con skipper a La Maddalena: tour privato in esclusiva',
-    descrizioneSeo: `Noleggio gommone con skipper a La Maddalena: tour privato in esclusiva fino a ${posti('tour-privato')} persone, anche al tramonto, da La Maddalena, Palau o Cannigione. Da ${cifra(da('tour-privato').barca)} €.`,
+    descrizioneSeo: `Noleggio gommone con skipper a La Maddalena: tour privato in esclusiva per la giornata intera, fino a ${posti('tour-privato')} persone, da La Maddalena, Palau o Cannigione. Da ${cifra(da('tour-privato').barca)} €.`,
     etichette: ['Esclusiva', 'Su misura'],
     breve: 'Il gommone in esclusiva per famiglie, amici o aziende, con l\'itinerario su misura.',
     intro:
       "Il gommone con skipper in esclusiva per il tuo gruppo: famiglie, amici, aziende o un'occasione speciale. Itinerario e soste si decidono insieme allo skipper.",
-    durata: 'Giornata intera o Sunset',
+    durata: 'Giornata intera',
     orari: 'da concordare', // niente orari ripetuti in testata: sono nel programma
     ore: '',
-    durataTesto: 'Da 2 ore e mezza a 7 ore',
+    durataTesto: '7 ore',
     prezzoAdulti: String(da('tour-privato').barca),
     prezzoBambini: null,
     prezzoGommone: true,
@@ -252,7 +252,7 @@ export const escursioni = [
     numeri: [],
     programma: [
       // In esclusiva si sale da un solo porto (Remo, 16 novembre 2026).
-      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione. Sunset tra le 18:30 e le 19:00.` },
+      { tipo: 'imbarco', titolo: `Partenza da ${daDove('tour-privato')}`, luogo: 'Scegli tu da dove partire', testo: `Giornata intera ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orario)} da La Maddalena, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.palau)} da Palau, ${breveOrario(offerte['tour-privato'].turni.find((t) => t.id === 'giornata').orariImbarco.cannigione)} da Cannigione.` },
       { tipo: 'sosta', n: '1', titolo: 'Le soste che scegliete voi', luogo: 'Su misura', testo: "Il giro delle 7 isole o solo le cale più tranquille: lo skipper vi propone l'itinerario in base al vento del giorno. Per la Corsica c'è l'escursione dedicata, anche quella in esclusiva." },
       { tipo: 'rientro', titolo: 'Rientro', testo: 'Quando volete, entro la durata concordata.' },
     ],

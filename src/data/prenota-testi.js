@@ -33,6 +33,7 @@ const it = {
   legenda: { libero: 'Posti liberi', pochi: 'Ultimi posti', pieno: 'Pieno o chiuso' },
   statoGiorno: { libero: 'posti liberi', pochi: 'ultimi posti', pieno: 'pieno', chiuso: 'non prenotabile online' },
   palau: '',
+  sunsetEsclusiva: { titolo: 'Sunset in esclusiva', breve: "L'aperitivo al tramonto con il gommone in esclusiva per il tuo gruppo, con lo skipper." },
   // Porti delle sole esclusive (28 dicembre 2026): il punto esatto e l'orario si concordano.
   portoConcordato: "Da questo porto l'orario è flessibile: il punto esatto d'imbarco e l'ora li concordiamo con te e te li confermiamo con un messaggio.",
 
@@ -159,7 +160,7 @@ const en = {
     corsica: { giornata: 'Full day' },
     'mezza-giornata': { mattina: 'Morning', pomeriggio: 'Afternoon' },
     tramonto: { tramonto: 'At sunset' },
-    'tour-privato': { mattina: 'Half day, morning', pomeriggio: 'Half day, afternoon', tramonto: 'Sunset aperitivo', giornata: 'Full day' },
+    'tour-privato': { tramonto: 'Private Sunset', giornata: 'Full day' },
   },
   regole: { anticipo: 'Early booking', 'ultimo-minuto': 'Last minute', gruppo: 'Group discount', weekend: 'Weekend' },
 
@@ -180,6 +181,7 @@ const en = {
   legenda: { libero: 'Seats available', pochi: 'Last seats', pieno: 'Full or closed' },
   statoGiorno: { libero: 'seats available', pochi: 'last seats', pieno: 'full', chiuso: 'not bookable online' },
   palau: '',
+  sunsetEsclusiva: { titolo: 'Private Sunset', breve: 'The sunset aperitivo on a private RIB with skipper.' },
   portoConcordato: 'From this harbour the time is flexible: we agree the exact boarding point and time with you and confirm them by message.',
 
   attesa: {
@@ -299,7 +301,7 @@ const es = {
     corsica: { giornata: 'Día completo' },
     'mezza-giornata': { mattina: 'Mañana', pomeriggio: 'Tarde' },
     tramonto: { tramonto: 'Al atardecer' },
-    'tour-privato': { mattina: 'Medio día, mañana', pomeriggio: 'Medio día, tarde', tramonto: 'Sunset, aperitivo al atardecer', giornata: 'Día completo' },
+    'tour-privato': { tramonto: 'Sunset en exclusiva', giornata: 'Día completo' },
   },
   regole: { anticipo: 'Reserva anticipada', 'ultimo-minuto': 'Última hora', gruppo: 'Descuento de grupo', weekend: 'Fin de semana' },
 
@@ -320,6 +322,7 @@ const es = {
   legenda: { libero: 'Plazas libres', pochi: 'Últimas plazas', pieno: 'Completo o cerrado' },
   statoGiorno: { libero: 'plazas libres', pochi: 'últimas plazas', pieno: 'completo', chiuso: 'no se puede reservar online' },
   palau: '',
+  sunsetEsclusiva: { titolo: 'Sunset en exclusiva', breve: 'El aperitivo al atardecer con la neumática en exclusiva y patrón.' },
   portoConcordato: 'Desde este puerto el horario es flexible: acordamos contigo el punto exacto de embarque y la hora, y te los confirmamos por mensaje.',
 
   attesa: {
@@ -439,7 +442,7 @@ const fr = {
     corsica: { giornata: 'Journée complète' },
     'mezza-giornata': { mattina: 'Matin', pomeriggio: 'Après-midi' },
     tramonto: { tramonto: 'Au coucher du soleil' },
-    'tour-privato': { mattina: 'Demi-journée, matin', pomeriggio: 'Demi-journée, après-midi', tramonto: 'Sunset, apéritif au coucher du soleil', giornata: 'Journée complète' },
+    'tour-privato': { tramonto: 'Sunset privatisé', giornata: 'Journée complète' },
   },
   regole: { anticipo: 'Réservation anticipée', 'ultimo-minuto': 'Dernière minute', gruppo: 'Remise groupe', weekend: 'Week-end' },
 
@@ -460,6 +463,7 @@ const fr = {
   legenda: { libero: 'Places libres', pochi: 'Dernières places', pieno: 'Complet ou fermé' },
   statoGiorno: { libero: 'places libres', pochi: 'dernières places', pieno: 'complet', chiuso: 'non réservable en ligne' },
   palau: '',
+  sunsetEsclusiva: { titolo: 'Sunset privatisé', breve: "L'apéritif au coucher du soleil sur un semi-rigide privatisé avec skipper." },
   portoConcordato: "Depuis ce port, l'horaire est flexible : nous convenons avec vous du point d'embarquement exact et de l'heure, puis nous vous les confirmons par message.",
 
   attesa: {
@@ -579,7 +583,7 @@ const de = {
     corsica: { giornata: 'Ganzer Tag' },
     'mezza-giornata': { mattina: 'Vormittag', pomeriggio: 'Nachmittag' },
     tramonto: { tramonto: 'Bei Sonnenuntergang' },
-    'tour-privato': { mattina: 'Halbtags, Vormittag', pomeriggio: 'Halbtags, Nachmittag', tramonto: 'Sunset, Aperitif bei Sonnenuntergang', giornata: 'Ganzer Tag' },
+    'tour-privato': { tramonto: 'Exklusiver Sunset', giornata: 'Ganzer Tag' },
   },
   regole: { anticipo: 'Frühbucher', 'ultimo-minuto': 'Last Minute', gruppo: 'Gruppenrabatt', weekend: 'Wochenende' },
 
@@ -600,6 +604,7 @@ const de = {
   legenda: { libero: 'Freie Plätze', pochi: 'Letzte Plätze', pieno: 'Ausgebucht oder geschlossen' },
   statoGiorno: { libero: 'freie Plätze', pochi: 'letzte Plätze', pieno: 'ausgebucht', chiuso: 'online nicht buchbar' },
   palau: '',
+  sunsetEsclusiva: { titolo: 'Exklusiver Sunset', breve: 'Der Aperitif bei Sonnenuntergang im exklusiven Schlauchboot mit Skipper.' },
   portoConcordato: 'Ab diesem Hafen ist die Uhrzeit flexibel: Den genauen Einstiegspunkt und die Uhrzeit vereinbaren wir mit Ihnen und bestätigen sie per Nachricht.',
 
   attesa: {

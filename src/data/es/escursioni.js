@@ -1,6 +1,7 @@
 // Spagnolo: le cinque escursioni (solo testi e indirizzi; prezzi, posti, orari e mappe arrivano dal file italiano
 // e dal listino unico). Se cambia un'escursione in italiano, va cambiata anche qui.
 import { cifra } from '../formato.js';
+import { prezzoDa } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
@@ -160,7 +161,7 @@ const testi = {
     nonIncluso: ['Cena', 'Más botellas de prosecco, si las pedís: se pagan aparte', snorkel],
     note: [
       'Salimos entre las 18:30 y las 19:00, después de preparar la neumática: la hora exacta te la confirmamos con un mensaje.',
-      `En el Sunset en grupo sois como máximo ${posti('tramonto')} personas. Con el tour privado la neumática es en exclusiva: podéis llegar hasta Spargi o Budelli, o pedir el atardecer en Porto della Madonna o en Caprera, si el tiempo lo permite (combustible aparte).`,
+      `En el Sunset en grupo sois como máximo ${posti('tramonto')} personas. También está el Sunset en exclusiva, desde ${cifra(prezzoDa('tour-privato', ['tramonto']).barca, 'es')} € por neumática: podéis llegar hasta Spargi o Budelli, o pedir el atardecer en Porto della Madonna o en Caprera, si el tiempo lo permite (combustible aparte).`,
     ],
   },
   'tour-privato': {
@@ -169,13 +170,13 @@ const testi = {
     titolo: 'Tour privado en exclusiva',
     titoloSeo: 'Barco privado con patrón en La Maddalena: tour exclusivo',
     titoloPagina: 'Barco privado con patrón en La Maddalena: tour en exclusiva',
-    descrizioneSeo: `Alquiler de neumática con patrón en La Maddalena: tour privado en exclusiva hasta ${posti('tour-privato')} personas, también al atardecer, desde La Maddalena, Palau o Cannigione. ${desde(da('tour-privato').barca)}.`,
+    descrizioneSeo: `Alquiler de neumática con patrón en La Maddalena: tour privado en exclusiva de día completo, hasta ${posti('tour-privato')} personas, desde La Maddalena, Palau o Cannigione. ${desde(da('tour-privato').barca)}.`,
     etichette: ['Exclusiva', 'A medida'],
     breve: 'La neumática en exclusiva para familias, amigos o empresas, con la ruta a medida.',
     intro: 'La neumática con patrón en exclusiva para tu grupo: familias, amigos, empresas o una ocasión especial. La ruta y las paradas se deciden junto con el patrón.',
-    durata: 'Día completo o Sunset',
+    durata: 'Día completo',
     orari: 'a convenir',
-    durataTesto: 'De 2 horas y media a 7 horas',
+    durataTesto: '7 horas',
     fatti: [`Embarque en ${daDove('tour-privato')}`, 'Ruta a medida'],
     foto: {
       copertina: 'La neumática fondeada en agua transparente, con un pasajero buceando con gafas',
@@ -188,7 +189,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tour-privato')}`, luogo: 'Tú eliges desde dónde salir', testo: `Día completo ${breve(privatoGiornata.orario)} desde La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} desde Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} desde Cannigione. Sunset entre las 18:30 y las 19:00.` },
+      { tipo: 'imbarco', titolo: `Salida desde ${daDove('tour-privato')}`, luogo: 'Tú eliges desde dónde salir', testo: `Día completo ${breve(privatoGiornata.orario)} desde La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} desde Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} desde Cannigione.` },
       { tipo: 'sosta', n: '1', titolo: 'Las paradas que elegís vosotros', luogo: 'A medida', testo: 'La ruta de las 7 islas o solo las calas más tranquilas: el patrón os propone el itinerario según el viento del día. Para Córcega está la excursión dedicada, también en exclusiva.' },
       { tipo: 'rientro', titolo: 'Vuelta', testo: 'Cuando queráis, dentro de la duración acordada.' },
     ],

@@ -15,7 +15,13 @@ const L = datiLingua(Astro.url);
 const T = testiPrenotaDi(L.lingua);
 const config = {
   lingua: L.lingua,
-  escursioni: L.escursioni.filter((e: any) => offerte[e.slug]).map((e: any) => ({ slug: e.slug, titolo: e.titolo, breve: e.breve })),
+  // Tour privato (giornata intera) e Sunset in esclusiva sono due prodotti diversi (Remo, 28 dicembre 2026):
+  // nel sistema il Sunset in esclusiva è il turno "tramonto" del tour privato, qui compare come voce a sé, dopo il Sunset di gruppo.
+  escursioni: L.escursioni.filter((e: any) => offerte[e.slug]).flatMap((e: any) => {
+    if (e.slug === 'tour-privato') return [{ id: 'tour-privato', slug: e.slug, turno: 'giornata', titolo: e.titolo, breve: e.breve }];
+    const voce = { id: e.slug, slug: e.slug, turno: '', titolo: e.titolo, breve: e.breve };
+    return e.slug === 'tramonto' ? [voce, { id: 'tour-privato:tramonto', slug: 'tour-privato', turno: 'tramonto', titolo: T.sunsetEsclusiva.titolo, breve: T.sunsetEsclusiva.breve }] : [voce];
+  }),
   whatsapp: L.sito.contatti.whatsapp,
   stagione: regole.stagione,
   // Come si paga il carburante delle esclusive, nella lingua della pagina ('' = dato mancante).
@@ -282,6 +288,7 @@ const perOspite = area === 'struttura';
       giorni: {} as Record<string, any>,
       data: '' as string,
       turno: '' as string,
+      soloTurno: '' as string, // tour privato: 'giornata' oppure 'tramonto' (Sunset in esclusiva)
       adulti: 2, bambini: 0,
       imbarco: 'maddalena' as string,
       pagamenti: [] as string[],
@@ -307,18 +314,21 @@ const perOspite = area === 'struttura';
     // ---------- 1. Escursione ----------
     function disegnaEscursioni() {
       $('[data-escursioni]').innerHTML = config.escursioni.map((e: any) => `
-        <button type="button" class="opzione" role="radio" aria-checked="${e.slug === st.slug}" data-slug="${h(e.slug)}">
+        <button type="button" class="opzione" role="radio" aria-checked="${e.slug === st.slug && e.turno === st.soloTurno}" data-slug="${h(e.slug)}" data-solo-turno="${h(e.turno)}">
           <strong>${h(e.titolo)}</strong><span>${h(e.breve)}</span>
         </button>`).join('');
     }
     $('[data-escursioni]').addEventListener('click', (ev) => {
       const b = (ev.target as Element).closest<HTMLElement>('[data-slug]');
-      if (b) scegliEscursione(b.dataset.slug!);
+      if (b) scegliEscursione(b.dataset.slug!, b.dataset.soloTurno || '');
     });
+    // Turni che si mostrano per la voce scelta (il tour privato è diviso in giornata intera e Sunset in esclusiva).
+    const turniVisibili = () => offerte[st.slug].turni.filter((t: any) => !st.soloTurno || t.id === st.soloTurno);
 
-    async function scegliEscursione(slug: string) {
+    async function scegliEscursione(slug: string, soloTurno = '') {
       if (!offerte[slug]) return;
       st.slug = slug; st.data = ''; st.turno = '';
+      st.soloTurno = slug === 'tour-privato' ? (soloTurno === 'tramonto' ? 'tramonto' : 'giornata') : '';
       if (!st.mese) st.mese = dataIniziale && dataIniziale >= config.stagione.dal && dataIniziale <= config.stagione.al ? dataIniziale.slice(0, 7) : primoMese();
       disegnaEscursioni();
       disegnaImbarchi();
@@ -414,7 +424,8 @@ const perOspite = area === 'struttura';
       disegnaTurni();
       $('[data-passo-turno]').hidden = false;
       const turni = st.giorni[st.data].turni.filter((t: any) => t.disponibile);
-      if (offerte[st.slug].turni.length === 1 && turni.length === 1) scegliTurno(turni[0].id);
+      const visibili = turni.filter((t: any) => turniVisibili().some((x: any) => x.id === t.id));
+      if (turniVisibili().length === 1 && visibili.length === 1) scegliTurno(visibili[0].id);
       else { $('[data-passo-dettagli]').hidden = true; $('[data-riepilogo]').hidden = true; }
     });
 
@@ -422,7 +433,7 @@ const perOspite = area === 'struttura';
     function disegnaTurni() {
       const offerta = offerte[st.slug];
       const info = st.giorni[st.data];
-      $('[data-turni]').innerHTML = offerta.turni.map((t: any) => {
+      $('[data-turni]').innerHTML = turniVisibili().map((t: any) => {
         const s = info.turni.find((x: any) => x.id === t.id) || { disponibile: false };
         const riga = rigaPrezzo(t.prezzi, st.data);
         const prezzo = !riga ? '' : offerta.tipo === 'esclusiva' ? `${euro(riga.barca)} ${T.ilGommone}` : `${euro(riga.adulto)} ${T.aPersona} · ${T.ridotto} ${euro(riga.bambino)}`;
@@ -455,7 +466,7 @@ const perOspite = area === 'struttura';
       f.data.min = domani > config.stagione.dal ? domani : config.stagione.dal;
       f.data.max = config.stagione.al;
       if (data) f.data.value = data;
-      f.turno.innerHTML = offerte[st.slug].turni.map((t: any) => `<option value="${h(t.id)}" ${t.id === turno ? 'selected' : ''}>${h(nomeT(t))}</option>`).join('');
+      f.turno.innerHTML = turniVisibili().map((t: any) => `<option value="${h(t.id)}" ${t.id === turno ? 'selected' : ''}>${h(nomeT(t))}</option>`).join('');
       f.adulti.value = String(st.adulti); f.bambini.value = String(st.bambini);
       box.querySelector<HTMLElement>('[data-ok-attesa]')!.hidden = true;
       box.hidden = false;
@@ -693,6 +704,6 @@ const perOspite = area === 'struttura';
     }
 
     disegnaEscursioni();
-    if (iniziale && offerte[iniziale]) scegliEscursione(iniziale);
+    if (iniziale && offerte[iniziale]) scegliEscursione(iniziale, parametri.get('turno') || '');
   });
 </script>

@@ -1,6 +1,7 @@
 // Francese: le cinque escursioni (solo testi e indirizzi; prezzi, posti, orari e mappe arrivano dal file italiano
 // e dal listino unico). Se cambia un'escursione in italiano, va cambiata anche qui.
 import { cifra } from '../formato.js';
+import { prezzoDa } from '../prenotazioni.js';
 import { sito } from './sito.js';
 import {
   da, ore, breve, posti, turno7, mattina, pomeriggio, privatoGiornata, corsica, partenzaCorsica, rientroCorsica,
@@ -160,7 +161,7 @@ const testi = {
     nonIncluso: ['Dîner', 'Bouteilles de prosecco supplémentaires, si vous en demandez : en supplément', snorkel],
     note: [
       "Départ entre 18h30 et 19h, après la préparation du semi-rigide : nous vous confirmons l'heure exacte par message.",
-      `Au Sunset en groupe vous êtes ${posti('tramonto')} personnes au maximum. Avec la sortie privatisée : vous pouvez pousser jusqu'à Spargi ou Budelli, ou demander le coucher de soleil à Porto della Madonna ou à Caprera, si la météo le permet (carburant en supplément).`,
+      `Au Sunset en groupe vous êtes ${posti('tramonto')} personnes au maximum. Il existe aussi le Sunset privatisé, à partir de ${cifra(prezzoDa('tour-privato', ['tramonto']).barca, 'fr')} € le bateau : vous pouvez pousser jusqu'à Spargi ou Budelli, ou demander le coucher de soleil à Porto della Madonna ou à Caprera, si la météo le permet (carburant en supplément).`,
     ],
   },
   'tour-privato': {
@@ -169,13 +170,13 @@ const testi = {
     titolo: 'Sortie privatisée',
     titoloSeo: 'Bateau privé avec skipper à La Maddalena',
     titoloPagina: 'Bateau privé avec skipper à La Maddalena : sortie privatisée',
-    descrizioneSeo: `Semi-rigide avec skipper à La Maddalena : sortie privatisée jusqu'à ${posti('tour-privato')} personnes, aussi au coucher du soleil, depuis La Maddalena, Palau ou Cannigione. ${aPartir(da('tour-privato').barca)}.`,
+    descrizioneSeo: `Semi-rigide avec skipper à La Maddalena : sortie privatisée à la journée, jusqu'à ${posti('tour-privato')} personnes, depuis La Maddalena, Palau ou Cannigione. ${aPartir(da('tour-privato').barca)}.`,
     etichette: ['Privatisé', 'Sur mesure'],
     breve: "Le semi-rigide privatisé pour les familles, les amis ou les entreprises, avec l'itinéraire sur mesure.",
     intro: "Le semi-rigide avec skipper privatisé pour votre groupe : familles, amis, entreprises ou une occasion spéciale. L'itinéraire et les escales se décident avec le skipper.",
-    durata: 'Journée entière ou Sunset',
+    durata: 'Journée entière',
     orari: 'à convenir',
-    durataTesto: 'De 2 heures et demie à 7 heures',
+    durataTesto: '7 heures',
     fatti: [`Embarquement à ${daDove('tour-privato')}`, 'Itinéraire sur mesure'],
     foto: {
       copertina: "Le semi-rigide au mouillage dans l'eau transparente, avec un passager qui nage avec masque",
@@ -188,7 +189,7 @@ const testi = {
       ],
     },
     programma: [
-      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione. Sunset entre 18h30 et 19h.` },
+      { tipo: 'imbarco', titolo: `Départ de ${daDove('tour-privato')}`, luogo: "Vous choisissez d'où partir", testo: `Journée entière ${breve(privatoGiornata.orario)} depuis La Maddalena, ${breve(privatoGiornata.orariImbarco.palau)} depuis Palau, ${breve(privatoGiornata.orariImbarco.cannigione)} depuis Cannigione.` },
       { tipo: 'sosta', n: '1', titolo: 'Les escales que vous choisissez', luogo: 'Sur mesure', testo: "Le tour des 7 îles ou seulement les criques les plus calmes : le skipper vous propose l'itinéraire selon le vent du jour. Pour la Corse, il y a l'excursion dédiée, elle aussi privatisée." },
       { tipo: 'rientro', titolo: 'Retour', testo: 'Quand vous voulez, dans la durée convenue.' },
     ],

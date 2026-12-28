@@ -221,8 +221,11 @@ export const offerte = {
     imbarchi: tuttiIPorti,
     gommoni: tuttiIGommoni,
     // Esclusive solo giornata intera, da qualsiasi porto (Remo, 28 dicembre 2026); resta il Sunset in esclusiva.
+    // Il prezzo "da" del tour privato è quello della giornata intera: il Sunset in esclusiva ha il suo.
+    prezzoDaTurni: ['giornata'],
     turni: [
-      { id: 'tramonto', nome: 'Sunset, aperitivo al tramonto', orario: '18:30 – 21:00', indicativo: true, blocchi: ['sera'], prezzi: tramontoEsclusiva },
+      // Sunset in esclusiva: prodotto a sé (Remo, 28 dicembre 2026), venduto dalla pagina del Sunset; qui solo per il sistema dei posti.
+      { id: 'tramonto', nome: 'Sunset in esclusiva', orario: '18:30 – 21:00', indicativo: true, blocchi: ['sera'], prezzi: tramontoEsclusiva },
       { id: 'giornata', nome: 'Giornata intera', orario: '10:30 – 18:00', orariImbarco: { palau: '11:00 – 17:30', cannigione: '9:30 – 17:30' }, blocchi: ['mattina', 'pomeriggio', 'sera'], prezzi: giornataEsclusiva },
     ],
   },
@@ -289,7 +292,8 @@ export const inStagione = (data) => data >= regole.stagione.dal && data <= regol
 export function prezzoDa(slug, soloTurni) {
   const o = offerte[slug];
   if (!o) return null;
-  const turni = soloTurni ? o.turni.filter((t) => soloTurni.includes(t.id)) : o.turni;
+  const scelti = soloTurni ?? o.prezzoDaTurni;
+  const turni = scelti ? o.turni.filter((t) => scelti.includes(t.id)) : o.turni;
   const righe = turni.flatMap((t) => t.prezzi);
   if (o.tipo === 'esclusiva') return { barca: Math.min(...righe.map((r) => r.barca)) };
   const piuEconomica = righe.reduce((a, b) => (b.adulto < a.adulto ? b : a));

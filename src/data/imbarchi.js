@@ -3,7 +3,7 @@
 // Orari, prezzi e moli arrivano da prenotazioni.js e sito.js: qui non si scrivono a mano.
 import { cifra } from './formato.js';
 
-import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi } from './prenotazioni.js';
+import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi, prezzoDa } from './prenotazioni.js';
 import { escursioni } from './escursioni.js';
 import { sito } from './sito.js';
 
@@ -14,7 +14,7 @@ function escursioniDa(imbarco) {
   return escursioni
     .filter((e) => offerte[e.slug]?.imbarchi.includes(imbarco))
     .map((e) => {
-      const turni = offerte[e.slug].turni.map((t) => {
+      const turni = offerte[e.slug].turni.filter((t) => !(e.slug === 'tour-privato' && t.id === 'tramonto')).map((t) => {
         const orario = imbarco === 'maddalena' ? t.orario : t.orariImbarco?.[imbarco];
         return { nome: t.nome, orario: t.indicativo ? 'partenza tra le 18:30 e le 19:00' : orario ? breve(orario) : '' };
       });
@@ -100,7 +100,16 @@ const prezzoEsclusiva = Math.min(...escursioni.filter((e) => offerte[e.slug]?.ti
 function esclusiveDa(id) {
   return escursioni
     .filter((e) => offerte[e.slug]?.tipo === 'esclusiva' && offerte[e.slug].imbarchi.includes(id))
-    .map((e) => ({ e, turni: offerte[e.slug].turni.map((t) => ({ nome: t.nome, orario: t.indicativo ? sunset : orarioDi(t, null, id) ? breve(orarioDi(t, null, id)) : 'orario da concordare' })) }));
+    .map((e) => ({ e, turni: offerte[e.slug].turni.filter((t) => !(e.slug === 'tour-privato' && t.id === 'tramonto')).map((t) => ({ nome: t.nome, orario: orarioDi(t, null, id) ? breve(orarioDi(t, null, id)) : 'orario da concordare' })) }))
+    .concat(sunsetEsclusiva());
+}
+// Sunset in esclusiva, prodotto a sé: un box suo con la fascia indicativa e il suo prezzo.
+function sunsetEsclusiva() {
+  const e = escursioni.find((x) => x.slug === 'tramonto');
+  return [{
+    e: { ...e, nomeLink: 'Sunset in esclusiva', breve: "L'aperitivo al tramonto con il gommone in esclusiva e lo skipper: prosecco, tagliere e la sosta che preferite.", prezzoAdulti: String(prezzoDa('tour-privato', ['tramonto']).barca), prezzoGommone: true, prezzoBambini: null, prenota: 'tour-privato&turno=tramonto' },
+    turni: [{ nome: 'Sunset in esclusiva', orario: sunset }],
+  }];
 }
 
 // Testi propri di ogni porto: introduzione e due motivi per partire da lì.
@@ -137,7 +146,7 @@ const testiPorti = {
     intro: "nel comune di Palau. Il gommone in esclusiva parte da qui per un tour privato nell'arcipelago o per la giornata in Corsica.",
     punti: [
       "Comodo se dormi nei dintorni di Palau e preferisci non arrivare fino al porto del paese.",
-      "Gli stessi programmi in esclusiva di tutti i nostri porti: giornata intera nell'arcipelago, Sunset al tramonto e Corsica.",
+      "Gli stessi programmi in esclusiva di tutti i nostri porti: la giornata intera nell'arcipelago, la Corsica e il Sunset al tramonto.",
     ],
   },
   'le-saline': {
@@ -183,7 +192,7 @@ const pagineEsclusive = portiEsclusive.map((x) => {
     titoloDomande: `Partire da ${x.nome}: le domande`,
     titoloRichiesta: `Parti da ${x.nome}: scegli la data`,
     briciola: `Da ${x.nome}`,
-    descrizioneSeo: `Escursione all'arcipelago della Maddalena con partenza da ${x.nome}: gommone in esclusiva con skipper, tour privato o Corsica. Da ${cifra(prezzoEsclusiva)} € a gommone.`,
+    descrizioneSeo: `Escursione all'arcipelago della Maddalena con partenza da ${x.nome}: gommone in esclusiva con skipper per la giornata intera o la Corsica. Da ${cifra(prezzoEsclusiva)} € a gommone.`,
     breve: `Tour privato e Corsica con partenza da ${x.nome}.`,
     intro: `Escursione in gommone con skipper all'arcipelago della Maddalena con partenza da ${x.nome}, ${t.intro}`,
     perche: {
@@ -197,7 +206,7 @@ const pagineEsclusive = portiEsclusive.map((x) => {
     molo: { nome: x.nome, molo: `a ${x.nome}, nel punto che concordiamo con te`, ritrovo: '', mappa: '' },
     ritrovoTesto: `Ritrovo ${anticipoDi(x.id)} minuti prima della partenza concordata`,
     escursioni: esclusiveDa(x.id),
-    nota: `Da ${x.nome} partono solo le escursioni in esclusiva, per la giornata intera o per il Sunset. Gli orari sono flessibili e il carburante è a parte.`,
+    nota: `Da ${x.nome} partono solo le escursioni in esclusiva: tour privato di una giornata, Corsica e Sunset in esclusiva. Gli orari sono flessibili e il carburante è a parte.`,
     faq: ['prezzi', 'pagare', 'cancellare', 'maestrale', 'bambini'],
   };
 });

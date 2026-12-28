@@ -49,7 +49,8 @@ export function escursioniDaImbarco(escursioni, imbarco, nomiTurni, nomiTurniPri
     .filter((e) => offerte[e.slug]?.imbarchi.includes(imbarco))
     .map((e) => {
       const nomi = offerte[e.slug].tipo === 'esclusiva' && offerte[e.slug].turni.length > 1 ? nomiTurniPrivato : nomiTurni;
-      const turni = offerte[e.slug].turni.map((t) => {
+      // Il Sunset in esclusiva è un prodotto a sé: nel box del tour privato solo la giornata intera.
+      const turni = offerte[e.slug].turni.filter((t) => !(e.slug === 'tour-privato' && t.id === 'tramonto')).map((t) => {
         const orario = imbarco === 'maddalena' ? t.orario : t.orariImbarco?.[imbarco];
         return { nome: nomi[t.id] ?? t.nome, orario: t.indicativo ? testoSunset : orario ? breve(orario) : '' };
       });
