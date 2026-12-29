@@ -3,6 +3,7 @@
 // Il modello è in src/viste/Imbarco.astro (lo stesso della versione inglese).
 import Imbarco from '../viste/Imbarco.astro';
 import Noleggio from '../viste/Noleggio.astro';
+import Approfondimento from '../viste/Approfondimento.astro';
 import { pagineImbarco } from '../data/imbarchi.js';
 
 export function getStaticPaths() {
@@ -10,4 +11,4 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props;
 ---
-{p.noleggio ? <Noleggio p={p} /> : <Imbarco p={p} />}
+{p.approfondimento ? <Approfondimento p={p} /> : p.noleggio ? <Noleggio p={p} /> : <Imbarco p={p} />}

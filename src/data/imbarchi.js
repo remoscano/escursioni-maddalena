@@ -7,6 +7,8 @@ import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi, prezzoD
 import { escursioni } from './escursioni.js';
 import { pagineNoleggioIn } from './noleggio.js';
 import { noleggioTesti } from './noleggio-testi.js';
+import { pagineApprofondimentoIn } from './approfondimenti.js';
+import { approfondimentiTesti } from './approfondimenti-testi.js';
 import { sito } from './sito.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
@@ -260,3 +262,5 @@ pagineImbarco.push(...pagineEsclusive);
 
 // Noleggio gommone con skipper, una pagina per porto (29 dicembre 2026): testi in noleggio-testi.js.
 pagineImbarco.push(...pagineNoleggioIn(noleggioTesti.it, sito));
+// Pagine di approfondimento (29 dicembre 2026): Spiaggia Rosa, Caprera, prezzi, da Olbia. Testi in approfondimenti-testi.js.
+pagineImbarco.push(...pagineApprofondimentoIn(approfondimentiTesti.it, escursioni, sito));

@@ -189,6 +189,12 @@ export const testi = {
       didascalia: 'Circuits indicatifs : le skipper choisit le circuit selon le vent.',
       link: "L'excursion à la demi-journée",
     },
+    // Rinforzo per "tour / gite / escursioni arcipelago della Maddalena" (Remo, 29 dicembre 2026): rimanda alle pagine di approfondimento.
+    arcipelago: {
+      occhiello: "Archipel de La Maddalena",
+      titolo: "Excursions dans l'archipel de La Maddalena : les îles du Parc",
+      lato: "Excursions et sorties en bateau dans l'archipel de La Maddalena : sept îles principales dans le Parc national, de la Plage Rose de Budelli aux criques de Caprera. Ce qu'il faut voir, les prix et comment venir.",
+    },
     partenze: {
       occhiello: "D'où partir",
       titolo: 'Excursions La Maddalena depuis Palau et depuis Cannigione',

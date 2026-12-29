@@ -189,6 +189,12 @@ export const testi = {
       didascalia: 'Ungefähre Routen: Der Skipper wählt die Route je nach Wind.',
       link: 'Die Halbtagestour',
     },
+    // Rinforzo per "tour / gite / escursioni arcipelago della Maddalena" (Remo, 29 dicembre 2026): rimanda alle pagine di approfondimento.
+    arcipelago: {
+      occhiello: "La-Maddalena-Archipel",
+      titolo: "Touren im La-Maddalena-Archipel: die Inseln des Nationalparks",
+      lato: "Bootsausflüge und Bootstouren im La-Maddalena-Archipel: sieben Hauptinseln im Nationalpark, vom Rosa Strand auf Budelli bis zu den Buchten von Caprera. Hier finden Sie, was es zu sehen gibt, die Preise und die Anreise.",
+    },
     partenze: {
       occhiello: 'Wo es losgeht',
       titolo: 'Bootstouren La Maddalena ab Palau und ab Cannigione',

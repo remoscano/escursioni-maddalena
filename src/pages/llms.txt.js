@@ -5,13 +5,21 @@ import { escursioni } from '../data/escursioni.js';
 import { pagineImbarco } from '../data/imbarchi.js';
 import { lingueSito } from '../data/lingua.js';
 import { regole, portiEsclusive } from '../data/prenotazioni.js';
+import { cifra } from '../data/formato.js';
 
 export function GET() {
   const base = sito.url.replace(/\/$/, '');
   const link = (titolo, percorso, nota) => `- [${titolo}](${base}${percorso})${nota ? `: ${nota}` : ''}`;
-  const principali = pagineImbarco.filter((p) => !p.soloEsclusive && !p.noleggio);
+  const principali = pagineImbarco.filter((p) => !p.soloEsclusive && !p.noleggio && !p.approfondimento);
   const noleggio = pagineImbarco.filter((p) => p.noleggio);
   const esclusive = pagineImbarco.filter((p) => p.soloEsclusive);
+  const approfondimenti = pagineImbarco.filter((p) => p.approfondimento);
+  // Listino completo, dalla pagina dei prezzi (stessi numeri di prenotazioni.js).
+  const tabelle = approfondimenti.find((p) => p.tabelle)?.tabelle ?? [];
+  const nomeDi = (t) => (t.sunsetEsclusiva ? 'Sunset in esclusiva' : escursioni.find((e) => e.slug === t.slug)?.titolo);
+  const riga = (t, r) => (t.tipo === 'persona'
+    ? `${r.periodo}: ${cifra(r.adulto)} € intero, ${cifra(r.bambino)} € ridotto (0-10 anni)`
+    : `${r.periodo}: ${cifra(r.barca)} € per tutto il gommone, carburante a parte`);
   const prenotare = regole.attive
     ? link('Prenota online', '/prenota/', "scegli escursione, punto d'imbarco, giorno e persone, e paghi con carta o PayPal")
     : link('Richiesta su WhatsApp', '/richiesta/', "scegli escursione, giorno, persone e punto d'imbarco: il messaggio è già pronto da inviare");
@@ -44,6 +52,14 @@ ${esclusive.map((p) => link(p.titoloPagina, p.href, p.breve)).join('\n')}
 ## Noleggio gommone con skipper
 
 ${noleggio.map((p) => link(p.titoloPagina, p.href, p.descrizioneSeo)).join('\n')}
+
+## Guide e prezzi
+
+${approfondimenti.map((p) => link(p.titoloPagina, p.href, p.descrizioneSeo)).join('\n')}
+
+## Listino 2027 (stesso prezzo da tutti i porti; ticket del Parco incluso)
+
+${tabelle.map((t) => `- ${nomeDi(t)}: ${t.righe.map((r) => riga(t, r)).join('; ')}`).join('\n')}
 
 ## Prenotare e informazioni
 

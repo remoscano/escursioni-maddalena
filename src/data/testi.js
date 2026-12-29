@@ -192,6 +192,12 @@ export const testi = {
       didascalia: 'Percorsi indicativi: lo skipper sceglie il giro in base al vento.',
       link: "L'escursione di mezza giornata",
     },
+    // Rinforzo per "tour / gite / escursioni arcipelago della Maddalena" (Remo, 29 dicembre 2026): rimanda alle pagine di approfondimento.
+    arcipelago: {
+      occhiello: "Arcipelago di La Maddalena",
+      titolo: "Tour dell'arcipelago di La Maddalena: le isole del Parco",
+      lato: "Escursioni e gite in barca nell'arcipelago della Maddalena: sette isole principali nel Parco Nazionale, dalla Spiaggia Rosa di Budelli alle cale di Caprera. Qui trovi cosa vedere, i prezzi e come arrivare.",
+    },
     partenze: {
       occhiello: 'Da dove si parte',
       titolo: 'Escursioni La Maddalena da Palau e da Cannigione',

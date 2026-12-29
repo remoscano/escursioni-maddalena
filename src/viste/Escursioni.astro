@@ -7,6 +7,8 @@ import Icona from '../components/Icona.astro';
 import { datiLingua } from '../data/lingua.js';
 const L = datiLingua(Astro.url);
 const { escursioni, pagineImbarco } = L;
+// Pagine di approfondimento: Spiaggia Rosa, Caprera, prezzi, da Olbia.
+const guide = pagineImbarco.filter((p: any) => p.approfondimento);
 const T = L.testi.catalogo;
 const prezzoMinimo = Math.min(...escursioni.filter((e: any) => !e.prezzoGommone).map((e: any) => Number(e.prezzoAdulti)));
 const [evidenza, ...altre] = [...escursioni].sort((a: any, b: any) => Number(!!b.inEvidenza) - Number(!!a.inEvidenza));
@@ -31,11 +33,17 @@ const [evidenza, ...altre] = [...escursioni].sort((a: any, b: any) => Number(!!b
       </div>
       <div class="pila" style="gap:12px">
         <h2 class="titolo-medio">{T.daDove}</h2>
-        {pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio).map((p: any) => <a href={p.href} class="link-freccia">{p.titoloPagina}<Icona nome="destra" size={18} /></a>)}
+        {pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio && !p.approfondimento).map((p: any) => <a href={p.href} class="link-freccia">{p.titoloPagina}<Icona nome="destra" size={18} /></a>)}
         {pagineImbarco.some((p: any) => p.soloEsclusive) && (
           <p class="link-porti">{T.altriPorti}: {pagineImbarco.filter((p: any) => p.soloEsclusive).map((p: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={p.href}>{p.imbarco}</a></Fragment>)}</p>
         )}
       </div>
+      {guide.length > 0 && (
+        <div class="pila" style="gap:12px">
+          <h2 class="titolo-medio">{guide[0].T.daSapere}</h2>
+          {guide.map((p: any) => <a href={p.href} class="link-freccia">{p.titoloPagina}<Icona nome="destra" size={18} /></a>)}
+        </div>
+      )}
     </div>
   </section>
   <SezioneRichiesta />

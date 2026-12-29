@@ -43,6 +43,8 @@ const esclusiva = offerte[e.slug]?.tipo === 'esclusiva';
 // Ora di partenza da Palau al mattino, dal listino (per la frase "non devi alzarti presto").
 const palauMattina = offerte['tour-7-isole'].turni[0].orariImbarco.palau.split('–')[0].trim();
 const paginaPalau = pagineImbarco.find((p: any) => p.id === 'palau');
+// Pagine di approfondimento collegate a questa escursione (Spiaggia Rosa, Caprera, prezzi).
+const guide = pagineImbarco.filter((p: any) => p.approfondimento && p.collegate.includes(e.slug));
 const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
 ---
 <Base
@@ -264,6 +266,7 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
         <p class="occhiello">{T.faq.occhiello}</p>
         <h2 id="faq-titolo" class="titolo-sezione">{T.faq.titolo}</h2>
         <a href={L.link('/domande-frequenti/')} class="link-freccia">{T.faq.tutte}<Icona nome="destra" size={18} /></a>
+        {guide.map((x: any) => <a href={x.href} class="link-freccia">{x.titoloPagina}<Icona nome="destra" size={18} /></a>)}
       </div>
       <Faq domande={L.domande(faqPerEscursione[e.slug] ?? [])} />
     </div>

@@ -189,6 +189,12 @@ export const testi = {
       didascalia: 'Approximate routes: the skipper chooses the route depending on the wind.',
       link: 'The half-day boat tour',
     },
+    // Rinforzo per "tour / gite / escursioni arcipelago della Maddalena" (Remo, 29 dicembre 2026): rimanda alle pagine di approfondimento.
+    arcipelago: {
+      occhiello: "La Maddalena Archipelago",
+      titolo: "La Maddalena Archipelago tours: the islands of the National Park",
+      lato: "Boat tours and trips in the La Maddalena archipelago: seven main islands in the National Park, from the Pink Beach of Budelli to the coves of Caprera. Here is what to see, the prices and how to get here.",
+    },
     partenze: {
       occhiello: 'Where we leave from',
       titolo: 'La Maddalena boat tours from Palau and Cannigione',

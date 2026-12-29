@@ -31,7 +31,9 @@ percorsiMezza.splice(0, percorsiMezza.length, ...percorsiMezza.filter((p) => p.s
 // Prezzo più basso a persona tra le uscite di gruppo, per l'apertura.
 const prezzoMinimo = Math.min(...escursioni.filter((e: any) => !e.prezzoGommone).map((e: any) => Number(e.prezzoAdulti)));
 const altre = escursioni.filter((e: any) => !e.inEvidenza);
-const partenze = pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio).map((p: any) => ({ href: p.href, titolo: p.titoloPagina, testo: p.breve }));
+// Pagine di approfondimento (Spiaggia Rosa, Caprera, prezzi, da Olbia) per la sezione sull'arcipelago.
+const guide = pagineImbarco.filter((p: any) => p.approfondimento);
+const partenze = pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio && !p.approfondimento).map((p: any) => ({ href: p.href, titolo: p.titoloPagina, testo: p.breve }));
 ---
 <Base
   titolo={T.titolo}
@@ -142,6 +144,25 @@ const partenze = pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggi
         {partenze.map((p: any) => (
           <a href={p.href} class="altra">
             <span><strong>{p.titolo}</strong><span>{p.testo}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="arcipelago" class="sezione sezione--calda" aria-labelledby="arcipelago-titolo">
+    <div class="contenitore pila">
+      <div class="intestazione">
+        <div class="intestazione__testo">
+          <p class="occhiello">{T.arcipelago.occhiello}</p>
+          <h2 id="arcipelago-titolo" class="titolo-sezione">{T.arcipelago.titolo}</h2>
+        </div>
+        <p class="intestazione__lato">{T.arcipelago.lato}</p>
+      </div>
+      <div class="griglia-schede">
+        {guide.map((p: any) => (
+          <a href={p.href} class="altra">
+            <span><strong>{p.titoloPagina}</strong><span>{p.occhiello}</span></span>
           </a>
         ))}
       </div>

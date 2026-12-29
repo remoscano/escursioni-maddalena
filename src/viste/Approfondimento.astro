@@ -1,0 +1,130 @@
+---
+// Pagine di approfondimento (29 dicembre 2026): Spiaggia Rosa, Caprera e Cala Coticcio, prezzi, escursioni da Olbia, in 5 lingue.
+// Dati in src/data/approfondimenti.js, testi in src/data/approfondimenti-testi.js; prezzi dal listino di prenotazioni.js.
+import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
+import Foto from '../components/Foto.astro';
+import { fotoCopertina, fotoGalleria } from '../data/foto.js';
+import Faq from '../components/Faq.astro';
+import SchedaEscursione from '../components/SchedaEscursione.astro';
+import SezioneRichiesta from '../components/SezioneRichiesta.astro';
+import DatiStrutturati from '../components/DatiStrutturati.astro';
+import { datiLingua } from '../data/lingua.js';
+
+interface Props { p: any }
+const { p } = Astro.props;
+const L = datiLingua(Astro.url);
+const T = p.T;
+const euro = L.testi.scheda.euro;
+const fotoDi = (f: any) => ({ src: f.i < 0 ? fotoCopertina(f.slug) : fotoGalleria(f.slug, f.i), nota: f.nota });
+const foto = (p.foto ?? []).map(fotoDi);
+// Un link { a: '/indirizzo-italiano/' }: indirizzo nella lingua della pagina e titolo della pagina d'arrivo.
+const titoloDi = (it: string) => {
+  const href = L.link(it);
+  const pagina = L.pagineImbarco.find((x: any) => x.href === href);
+  return { href, testo: pagina?.titoloPagina ?? T.tutteDomande };
+};
+const nomeTabella = (t: any) => (t.sunsetEsclusiva ? T.sunsetEsclusiva : L.trovaEscursione(t.slug)?.titolo);
+const altre = L.pagineImbarco.filter((x: any) => x.approfondimento && x.id !== p.id);
+---
+<Base titolo={p.titoloSeo} descrizione={p.descrizioneSeo}>
+  <DatiStrutturati slot="head" tipo="approfondimento" pagina={p} domande={p.domande} />
+  <section class="testa-tour" aria-labelledby="approfondimento-titolo">
+    <div class="contenitore">
+      <nav class="briciole" aria-label={L.testi.escursione.seiQui}>
+        <ol>
+          <li><a href={L.link('/')}>Home</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href={L.link('/escursioni/')}>{L.testi.escursione.escursioni}</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">{p.briciola}</li>
+        </ol>
+      </nav>
+      <div class="pila" style="gap:24px;max-width:820px">
+        <p class="occhiello">{p.occhiello}</p>
+        <h1 id="approfondimento-titolo">{p.titoloPagina}</h1>
+        <p class="testa-tour__intro">{p.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  {foto.length > 0 && (
+    <section aria-label={T.galleria} style="padding-bottom:56px">
+      <div class="contenitore galleria">
+        <Foto nota={foto[0].nota} src={foto[0].src} class="galleria__grande" priorita sizes="(max-width: 760px) 100vw, 60vw" />
+        <div class="galleria__piccole galleria__piccole--due">
+          {foto.slice(1, 3).map((f: any) => <Foto nota={f.nota} src={f.src} sizes="(max-width: 760px) 50vw, 20vw" />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.sezioni.map((s: any, i: number) => (
+    <section class="sezione" style="padding-block:40px" aria-labelledby={`sezione-${i}`}>
+      <div class="contenitore pila" style={s.escursioni && !s.lista ? undefined : 'max-width:820px'}>
+        <h2 id={`sezione-${i}`} class="titolo-sezione">{s.titolo}</h2>
+        {s.paragrafi?.map((t: string) => <p style="font-size:18px;line-height:1.6">{t}</p>)}
+        {s.lista && <ul class="note">{s.lista.map((x: string) => <li><Icona nome="spunta" />{x}</li>)}</ul>}
+        {s.listino && p.tabelle.map((t: any) => (
+          <div class="pila" style="gap:12px">
+            <h3 class="titolo-medio"><a href={L.urlEscursione(t.slug)}>{nomeTabella(t)}</a></h3>
+            <div class="tabella-scorre">
+              <table class="tabella-prezzi">
+                <thead>
+                  <tr>
+                    <th scope="col">{T.colPeriodo}</th>
+                    {t.tipo === 'persona'
+                      ? <Fragment><th scope="col">{T.colAdulto}</th><th scope="col">{T.colRidotto}</th></Fragment>
+                      : <th scope="col">{T.colGommone}</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.righe.map((r: any) => (
+                    <tr>
+                      <th scope="row">{r.periodo}</th>
+                      {t.tipo === 'persona'
+                        ? <Fragment><td>{euro(r.adulto)}</td><td>{euro(r.bambino)}</td></Fragment>
+                        : <td>{euro(r.barca)}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+        {s.escursioni && !s.lista && (
+          <div class="griglia-schede">{s.escursioni.map((slug: string) => <SchedaEscursione e={L.trovaEscursione(slug)} />)}</div>
+        )}
+        {s.escursioni && s.lista && (
+          <p style="display:flex;flex-wrap:wrap;gap:8px 24px">
+            {s.escursioni.map((slug: string) => <a href={L.urlEscursione(slug)} class="link-freccia">{L.trovaEscursione(slug)?.titolo}<Icona nome="destra" size={18} /></a>)}
+          </p>
+        )}
+        {s.link && (
+          <p style="display:flex;flex-wrap:wrap;gap:8px 24px">
+            {s.link.map((l: any) => { const x = titoloDi(l.a); return <a href={x.href} class="link-freccia">{x.testo}<Icona nome="destra" size={18} /></a>; })}
+          </p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section id="faq" class="sezione" aria-labelledby="faq-titolo">
+    <div class="contenitore due-colonne due-colonne--alto">
+      <div class="intestazione__testo">
+        <p class="occhiello">{L.testi.escursione.faq.occhiello}</p>
+        <h2 id="faq-titolo" class="titolo-sezione">{p.titoloDomande}</h2>
+        <a href={L.link('/domande-frequenti/')} class="link-freccia">{L.testi.escursione.faq.tutte}<Icona nome="destra" size={18} /></a>
+      </div>
+      <Faq domande={p.domande} />
+    </div>
+  </section>
+
+  <section class="sezione" aria-label={T.daSapere} style="padding-top:0">
+    <div class="contenitore">
+      <p class="link-porti">{altre.map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.titoloPagina}</a></Fragment>)}</p>
+    </div>
+  </section>
+
+  <SezioneRichiesta escursione={p.escursioneRichiesta ?? undefined} titolo={p.titoloRichiesta} />
+</Base>

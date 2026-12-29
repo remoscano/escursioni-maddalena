@@ -5,7 +5,7 @@ import { datiLingua } from '../data/lingua.js';
 import { offerte, prezzoDa, regole, portiEsclusive } from '../data/prenotazioni.js';
 
 interface Props {
-  tipo: 'attivita' | 'escursione' | 'faq' | 'imbarco';
+  tipo: 'attivita' | 'escursione' | 'faq' | 'imbarco' | 'approfondimento';
   slug?: string;
   pagina?: any;
   domande?: { domanda: string; risposta?: string; regola?: string }[];
@@ -119,6 +119,18 @@ if (tipo === 'imbarco' && p) {
       ],
     },
   ];
+}
+// Pagine di approfondimento (Spiaggia Rosa, Caprera, prezzi, da Olbia): il percorso nel sito; le domande seguono qui sotto.
+if (tipo === 'approfondimento' && p) {
+  dati = [{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}${L.link('/')}` },
+      { '@type': 'ListItem', position: 2, name: T.escursioni, item: `${base}${L.link('/escursioni/')}` },
+      { '@type': 'ListItem', position: 3, name: p.briciola, item: `${base}${p.href}` },
+    ],
+  }];
 }
 // Domande frequenti: solo quelle con una risposta già scritta.
 const risposte = domande.map((d) => ({ d, r: d.risposta || (d.regola ? (sito.regole as Record<string, string>)[d.regola] : '') })).filter((x) => x.r);
