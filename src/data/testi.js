@@ -268,6 +268,7 @@ export const testi = {
       partenzaPalau: 'Partenza da Palau',
       palauEsclusiva: 'In esclusiva parti da La Maddalena, da Palau, da Cannigione o da uno degli altri porti qui sotto: scegli tu il più comodo.',
       altriPorti: "Altri porti d'imbarco",
+      noleggio: 'Noleggio gommone con skipper',
       altriPortiSunset: 'Sunset in esclusiva: altri porti',
       altriPortiTesto: "In esclusiva puoi partire anche da uno di questi porti, allo stesso prezzo. L'orario lo concordiamo con te; cambia solo il carburante, che è a parte.",
       altriPortiTestoSunset: "Il Sunset in esclusiva può partire anche da uno di questi porti. L'orario lo concordiamo con te; il carburante è a parte.",

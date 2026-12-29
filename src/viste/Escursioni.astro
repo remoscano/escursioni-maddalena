@@ -31,7 +31,7 @@ const [evidenza, ...altre] = [...escursioni].sort((a: any, b: any) => Number(!!b
       </div>
       <div class="pila" style="gap:12px">
         <h2 class="titolo-medio">{T.daDove}</h2>
-        {pagineImbarco.filter((p: any) => !p.soloEsclusive).map((p: any) => <a href={p.href} class="link-freccia">{p.titoloPagina}<Icona nome="destra" size={18} /></a>)}
+        {pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio).map((p: any) => <a href={p.href} class="link-freccia">{p.titoloPagina}<Icona nome="destra" size={18} /></a>)}
         {pagineImbarco.some((p: any) => p.soloEsclusive) && (
           <p class="link-porti">{T.altriPorti}: {pagineImbarco.filter((p: any) => p.soloEsclusive).map((p: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={p.href}>{p.imbarco}</a></Fragment>)}</p>
         )}

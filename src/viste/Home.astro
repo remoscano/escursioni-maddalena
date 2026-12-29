@@ -31,7 +31,7 @@ percorsiMezza.splice(0, percorsiMezza.length, ...percorsiMezza.filter((p) => p.s
 // Prezzo più basso a persona tra le uscite di gruppo, per l'apertura.
 const prezzoMinimo = Math.min(...escursioni.filter((e: any) => !e.prezzoGommone).map((e: any) => Number(e.prezzoAdulti)));
 const altre = escursioni.filter((e: any) => !e.inEvidenza);
-const partenze = pagineImbarco.filter((p: any) => !p.soloEsclusive).map((p: any) => ({ href: p.href, titolo: p.titoloPagina, testo: p.breve }));
+const partenze = pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio).map((p: any) => ({ href: p.href, titolo: p.titoloPagina, testo: p.breve }));
 ---
 <Base
   titolo={T.titolo}

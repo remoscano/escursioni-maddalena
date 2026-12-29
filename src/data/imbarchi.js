@@ -5,6 +5,8 @@ import { cifra } from './formato.js';
 
 import { offerte, gommoni, regole, portiEsclusive, orarioDi, anticipoDi, prezzoDa } from './prenotazioni.js';
 import { escursioni } from './escursioni.js';
+import { pagineNoleggioIn } from './noleggio.js';
+import { noleggioTesti } from './noleggio-testi.js';
 import { sito } from './sito.js';
 
 const breve = (o) => String(o).replace(' – ', '–');
@@ -255,3 +257,6 @@ const pagineEsclusive = portiEsclusive.map((x) => {
 });
 
 pagineImbarco.push(...pagineEsclusive);
+
+// Noleggio gommone con skipper, una pagina per porto (29 dicembre 2026): testi in noleggio-testi.js.
+pagineImbarco.push(...pagineNoleggioIn(noleggioTesti.it, sito));

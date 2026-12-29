@@ -654,3 +654,11 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .porti-comuni a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--turchese); font-weight: 700; }
 .porti-comuni span { font-weight: 700; }
 .numeri dd a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--turchese); font-weight: 700; font-size: 16px; }
+
+/* Tabella dei prezzi del noleggio con skipper */
+.tabella-scorre { overflow-x: auto; }
+.tabella-prezzi { width: 100%; border-collapse: collapse; font-size: 17px; background: var(--bianco, #fff); }
+.tabella-prezzi th, .tabella-prezzi td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #E6E6E6; }
+.tabella-prezzi thead th { font-size: 14px; color: var(--testo-2); font-weight: 700; }
+.tabella-prezzi tbody th { font-weight: 600; }
+.tabella-prezzi td { font-weight: 700; white-space: nowrap; }

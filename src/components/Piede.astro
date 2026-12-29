@@ -24,7 +24,7 @@ const social = [
       <nav class="piede__col" aria-labelledby="piede-escursioni">
         <h2 id="piede-escursioni">{T.escursioni}</h2>
         {escursioni.map((e: any) => <a href={L.urlEscursione(e.slug)}>{e.nomeLink}</a>)}
-        {pagineImbarco.filter((p: any) => !p.soloEsclusive).map((p: any) => <a href={p.href}>{p.titoloPagina}</a>)}
+        {pagineImbarco.filter((p: any) => !p.soloEsclusive && !p.noleggio).map((p: any) => <a href={p.href}>{p.titoloPagina}</a>)}
       </nav>
       <nav class="piede__col" aria-labelledby="piede-info">
         <h2 id="piede-info">{T.informazioni}</h2>

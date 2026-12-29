@@ -5,6 +5,7 @@ import Home from '../viste/Home.astro';
 import Escursioni from '../viste/Escursioni.astro';
 import Escursione from '../viste/Escursione.astro';
 import Imbarco from '../viste/Imbarco.astro';
+import Noleggio from '../viste/Noleggio.astro';
 import Gommoni from '../viste/Gommoni.astro';
 import InfoUtili from '../viste/InfoUtili.astro';
 import Domande from '../viste/Domande.astro';
@@ -56,5 +57,6 @@ const viste: Record<string, any> = {
 const Vista = viste[it];
 ---
 {escursione ? <Escursione e={L.trovaEscursione(escursione.slug)} />
+  : imbarco?.noleggio ? <Noleggio p={L.pagineImbarco.find((p: any) => p.id === imbarco.id)} />
   : imbarco ? <Imbarco p={L.pagineImbarco.find((p: any) => p.id === imbarco.id)} />
   : <Vista />}

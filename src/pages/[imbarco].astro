@@ -2,6 +2,7 @@
 // Pagine dei punti di partenza in italiano: /escursioni-la-maddalena-da-palau/ e /escursioni-la-maddalena-da-cannigione/.
 // Il modello è in src/viste/Imbarco.astro (lo stesso della versione inglese).
 import Imbarco from '../viste/Imbarco.astro';
+import Noleggio from '../viste/Noleggio.astro';
 import { pagineImbarco } from '../data/imbarchi.js';
 
 export function getStaticPaths() {
@@ -9,4 +10,4 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props;
 ---
-<Imbarco p={p} />
+{p.noleggio ? <Noleggio p={p} /> : <Imbarco p={p} />}

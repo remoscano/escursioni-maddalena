@@ -265,6 +265,7 @@ export const testi = {
       partenzaPalau: 'Départ de Palau',
       palauEsclusiva: "En sortie privatisée, vous partez de La Maddalena, de Palau, de Cannigione ou de l'un des autres ports ci-dessous : vous choisissez le plus pratique.",
       altriPorti: "Autres ports d'embarquement",
+      noleggio: 'Location de semi-rigide avec skipper',
       altriPortiSunset: 'Sunset privatisé : autres ports',
       altriPortiTesto: "En sortie privatisée, vous pouvez aussi partir de l'un de ces ports, au même prix. Nous convenons de l'horaire avec vous ; seul le carburant change, et il est en sus.",
       altriPortiTestoSunset: "Le Sunset privatisé peut aussi partir de l'un de ces ports. Nous convenons de l'horaire avec vous ; le carburant est en sus.",

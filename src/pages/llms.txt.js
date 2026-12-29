@@ -9,7 +9,8 @@ import { regole, portiEsclusive } from '../data/prenotazioni.js';
 export function GET() {
   const base = sito.url.replace(/\/$/, '');
   const link = (titolo, percorso, nota) => `- [${titolo}](${base}${percorso})${nota ? `: ${nota}` : ''}`;
-  const principali = pagineImbarco.filter((p) => !p.soloEsclusive);
+  const principali = pagineImbarco.filter((p) => !p.soloEsclusive && !p.noleggio);
+  const noleggio = pagineImbarco.filter((p) => p.noleggio);
   const esclusive = pagineImbarco.filter((p) => p.soloEsclusive);
   const prenotare = regole.attive
     ? link('Prenota online', '/prenota/', "scegli escursione, punto d'imbarco, giorno e persone, e paghi con carta o PayPal")
@@ -39,6 +40,10 @@ ${principali.map((p) => link(p.titoloPagina, p.href, p.breve)).join('\n')}
 ## Porti delle escursioni in esclusiva
 
 ${esclusive.map((p) => link(p.titoloPagina, p.href, p.breve)).join('\n')}
+
+## Noleggio gommone con skipper
+
+${noleggio.map((p) => link(p.titoloPagina, p.href, p.descrizioneSeo)).join('\n')}
 
 ## Prenotare e informazioni
 

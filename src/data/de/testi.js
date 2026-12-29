@@ -265,6 +265,7 @@ export const testi = {
       partenzaPalau: 'Abfahrt in Palau',
       palauEsclusiva: 'Bei Privattouren starten Sie in La Maddalena, in Palau, in Cannigione oder in einem der Häfen unten: Sie wählen den bequemsten.',
       altriPorti: 'Weitere Abfahrtshäfen',
+      noleggio: 'Schlauchboot mieten mit Skipper',
       altriPortiSunset: 'Exklusiver Sunset: weitere Häfen',
       altriPortiTesto: 'Bei einer Privattour können Sie auch in einem dieser Häfen einsteigen, zum gleichen Preis. Die Uhrzeit vereinbaren wir mit Ihnen; nur der Treibstoff ändert sich, er wird extra berechnet.',
       altriPortiTestoSunset: 'Der exklusive Sunset kann auch in einem dieser Häfen starten. Die Uhrzeit vereinbaren wir mit Ihnen; der Treibstoff wird extra berechnet.',

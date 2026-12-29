@@ -17,7 +17,9 @@ const L = datiLingua(Astro.url);
 const T = L.testi.imbarco;
 const euro = L.testi.scheda.euro;
 const richiesta = (slug: string) => (L.prenotaOnline ? L.link(`/prenota/?escursione=${slug}`) : L.link(`/richiesta/?escursione=${slug}`));
-const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id);
+const altre = L.pagineImbarco.filter((x: any) => x.id !== p.id && !x.noleggio);
+// Pagina "Noleggio gommone con skipper" dello stesso porto.
+const noleggio = L.pagineImbarco.find((x: any) => x.noleggio && x.porto === p.id);
 // Domande: prima quelle sul porto (solo nelle pagine dei porti delle esclusive), poi quelle comuni.
 const domande = [...(p.domandeExtra ?? []), ...L.domande(p.faq)];
 // Foto delle pagine dei porti: quella del porto se il file c'è, altrimenti quella di riserva.
@@ -93,6 +95,7 @@ const fotoPagina = (p.foto ?? []).map((f: any) => {
       <ul class="note">
         {p.perche.punti.map((x: string) => <li><Icona nome="spunta" />{x}</li>)}
       </ul>
+      {noleggio && <a href={noleggio.href} class="link-freccia">{noleggio.titoloPagina}<Icona nome="destra" size={18} /></a>}
       {altre.filter((x: any) => !x.soloEsclusive).map((x: any) => <a href={x.href} class="link-freccia">{x.titoloPagina}<Icona nome="destra" size={18} /></a>)}
       {altre.some((x: any) => x.soloEsclusive) && (
         <Fragment>

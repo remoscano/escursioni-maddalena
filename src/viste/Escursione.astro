@@ -242,6 +242,12 @@ const paginaCannigione = pagineImbarco.find((p: any) => p.id === 'cannigione');
             <h3>{esclusiva ? T.pratiche.altriPorti : T.pratiche.altriPortiSunset}</h3>
             <p>{esclusiva ? T.pratiche.altriPortiTesto : T.pratiche.altriPortiTestoSunset}</p>
             <PortiEsclusive />
+            {e.slug === 'tour-privato' && (
+              <Fragment>
+                <h3 style="margin-top:16px">{T.pratiche.noleggio}</h3>
+                <p class="link-porti">{pagineImbarco.filter((x: any) => x.noleggio).map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.imbarco}</a></Fragment>)}</p>
+              </Fragment>
+            )}
           </div>
         )}
         <div class="box">

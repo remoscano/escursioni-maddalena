@@ -265,6 +265,7 @@ export const testi = {
       partenzaPalau: 'Departure from Palau',
       palauEsclusiva: 'On private tours you leave from La Maddalena, Palau, Cannigione or one of the other ports below: you choose the most convenient.',
       altriPorti: 'Other boarding ports',
+      noleggio: 'RIB rental with skipper',
       altriPortiSunset: 'Private Sunset: other ports',
       altriPortiTesto: 'On a private tour you can also board in one of these ports, at the same price. We agree the time with you; only the fuel changes, and it is charged separately.',
       altriPortiTestoSunset: 'The Private Sunset can also leave from one of these ports. We agree the time with you; fuel is extra.',

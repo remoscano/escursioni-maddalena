@@ -2,6 +2,8 @@
 import { cifra } from '../formato.js';
 import { regole, offerte } from '../prenotazioni.js';
 import { escursioni } from './escursioni.js';
+import { pagineNoleggioIn } from '../noleggio.js';
+import { noleggioTesti } from '../noleggio-testi.js';
 import { sito } from './sito.js';
 import { pagineEsclusiveIn } from '../porti-lingue.js';
 import { breve, escursioniDaImbarco, prezzoMinimo, honda, palauMattina, mezzaMattina, mezzaPomeriggio } from '../traduzioni.js';
@@ -177,3 +179,6 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'porto-cervo': ["La marina de Porto Cervo vue d'en haut, avec des voiliers et des yachts amarrés", "Le village de Porto Cervo et le port avec les yachts, vus d'en haut"],
   },
 }));
+
+// Noleggio gommone con skipper, una pagina per porto (29 dicembre 2026): testi in noleggio-testi.js.
+pagineImbarco.push(...pagineNoleggioIn(noleggioTesti.fr, sito));

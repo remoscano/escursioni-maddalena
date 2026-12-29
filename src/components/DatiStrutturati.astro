@@ -83,7 +83,8 @@ if (tipo === 'escursione' && slug) {
 if (tipo === 'imbarco' && p) {
   const indirizzo = `${base}${p.href}`;
   // Prezzo "da": il gommone in esclusiva nei porti delle sole esclusive, la mezza giornata a persona a Palau e Cannigione.
-  const prezzo = p.soloEsclusive ? prezzoDa('tour-privato') : prezzoDa('mezza-giornata');
+  const aBarca = p.soloEsclusive || p.noleggio;
+  const prezzo = aBarca ? prezzoDa('tour-privato') : prezzoDa('mezza-giornata');
   dati = [
     {
       '@context': 'https://schema.org',
@@ -91,7 +92,7 @@ if (tipo === 'imbarco' && p) {
       name: p.titoloPagina,
       description: p.descrizioneSeo,
       url: indirizzo,
-      touristType: p.soloEsclusive ? T.pubblicoEsclusiva : T.pubblicoGruppo,
+      touristType: aBarca ? T.pubblicoEsclusiva : T.pubblicoGruppo,
       provider: { '@id': idAttivita },
       itinerary: { '@type': 'ItemList', itemListElement: [
         { '@type': 'ListItem', position: 1, item: { '@type': 'Place', name: p.imbarco } },
@@ -99,9 +100,9 @@ if (tipo === 'imbarco' && p) {
       ] },
       ...(prezzo ? { offers: {
         '@type': 'Offer',
-        price: String(p.soloEsclusive ? prezzo.barca : prezzo.adulto),
+        price: String(aBarca ? prezzo.barca : prezzo.adulto),
         priceCurrency: 'EUR',
-        description: p.soloEsclusive ? T.prezzoGommone : T.prezzoPersona,
+        description: aBarca ? T.prezzoGommone : T.prezzoPersona,
         url: indirizzo,
         availability: L.prenotaOnline ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
         validFrom: regole.stagione.dal,

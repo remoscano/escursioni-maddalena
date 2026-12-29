@@ -265,6 +265,7 @@ export const testi = {
       partenzaPalau: 'Salida desde Palau',
       palauEsclusiva: 'En exclusiva sales desde La Maddalena, desde Palau, desde Cannigione o desde uno de los otros puertos de abajo: tú eliges el más cómodo.',
       altriPorti: 'Otros puertos de embarque',
+      noleggio: 'Alquiler de neumática con patrón',
       altriPortiSunset: 'Sunset en exclusiva: otros puertos',
       altriPortiTesto: 'En exclusiva también puedes salir desde uno de estos puertos, al mismo precio. La hora la acordamos contigo; solo cambia el combustible, que se paga aparte.',
       altriPortiTestoSunset: 'El Sunset en exclusiva también puede salir desde uno de estos puertos. La hora la acordamos contigo; el combustible se paga aparte.',
