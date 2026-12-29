@@ -141,7 +141,7 @@ const altri = L.pagineImbarco.filter((x: any) => x.noleggio && x.id !== p.id);
     </div>
   </section>
 
-  <section class="sezione" aria-label={T.titoloGommoni} style="padding-top:0">
+  <section class="sezione" aria-label={L.testi.escursione.pratiche.noleggio} style="padding-top:0">
     <div class="contenitore">
       <p class="link-porti">{altri.map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.titoloPagina}</a></Fragment>)}</p>
     </div>
