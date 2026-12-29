@@ -85,9 +85,10 @@ const altri = L.pagineImbarco.filter((x: any) => x.noleggio && x.id !== p.id);
         {p.flotta.map((b: any) => (
           <article class="box">
             <Foto nota={G.fotoBarca(b.modello)} src={fotoBarca(b.id)} sizes="(max-width: 760px) 100vw, 25vw" />
-            <h3>{b.modello}</h3>
+            <h3><a href={`${L.link('/gommone/')}#${b.id}`}>{b.modello}</a></h3>
             <p><strong>{T.posti(b.posti)}</strong> · {b.motori}</p>
             <p>{b.descrizione}</p>
+            <p><a href={`${L.link('/gommone/')}#${b.id}`} class="link-freccia">{T.vediGommone}<Icona nome="destra" size={18} /></a></p>
           </article>
         ))}
       </div>
