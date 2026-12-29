@@ -67,19 +67,18 @@ const barche = sito.flotta.map((f: any) => {
               {b.fa.map((e: any) => (
                 <li><a href={L.urlEscursione(e.slug)} class="link-freccia">{e.titolo}<Icona nome="destra" size={18} /></a></li>
               ))}
-
-  <section class="sezione" aria-labelledby="noleggio-titolo" style="padding-top:0">
-    <div class="contenitore pila-stretta">
-      <h2 id="noleggio-titolo" class="titolo-medio">{L.testi.escursione.pratiche.noleggio}</h2>
-      <p class="link-porti">{L.pagineImbarco.filter((x: any) => x.noleggio).map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.imbarco}</a></Fragment>)}</p>
-    </div>
-  </section>
             </ul>
           </div>
         </div>
       </div>
     </section>
   ))}
+  <section class="sezione" aria-labelledby="noleggio-titolo" style="padding-top:0">
+    <div class="contenitore pila-stretta">
+      <h2 id="noleggio-titolo" class="titolo-medio">{L.testi.escursione.pratiche.noleggio}</h2>
+      <p class="link-porti">{L.pagineImbarco.filter((x: any) => x.noleggio).map((x: any, i: number) => <Fragment>{i > 0 && ' · '}<a href={x.href}>{x.imbarco}</a></Fragment>)}</p>
+    </div>
+  </section>
   <section class="sezione sezione--calda" aria-labelledby="bordo-titolo">
     <div class="contenitore pila">
       <div class="intestazione__testo">
