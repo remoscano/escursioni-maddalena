@@ -5,7 +5,10 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icona from '../../components/Icona.astro';
 import SchedaArticolo from '../../components/SchedaArticolo.astro';
-import { pilastri, testiBlog as T, pubblicati } from '../../data/blog.js';
+import { Image } from 'astro:assets';
+import { pilastri, testiBlog as T, pubblicati, fotoBlog } from '../../data/blog.js';
+const fileFoto = import.meta.glob<{ default: ImageMetadata }>('../../assets/foto/blog/*.jpg', { eager: true });
+const foto = fotoBlog.map((f) => ({ ...f, src: fileFoto[`../../assets/foto/blog/${f.file}.jpg`]?.default })).filter((f) => f.src);
 const articoli = pubblicati(await getCollection('blog'));
 const conArticoli = pilastri.filter((p) => articoli.some((a) => a.data.pilastro === p.id));
 ---
@@ -20,6 +23,18 @@ const conArticoli = pilastri.filter((p) => articoli.some((a) => a.data.pilastro 
       <p class="intro">{T.intro}</p>
     </div>
   </section>
+  {foto.length > 0 && (
+    <section aria-label="Foto" style="padding-top:24px">
+      <div class="contenitore griglia-foto-blog">
+        {foto.map((f, i) => (
+          <figure>
+            <Image src={f.src} alt={f.alt} widths={[400, 800]} sizes="(max-width: 760px) 50vw, 25vw" loading={i < 2 ? 'eager' : 'lazy'} />
+            {f.credito && <figcaption>{f.credito}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
   <section class="sezione" style="padding-top:32px" aria-label="Articoli">
     <div class="contenitore pila">
       {conArticoli.length > 1 && (
