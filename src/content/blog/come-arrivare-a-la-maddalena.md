@@ -8,8 +8,8 @@ pilastro: "pratiche"
 numero: 97
 parolaChiave: "come arrivare a la maddalena"
 varianti: ["come arrivare alla maddalena", "olbia la maddalena", "traghetto olbia la maddalena", "aeroporto olbia palau", "come arrivare a la maddalena da olbia"]
-pubblicato: 2027-01-10
-aggiornato: 2027-01-10
+pubblicato: 2026-12-31
+aggiornato: 2026-12-31
 risposta: "Per arrivare a La Maddalena si passa da Palau, dove il traghetto impiega 15-20 minuti. L'aeroporto più vicino è Olbia, a circa 40 km da Palau: l'autobus diretto arriva in 50 minuti. Se viaggi in nave, i porti più vicini sono Olbia e Golfo Aranci. (Fonti: Maddalena Lines, Turmo Travel e Comune di Palau, verificato a dicembre 2026)"
 domande:
   - domanda: "C'è un aeroporto a La Maddalena?"
