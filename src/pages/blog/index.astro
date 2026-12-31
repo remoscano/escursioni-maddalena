@@ -1,0 +1,36 @@
+---
+// Pagina Blog (Remo, 30 dicembre 2026): elenco degli articoli pubblicati, dal più recente, con gli argomenti (pilastri).
+// Finché non c'è nessun articolo la pagina resta fuori da Google (noindex) e dal piè di pagina.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icona from '../../components/Icona.astro';
+import SchedaArticolo from '../../components/SchedaArticolo.astro';
+import { pilastri, testiBlog as T, pubblicati } from '../../data/blog.js';
+const articoli = pubblicati(await getCollection('blog'));
+const conArticoli = pilastri.filter((p) => articoli.some((a) => a.data.pilastro === p.id));
+---
+<Base titolo={T.titoloSeo} descrizione={T.descrizione} nascosta={articoli.length === 0}>
+  <section class="testa-pagina">
+    <div class="contenitore">
+      <nav class="briciole" aria-label="Sei qui">
+        <ol><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Blog</li></ol>
+      </nav>
+      <p class="occhiello">{T.occhiello}</p>
+      <h1>{T.titolo}</h1>
+      <p class="intro">{T.intro}</p>
+    </div>
+  </section>
+  <section class="sezione" style="padding-top:32px" aria-label="Articoli">
+    <div class="contenitore pila">
+      {conArticoli.length > 1 && (
+        <nav class="argomenti" aria-label={T.categorie}>
+          <a href="/blog/" aria-current="page">{T.tutti}</a>
+          {conArticoli.map((p) => <a href={`/blog/categoria/${p.id}/`}>{p.nome}</a>)}
+        </nav>
+      )}
+      {articoli.length > 0
+        ? <div class="griglia-articoli">{articoli.map((a) => <SchedaArticolo a={a} />)}</div>
+        : <p style="font-size:18px">{T.vuoto} <a href="/domande-frequenti/" class="link-freccia">Domande frequenti<Icona nome="destra" size={18} /></a></p>}
+    </div>
+  </section>
+</Base>

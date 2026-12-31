@@ -662,3 +662,24 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .tabella-prezzi thead th { font-size: 14px; color: var(--testo-2); font-weight: 700; }
 .tabella-prezzi tbody th { font-weight: 600; }
 .tabella-prezzi td { font-weight: 700; white-space: nowrap; }
+
+/* Blog (30 dicembre 2026) */
+.griglia-articoli { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 32px 24px; }
+.scheda-articolo { display: flex; flex-direction: column; gap: 8px; }
+.scheda-articolo__foto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-bottom: 8px; }
+.scheda-articolo__meta { font-size: 14px; color: var(--testo-2); }
+.scheda-articolo__titolo { font-family: var(--font-titoli); font-size: 22px; line-height: 1.2; font-weight: 800; }
+.scheda-articolo__titolo a { color: var(--mare); text-decoration: none; }
+.scheda-articolo__titolo a:hover { text-decoration: underline; }
+.scheda-articolo p:last-child { color: var(--testo-2); line-height: 1.5; }
+.argomenti { display: flex; flex-wrap: wrap; gap: 8px; }
+.argomenti a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #E6E6E6; border-radius: 999px; color: var(--mare); text-decoration: none; font-size: 15px; }
+.argomenti a[aria-current="page"] { background: var(--acqua); border-color: var(--turchese); color: var(--turchese); font-weight: 600; }
+.articolo__date { margin-top: 20px; font-size: 15px; color: var(--testo-2); }
+.in-breve { max-width: 72ch; background: var(--acqua); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.55; }
+.articolo__foto { width: 100%; max-width: 860px; height: auto; border-radius: 20px; }
+.articolo__testo h3 { font-size: 20px; line-height: 1.25; font-weight: 800; margin-top: 12px; }
+.articolo__testo ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.articolo__testo table { width: 100%; border-collapse: collapse; font-size: 16px; display: block; overflow-x: auto; }
+.articolo__testo th, .articolo__testo td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E6E6E6; vertical-align: top; }
+.articolo__testo th { font-weight: 700; }

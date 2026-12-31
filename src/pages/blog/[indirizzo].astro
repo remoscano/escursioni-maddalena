@@ -1,0 +1,109 @@
+---
+// Pagina di un articolo del blog: risposta in breve in alto, testo, domande frequenti, fonti con data di verifica,
+// articoli dello stesso argomento. Dati per Google: Article, FAQPage e BreadcrumbList.
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import SchedaArticolo from '../../components/SchedaArticolo.astro';
+import SezioneRichiesta from '../../components/SezioneRichiesta.astro';
+import { sito } from '../../data/sito.js';
+import { testiBlog as T, pilastroDi, pubblicati, dataIt } from '../../data/blog.js';
+
+export async function getStaticPaths() {
+  const articoli = pubblicati(await getCollection('blog'));
+  return articoli.map((a) => ({ params: { indirizzo: a.data.indirizzo }, props: { a, tutti: articoli } }));
+}
+const { a, tutti } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const p = pilastroDi(d.pilastro);
+const correlati = tutti.filter((x: any) => x.id !== a.id && x.data.pilastro === d.pilastro).slice(0, 3);
+const base = sito.url.replace(/\/$/, '');
+const url = `${base}/blog/${d.indirizzo}/`;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const dati = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.titolo,
+    description: d.descrizione,
+    datePublished: iso(d.pubblicato),
+    dateModified: iso(d.aggiornato ?? d.pubblicato),
+    inLanguage: 'it',
+    mainEntityOfPage: url,
+    ...(d.immagine ? { image: `${base}${d.immagine.src}` } : {}),
+    author: { '@type': 'Organization', name: T.autore, url: `${base}/` },
+    publisher: { '@type': 'Organization', name: sito.nome, url: `${base}/` },
+    ...(d.fonti.length ? { citation: d.fonti.map((f: any) => f.url) } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${base}/blog/` },
+      { '@type': 'ListItem', position: 3, name: p?.nome, item: `${base}/blog/categoria/${d.pilastro}/` },
+      { '@type': 'ListItem', position: 4, name: d.titolo, item: url },
+    ],
+  },
+  ...(d.domande.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.domande.map((q: any) => ({ '@type': 'Question', name: q.domanda, acceptedAnswer: { '@type': 'Answer', text: q.risposta } })),
+  }] : []),
+];
+---
+<Base titolo={d.titoloSeo ?? d.titolo} descrizione={d.descrizione}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(dati)} />
+  <article>
+    <header class="testa-pagina">
+      <div class="contenitore">
+        <nav class="briciole" aria-label="Sei qui">
+          <ol><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li><a href="/blog/">Blog</a></li><li aria-hidden="true">›</li><li><a href={`/blog/categoria/${d.pilastro}/`}>{p?.nome}</a></li></ol>
+        </nav>
+        <p class="occhiello">{p?.nome}</p>
+        <h1>{d.titolo}</h1>
+        <p class="articolo__date">
+          {`${T.pubblicato} `}<time datetime={iso(d.pubblicato)}>{dataIt(d.pubblicato)}</time>
+          {d.aggiornato && d.aggiornato > d.pubblicato && <Fragment>{` · ${T.aggiornato} `}<time datetime={iso(d.aggiornato)}>{dataIt(d.aggiornato)}</time></Fragment>}
+          {` · ${T.autore}`}
+        </p>
+      </div>
+    </header>
+    <div class="contenitore pila" style="gap:32px;padding-bottom:56px">
+      <aside class="in-breve" aria-label={T.inBreve}>
+        <p class="occhiello">{T.inBreve}</p>
+        <p>{d.risposta}</p>
+      </aside>
+      {d.immagine && <Image src={d.immagine} alt={d.immagineAlt ?? ''} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 860px" class="articolo__foto" loading="eager" />}
+      <div class="testo-lungo articolo__testo"><Content /></div>
+    </div>
+    {d.domande.length > 0 && (
+      <section class="sezione" aria-labelledby="faq-titolo" style="padding-top:0">
+        <div class="contenitore"><div class="pila" style="max-width:860px">
+          <h2 id="faq-titolo" style="font-size:26px;line-height:1.2;font-weight:800">{T.domande}</h2>
+          <Faq domande={d.domande} />
+        </div></div>
+      </section>
+    )}
+    {d.fonti.length > 0 && (
+      <section class="sezione" aria-labelledby="fonti-titolo" style="padding-top:0">
+        <div class="contenitore"><div class="testo-lungo">
+          <h2 id="fonti-titolo">{T.fonti}</h2>
+          <ul>{d.fonti.map((f: any) => <li><a href={f.url} rel="noopener">{f.nome}</a>, {T.verificato} <time datetime={iso(f.verificato)}>{dataIt(f.verificato)}</time></li>)}</ul>
+          <p style="color:var(--testo-2);font-size:15px">{T.autore}. {T.autoreChi} <a href="/">escursionimaddalena.com</a></p>
+        </div></div>
+      </section>
+    )}
+  </article>
+  {correlati.length > 0 && (
+    <section class="sezione" aria-labelledby="correlati-titolo" style="padding-top:0">
+      <div class="contenitore pila">
+        <h2 id="correlati-titolo" class="titolo-sezione">{T.correlati}</h2>
+        <div class="griglia-articoli">{correlati.map((x: any) => <SchedaArticolo a={x} titoloLivello="h3" />)}</div>
+      </div>
+    </section>
+  )}
+  <SezioneRichiesta />
+</Base>

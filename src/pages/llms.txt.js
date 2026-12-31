@@ -6,8 +6,12 @@ import { pagineImbarco } from '../data/imbarchi.js';
 import { lingueSito } from '../data/lingua.js';
 import { regole, portiEsclusive } from '../data/prenotazioni.js';
 import { cifra } from '../data/formato.js';
+import { getCollection } from 'astro:content';
+import { pubblicati } from '../data/blog.js';
 
-export function GET() {
+export async function GET() {
+  // Blog: una riga per ogni articolo pubblicato (regola di Remo: llms.txt sempre aggiornato).
+  const articoli = pubblicati(await getCollection('blog'));
   const base = sito.url.replace(/\/$/, '');
   const link = (titolo, percorso, nota) => `- [${titolo}](${base}${percorso})${nota ? `: ${nota}` : ''}`;
   const principali = pagineImbarco.filter((p) => !p.soloEsclusive && !p.noleggio && !p.approfondimento);
@@ -57,7 +61,7 @@ ${noleggio.map((p) => link(p.titoloPagina, p.href, p.descrizioneSeo)).join('\n')
 
 ${approfondimenti.map((p) => link(p.titoloPagina, p.href, p.descrizioneSeo)).join('\n')}
 
-## Listino 2027 (stesso prezzo da tutti i porti; ticket del Parco incluso)
+${articoli.length ? `## Blog\n\n${articoli.map((a) => link(a.data.titolo, `/blog/${a.data.indirizzo}/`, a.data.descrizione)).join('\n')}\n\n` : ''}## Listino 2027 (stesso prezzo da tutti i porti; ticket del Parco incluso)
 
 ${tabelle.map((t) => `- ${nomeDi(t)}: ${t.righe.map((r) => riga(t, r)).join('; ')}`).join('\n')}
 

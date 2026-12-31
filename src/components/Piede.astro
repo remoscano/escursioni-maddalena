@@ -2,12 +2,16 @@
 import Logo from './Logo.astro';
 import Dato from './Dato.astro';
 import Icona from './Icona.astro';
-import { datiLingua, indirizziLingue } from '../data/lingua.js';
+import { datiLingua, indirizziLingue, linguaDi } from '../data/lingua.js';
+import { getCollection } from 'astro:content';
+import { pubblicati } from '../data/blog.js';
 const L = datiLingua(Astro.url);
 const { sito, escursioni, pagineImbarco } = L;
 const T = L.testi.piede;
 const { contatti, azienda } = sito;
 const anno = new Date().getFullYear();
+// Link al blog (solo italiano) quando c'è almeno un articolo pubblicato.
+const blog = linguaDi(Astro.url) === 'it' && pubblicati(await getCollection('blog')).length > 0;
 const lingue = indirizziLingue(Astro.url.pathname);
 const social = [
   { nome: 'Instagram', icona: 'instagram', href: sito.social?.instagram },
@@ -31,6 +35,7 @@ const social = [
         <a href={L.link('/gommone/')}>{T.gommoni}</a>
         <a href={L.link('/info-utili/')}>{T.infoUtili}</a>
         <a href={L.link('/domande-frequenti/')}>{T.domande}</a>
+        {blog && <a href="/blog/">Blog</a>}
         {L.prenotaOnline && <a href={L.link('/prenota/')}>{T.prenotaOnline}</a>}
         {L.prenotaOnline && <a href={L.link('/buono-regalo/')}>{T.buonoRegalo}</a>}
         {L.prenotaOnline && <a href={L.link('/recesso/')}>{T.recesso}</a>}
