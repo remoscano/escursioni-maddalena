@@ -30,7 +30,7 @@ export function pagineEsclusiveIn(c) {
     const fotoPorto = (i) => {
       const [file, slug, g] = riserve[(k * 3 + i - 1) % riserve.length];
       return {
-        porto: { percorso: `porti/${x.id}-${i}`, nota: i < 3 ? c.scatti[x.id][i - 1] : c.notaGommone },
+        porto: { percorso: `porti/${x.id}-${i}`, nota: c.scatti[x.id][i - 1] ?? c.notaGommone },
         riserva: { percorso: file, nota: notaDi(slug, g) },
       };
     };

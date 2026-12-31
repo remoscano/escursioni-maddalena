@@ -201,7 +201,7 @@ const scatti = {
   'cala-capra': ['La marina di Cala Capra con i pontili e le barche sul mare turchese', "La Roccia dell'Orso, il masso di granito a forma di orso sopra Palau"],
   'portu-mannu': ['Un lungo pontile su una baia turchese, con le case tra la macchia', 'Palau dall\'alto, con una spiaggia e le isole dell\'arcipelago'],
   'le-saline': ['Un pontile di legno sul mare calmo, con barche a vela all\'ancora', 'Il faro bianco e verde tra le rocce di granito, a Palau'],
-  'poltu-quatu': ["La marina di Poltu Quatu nell'insenatura tra le rocce di granito", "Il borgo di Poltu Quatu con le case sulla collina sopra il porto"],
+  'poltu-quatu': ["La marina di Poltu Quatu nell'insenatura tra le rocce di granito", "Il borgo di Poltu Quatu con le case sulla collina sopra il porto", "Le case bianche del borgo a terrazze, tra le bouganville e il granito"],
   'baja-sardinia': ['Il porticciolo con le barche e il mare dell\'arcipelago sullo sfondo', 'La spiaggia di Baja Sardinia con l\'acqua turchese e le barche in rada'],
   'liscia-di-vacca': ['Una spiaggia con i pontili sul mare turchese e le case tra il verde', 'Un gommone ancorato in una caletta tra le rocce di granito'],
   'porto-cervo': ['La marina di Porto Cervo dall\'alto, con le barche a vela e gli yacht ormeggiati', 'Il borgo di Porto Cervo e il porto con gli yacht, dall\'alto'],
@@ -217,7 +217,7 @@ function fotoPorto(id, n) {
   const k = portiEsclusive.findIndex((x) => x.id === id);
   const [file, slug, i] = riserve[(k * 3 + n - 1) % riserve.length];
   return {
-    porto: { percorso: `porti/${id}-${n}`, nota: n < 3 ? scatti[id][n - 1] : 'Il gommone in esclusiva nell\'arcipelago' },
+    porto: { percorso: `porti/${id}-${n}`, nota: scatti[id][n - 1] ?? 'Il gommone in esclusiva nell\'arcipelago' },
     riserva: { percorso: file, nota: notaDi(slug, i) },
   };
 }

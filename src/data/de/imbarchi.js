@@ -183,7 +183,7 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'cala-capra': ['Die Marina von Cala Capra mit Stegen und Booten auf dem türkisfarbenen Meer', 'Der Bärenfelsen, der Granitblock in Bärenform oberhalb von Palau'],
     'portu-mannu': ['Ein langer Steg in einer türkisfarbenen Bucht, mit Häusern in der Macchia', 'Palau von oben, mit einem Strand und den Inseln des Archipels'],
     'le-saline': ['Ein Holzsteg auf ruhigem Meer, mit ankernden Segelbooten', 'Der weiß-grüne Leuchtturm zwischen den Granitfelsen in Palau'],
-    'poltu-quatu': ["Die Marina von Poltu Quatu in ihrer Bucht zwischen Granitfelsen", "Das Dorf Poltu Quatu mit den Häusern auf dem Hügel über dem Hafen"],
+    'poltu-quatu': ["Die Marina von Poltu Quatu in ihrer Bucht zwischen Granitfelsen", "Das Dorf Poltu Quatu mit den Häusern auf dem Hügel über dem Hafen", "Die weißen Terrassenhäuser des Dorfes zwischen Bougainvillea und Granit"],
     'baja-sardinia': ['Der kleine Hafen mit Booten und dem Meer des Archipels im Hintergrund', 'Der Strand von Baja Sardinia mit türkisfarbenem Wasser und ankernden Booten'],
     'liscia-di-vacca': ['Ein Strand mit Stegen am türkisfarbenen Meer und Häusern im Grünen', 'Ein Schlauchboot ankert in einer Bucht zwischen Granitfelsen'],
     'porto-cervo': ['Die Marina von Porto Cervo von oben, mit Segelbooten und Yachten', 'Der Ort Porto Cervo und der Hafen mit den Yachten, von oben'],

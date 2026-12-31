@@ -183,7 +183,7 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'cala-capra': ['El puerto de Cala Capra con pantalanes y barcos en el mar turquesa', 'La Roca del Oso, el bloque de granito con forma de oso sobre Palau'],
     'portu-mannu': ['Un largo pantalán en una bahía turquesa, con casas entre el monte bajo', 'Palau desde arriba, con una playa y las islas del archipiélago'],
     'le-saline': ['Un pantalán de madera sobre el mar en calma, con veleros fondeados', 'El faro blanco y verde entre las rocas de granito, en Palau'],
-    'poltu-quatu': ["El puerto deportivo de Poltu Quatu en su ensenada entre rocas de granito", "El pueblo de Poltu Quatu con las casas en la colina sobre el puerto"],
+    'poltu-quatu': ["El puerto deportivo de Poltu Quatu en su ensenada entre rocas de granito", "El pueblo de Poltu Quatu con las casas en la colina sobre el puerto", "Las casas blancas del pueblo en terrazas, entre buganvillas y granito"],
     'baja-sardinia': ['El pequeño puerto con barcos y el mar del archipiélago al fondo', 'La playa de Baja Sardinia con agua turquesa y barcos fondeados'],
     'liscia-di-vacca': ['Una playa con pantalanes en el mar turquesa y casas entre el verde', 'Una neumática fondeada en una cala entre rocas de granito'],
     'porto-cervo': ['El puerto deportivo de Porto Cervo desde arriba, con veleros y yates amarrados', 'El pueblo de Porto Cervo y el puerto con los yates, desde arriba'],
