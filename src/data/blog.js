@@ -19,7 +19,7 @@ export const testiBlog = {
   descrizione: "Guide pratiche sull'Arcipelago di La Maddalena: isole, cale, Parco Nazionale, storia, come arrivare e cosa sapere prima di partire.",
   occhiello: 'Blog',
   titolo: "Guide all'Arcipelago di La Maddalena",
-  intro: "Isole, cale, regole del Parco, storia e consigli pratici, scritti da chi è in mare tutti i giorni. Ogni dato ha la sua fonte e la data in cui l'abbiamo controllato.",
+  intro: "Isole, cale, regole del Parco, storia e consigli pratici, scritti da chi è in mare tutti i giorni.",
   vuoto: 'I primi articoli arrivano a gennaio 2027. Intanto trovi le risposte più chieste nelle domande frequenti.',
   tutti: 'Tutti',
   categoriaSeo: (nome) => `${nome}: guide all'Arcipelago di La Maddalena`,
