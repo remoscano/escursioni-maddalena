@@ -1,6 +1,7 @@
 // English version of src/data/testi.js: same keys, English texts.
 // Buttons, section titles and labels. Real data (prices, times, moorings, tours, questions) is NOT here.
 import { cifra } from '../formato.js';
+import { portiEsclusiveIn } from '../traduzioni.js';
 
 import { sito } from './sito.js';
 
@@ -154,7 +155,7 @@ export const testi = {
     descrizione: (prezzo) => `Boat tours in the La Maddalena Archipelago, from La Maddalena, Palau and Cannigione: island tour, half day, sunset, Corsica. From €${cifra(prezzo, 'en')}.`,
     apertura: 'Introduction',
     occhiello: 'Departures from La Maddalena, Palau and Cannigione · Sardinia',
-    testo: 'Boat trips on a RIB with skipper in the La Maddalena archipelago: the island tour (7 Islands Tour), the half-day tour, the sunset aperitivo, the private tour and the trip to Corsica. We leave from La Maddalena, Palau and Cannigione; private tours and Corsica also from Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca and Porto Cervo.',
+    testo: `Boat trips on a RIB with skipper in the La Maddalena archipelago: the island tour (7 Islands Tour), the half-day tour, the sunset aperitivo, the private tour and the trip to Corsica. We leave from La Maddalena, Palau and Cannigione; private tours and Corsica also from ${portiEsclusiveIn('and')}.`,
     prenotaOnline: 'Book online',
     chiediWa: 'Check availability on WhatsApp',
     scegli: 'Choose your tour',

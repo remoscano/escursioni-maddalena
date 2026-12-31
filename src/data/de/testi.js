@@ -1,5 +1,6 @@
 // Tedesco: testi fissi delle pagine (stesse chiavi di src/data/testi.js e src/data/en/testi.js).
 import { cifra } from '../formato.js';
+import { portiEsclusiveIn } from '../traduzioni.js';
 import { sito } from './sito.js';
 
 const euro = (n) => (n === '' || n === null || n === undefined ? '' : `${cifra(n, 'de')} €`);
@@ -154,7 +155,7 @@ export const testi = {
     descrizione: (prezzo) => `Bootsausflüge im La-Maddalena-Archipel, ab La Maddalena, Palau und Cannigione: Inselrundfahrt, Halbtagestour, Sonnenuntergang, Korsika. Ab ${cifra(prezzo, 'de')} €.`,
     apertura: 'Einleitung',
     occhiello: 'Abfahrt ab La Maddalena, Palau und Cannigione · Sardinien',
-    testo: 'Bootsausflüge im Schlauchboot mit Skipper im La-Maddalena-Archipel: die Inselrundfahrt (7-Inseln-Tour), die Halbtagestour, der Aperitif bei Sonnenuntergang, die exklusive Privattour und der Ausflug nach Korsika. Wir starten ab La Maddalena, Palau und Cannigione; die Privattour und Korsika auch ab Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca und Porto Cervo.',
+    testo: `Bootsausflüge im Schlauchboot mit Skipper im La-Maddalena-Archipel: die Inselrundfahrt (7-Inseln-Tour), die Halbtagestour, der Aperitif bei Sonnenuntergang, die exklusive Privattour und der Ausflug nach Korsika. Wir starten ab La Maddalena, Palau und Cannigione; die Privattour und Korsika auch ab ${portiEsclusiveIn('und')}.`,
     prenotaOnline: 'Online buchen',
     chiediWa: 'Verfügbarkeit auf WhatsApp anfragen',
     scegli: 'Ausflug wählen',

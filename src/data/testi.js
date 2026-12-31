@@ -3,6 +3,7 @@
 // I dati veri (prezzi, orari, moli, escursioni, domande) NON stanno qui: arrivano da sito.js, escursioni.js,
 // faq.js, imbarchi.js e prenotazioni.js.
 import { cifra } from './formato.js';
+import { portiEsclusiveIn } from './traduzioni.js';
 
 import { sito } from './sito.js';
 
@@ -157,7 +158,7 @@ export const testi = {
     descrizione: (prezzo) => `Escursioni in barca nell'Arcipelago di La Maddalena, partenza da La Maddalena, Palau e Cannigione: giro delle isole, mezza giornata, tramonto, Corsica. Da ${cifra(prezzo)} €.`,
     apertura: 'Apertura',
     occhiello: 'Partenza da La Maddalena, Palau e Cannigione · Sardegna',
-    testo: "Gite in gommone con skipper nell'arcipelago di La Maddalena: il giro delle isole (Tour delle 7 isole), l'escursione di mezza giornata, l'aperitivo al tramonto, il tour privato in esclusiva e l'escursione in Corsica. Si parte da La Maddalena, Palau e Cannigione; tour privato e Corsica anche da Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca e Porto Cervo.",
+    testo: `Gite in gommone con skipper nell'arcipelago di La Maddalena: il giro delle isole (Tour delle 7 isole), l'escursione di mezza giornata, l'aperitivo al tramonto, il tour privato in esclusiva e l'escursione in Corsica. Si parte da La Maddalena, Palau e Cannigione; tour privato e Corsica anche da ${portiEsclusiveIn('e')}.`,
     prenotaOnline: 'Prenota online',
     chiediWa: 'Chiedi disponibilità su WhatsApp',
     scegli: "Scegli l'escursione",

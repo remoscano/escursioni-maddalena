@@ -6,7 +6,9 @@
 // Link: { e: slug } = pagina escursione; { a: '/indirizzo-italiano/' } = stessa pagina nella lingua giusta.
 import { cifra } from './formato.js';
 
-const porti = 'Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca';
+import { portiEsclusive } from './prenotazioni.js';
+// I porti delle sole esclusive (tranne l'ultimo), dall'elenco unico di prenotazioni.js; l'ultimo lo aggiungono le frasi con "e / and / y / et / und".
+const porti = portiEsclusive.slice(0, -1).map((p) => p.nome).join(', ');
 
 export const approfondimentiTesti = {
   it: {

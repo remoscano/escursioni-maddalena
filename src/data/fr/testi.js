@@ -1,5 +1,6 @@
 // Francese: testi fissi delle pagine (stesse chiavi di src/data/testi.js e src/data/en/testi.js).
 import { cifra } from '../formato.js';
+import { portiEsclusiveIn } from '../traduzioni.js';
 import { sito } from './sito.js';
 
 const euro = (n) => (n === '' || n === null || n === undefined ? '' : `${cifra(n, 'fr')} €`);
@@ -154,7 +155,7 @@ export const testi = {
     descrizione: (prezzo) => `Excursions en bateau dans l'archipel de La Maddalena, au départ de La Maddalena, Palau et Cannigione : tour des îles, demi-journée, coucher de soleil, Corse. Dès ${cifra(prezzo, 'fr')} €.`,
     apertura: 'Présentation',
     occhiello: 'Départs de La Maddalena, Palau et Cannigione · Sardaigne',
-    testo: "Sorties en semi-rigide avec skipper dans l'archipel de La Maddalena : le tour des îles (Tour des 7 îles), l'excursion à la demi-journée, l'apéritif au coucher du soleil, la sortie privatisée et l'excursion en Corse. Départ de La Maddalena, Palau et Cannigione ; la sortie privée et la Corse aussi depuis Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca et Porto Cervo.",
+    testo: `Sorties en semi-rigide avec skipper dans l'archipel de La Maddalena : le tour des îles (Tour des 7 îles), l'excursion à la demi-journée, l'apéritif au coucher du soleil, la sortie privatisée et l'excursion en Corse. Départ de La Maddalena, Palau et Cannigione ; la sortie privée et la Corse aussi depuis ${portiEsclusiveIn('et')}.`,
     prenotaOnline: 'Réserver en ligne',
     chiediWa: 'Vérifier les disponibilités sur WhatsApp',
     scegli: "Choisir l'excursion",

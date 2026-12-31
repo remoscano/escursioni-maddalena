@@ -147,6 +147,13 @@ pagineImbarco.push(...pagineEsclusiveIn({
         "Ni ferry ni transfert à La Maddalena : vous embarquez près de chez vous.",
       ],
     },
+    'poltu-quatu': {
+      intro: "le petit village marin de la commune d'Arzachena, dans une crique étroite entre des rochers de granit rose, face à l'archipel. Le semi-rigide privatisé part d'ici, pour une sortie privée ou pour la Corse.",
+      punti: [
+        "La Marina dell'Orso regarde vers Caprera et les autres îles du Parc : à peine sorti de la crique, vous êtes déjà dans l'archipel.",
+        "Pratique si vous logez à Poltu Quatu ou entre Palau et Baja Sardinia : pas de voiture jusqu'à Palau ni de ferry.",
+      ],
+    },
     'baja-sardinia': {
       intro: "sur la Costa Smeralda, sur la commune d'Arzachena. Le semi-rigide privatisé traverse la mer vers Caprera et les autres îles du Parc.",
       punti: [
@@ -176,6 +183,7 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'cala-capra': ["La marina de Cala Capra avec ses pontons et des bateaux sur la mer turquoise", "Le Rocher de l'Ours, le bloc de granit en forme d'ours au-dessus de Palau"],
     'portu-mannu': ["Un long ponton sur une baie turquoise, avec des maisons dans le maquis", "Palau vu d'en haut, avec une plage et les îles de l'archipel"],
     'le-saline': ["Un ponton en bois sur une mer calme, avec des voiliers au mouillage", "Le phare blanc et vert parmi les rochers de granit, à Palau"],
+    'poltu-quatu': ["La marina de Poltu Quatu dans sa crique entre les rochers de granit", "Le village de Poltu Quatu avec ses maisons sur la colline au-dessus du port"],
     'baja-sardinia': ["Le petit port avec des bateaux et la mer de l'archipel en arrière-plan", "La plage de Baja Sardinia avec l'eau turquoise et des bateaux au mouillage"],
     'liscia-di-vacca': ["Une plage avec des pontons sur la mer turquoise et des maisons dans la verdure", "Un semi-rigide au mouillage dans une crique entre les rochers de granit"],
     'porto-cervo': ["La marina de Porto Cervo vue d'en haut, avec des voiliers et des yachts amarrés", "Le village de Porto Cervo et le port avec les yachts, vus d'en haut"],

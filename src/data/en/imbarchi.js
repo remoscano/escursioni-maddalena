@@ -150,6 +150,13 @@ pagineImbarco.push(...pagineEsclusiveIn({
         'No ferry and no transfer to La Maddalena: you board close to where you are staying.',
       ],
     },
+    'poltu-quatu': {
+      intro: "the small seaside village in the municipality of Arzachena, in a narrow inlet between pink granite rocks, facing the archipelago. The private RIB leaves from here, for a private tour or for Corsica.",
+      punti: [
+        "The Marina dell'Orso looks out towards Caprera and the other islands of the National Park: just outside the inlet you are already in the archipelago.",
+        "Handy if you are staying in Poltu Quatu or between Palau and Baja Sardinia: no driving to Palau and no ferry.",
+      ],
+    },
     'baja-sardinia': {
       intro: 'on the Costa Smeralda, in the municipality of Arzachena. The private RIB crosses the sea towards Caprera and the other islands of the National Park.',
       punti: [
@@ -179,6 +186,7 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'cala-capra': ['The Cala Capra marina with piers and boats on the turquoise sea', 'The Bear Rock, the bear-shaped granite boulder above Palau'],
     'portu-mannu': ['A long pier on a turquoise bay, with houses among the scrub', 'Palau from above, with a beach and the islands of the archipelago'],
     'le-saline': ['A wooden pier on calm sea, with sailing boats at anchor', 'The white and green lighthouse among the granite rocks, in Palau'],
+    'poltu-quatu': ["The Poltu Quatu marina in its inlet between granite rocks", "The village of Poltu Quatu with its houses on the hill above the harbour"],
     'baja-sardinia': ['The small harbour with boats and the sea of the archipelago in the background', 'The beach of Baja Sardinia with turquoise water and boats at anchor'],
     'liscia-di-vacca': ['A beach with piers on the turquoise sea and houses among the greenery', 'A RIB at anchor in a cove among granite rocks'],
     'porto-cervo': ['The Porto Cervo marina from above, with sailing boats and yachts moored', 'The village of Porto Cervo and the harbour with yachts, from above'],

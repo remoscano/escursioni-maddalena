@@ -1,5 +1,6 @@
 // Spagnolo: testi fissi delle pagine (stesse chiavi di src/data/testi.js e src/data/en/testi.js).
 import { cifra } from '../formato.js';
+import { portiEsclusiveIn } from '../traduzioni.js';
 import { sito } from './sito.js';
 
 const euro = (n) => (n === '' || n === null || n === undefined ? '' : `${cifra(n, 'es')} €`);
@@ -154,7 +155,7 @@ export const testi = {
     descrizione: (prezzo) => `Excursiones en barco por el archipiélago de La Maddalena, desde La Maddalena, Palau y Cannigione: vuelta a las islas, medio día, atardecer, Córcega. Desde ${cifra(prezzo, 'es')} €.`,
     apertura: 'Presentación',
     occhiello: 'Salidas desde La Maddalena, Palau y Cannigione · Cerdeña',
-    testo: 'Excursiones en neumática con patrón por el archipiélago de La Maddalena: la vuelta a las islas (Tour de las 7 islas), la excursión de medio día, el aperitivo al atardecer, el tour privado en exclusiva y la excursión a Córcega. Salimos desde La Maddalena, Palau y Cannigione; el tour privado y Córcega también desde Santa Teresa Gallura, Porto Pozzo, Porto Rafael, Cala Capra, Portu Mannu, Le Saline, Baja Sardinia, Liscia di Vacca y Porto Cervo.',
+    testo: `Excursiones en neumática con patrón por el archipiélago de La Maddalena: la vuelta a las islas (Tour de las 7 islas), la excursión de medio día, el aperitivo al atardecer, el tour privado en exclusiva y la excursión a Córcega. Salimos desde La Maddalena, Palau y Cannigione; el tour privado y Córcega también desde ${portiEsclusiveIn('y')}.`,
     prenotaOnline: 'Reservar online',
     chiediWa: 'Consultar disponibilidad por WhatsApp',
     scegli: 'Elige la excursión',

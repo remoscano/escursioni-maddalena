@@ -160,6 +160,13 @@ const testiPorti = {
       "Nessun traghetto e nessun trasferimento a La Maddalena: sali a bordo vicino a dove dormi.",
     ],
   },
+  'poltu-quatu': {
+    intro: "il piccolo borgo sul mare del comune di Arzachena, in un'insenatura stretta tra rocce di granito rosa, di fronte all'arcipelago. Da qui parte il gommone in esclusiva, per un tour privato o per la Corsica.",
+    punti: [
+      "La marina dell'Orso guarda verso Caprera e le altre isole del Parco: appena fuori dall'insenatura sei già nell'arcipelago.",
+      "Comodo se soggiorni a Poltu Quatu o tra Palau e Baja Sardinia: niente auto fino a Palau e niente traghetto.",
+    ],
+  },
   'baja-sardinia': {
     intro: "in Costa Smeralda, nel comune di Arzachena. Il gommone in esclusiva attraversa il mare verso Caprera e le altre isole del Parco.",
     punti: [
@@ -194,6 +201,7 @@ const scatti = {
   'cala-capra': ['La marina di Cala Capra con i pontili e le barche sul mare turchese', "La Roccia dell'Orso, il masso di granito a forma di orso sopra Palau"],
   'portu-mannu': ['Un lungo pontile su una baia turchese, con le case tra la macchia', 'Palau dall\'alto, con una spiaggia e le isole dell\'arcipelago'],
   'le-saline': ['Un pontile di legno sul mare calmo, con barche a vela all\'ancora', 'Il faro bianco e verde tra le rocce di granito, a Palau'],
+  'poltu-quatu': ["La marina di Poltu Quatu nell'insenatura tra le rocce di granito", "Il borgo di Poltu Quatu con le case sulla collina sopra il porto"],
   'baja-sardinia': ['Il porticciolo con le barche e il mare dell\'arcipelago sullo sfondo', 'La spiaggia di Baja Sardinia con l\'acqua turchese e le barche in rada'],
   'liscia-di-vacca': ['Una spiaggia con i pontili sul mare turchese e le case tra il verde', 'Un gommone ancorato in una caletta tra le rocce di granito'],
   'porto-cervo': ['La marina di Porto Cervo dall\'alto, con le barche a vela e gli yacht ormeggiati', 'Il borgo di Porto Cervo e il porto con gli yacht, dall\'alto'],

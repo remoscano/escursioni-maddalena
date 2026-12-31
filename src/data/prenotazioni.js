@@ -88,6 +88,8 @@ export const portiEsclusive = [
   { id: 'cala-capra', nome: 'Cala Capra', comune: 'Palau', lato: 'nord' },
   { id: 'portu-mannu', nome: 'Portu Mannu', comune: 'Palau', lato: 'nord' },
   { id: 'le-saline', nome: 'Le Saline', comune: 'Palau', lato: 'nord' },
+  // Poltu Quatu (Remo, 31 dicembre 2026): marina dell'Orso, nel comune di Arzachena, tra Palau e Baja Sardinia.
+  { id: 'poltu-quatu', nome: 'Poltu Quatu', comune: 'Arzachena', lato: 'cannigione' },
   { id: 'baja-sardinia', nome: 'Baja Sardinia', comune: 'Arzachena', lato: 'cannigione' },
   { id: 'liscia-di-vacca', nome: 'Liscia di Vacca', comune: 'Arzachena', lato: 'cannigione' },
   { id: 'porto-cervo', nome: 'Porto Cervo', comune: 'Arzachena', lato: 'cannigione' },

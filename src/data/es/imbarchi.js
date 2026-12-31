@@ -147,6 +147,13 @@ pagineImbarco.push(...pagineEsclusiveIn({
         'Sin ferry y sin traslado a La Maddalena: embarcas cerca de donde te alojas.',
       ],
     },
+    'poltu-quatu': {
+      intro: "el pequeño pueblo marinero del municipio de Arzachena, en una ensenada estrecha entre rocas de granito rosa, frente al archipiélago. Desde aquí sale la neumática en exclusiva, para un tour privado o para Córcega.",
+      punti: [
+        "La Marina dell'Orso mira hacia Caprera y las demás islas del Parque: nada más salir de la ensenada ya estás en el archipiélago.",
+        "Cómodo si te alojas en Poltu Quatu o entre Palau y Baja Sardinia: sin coche hasta Palau y sin ferry.",
+      ],
+    },
     'baja-sardinia': {
       intro: 'en la Costa Esmeralda, en el municipio de Arzachena. La neumática en exclusiva cruza el mar hacia Caprera y las demás islas del Parque.',
       punti: [
@@ -176,6 +183,7 @@ pagineImbarco.push(...pagineEsclusiveIn({
     'cala-capra': ['El puerto de Cala Capra con pantalanes y barcos en el mar turquesa', 'La Roca del Oso, el bloque de granito con forma de oso sobre Palau'],
     'portu-mannu': ['Un largo pantalán en una bahía turquesa, con casas entre el monte bajo', 'Palau desde arriba, con una playa y las islas del archipiélago'],
     'le-saline': ['Un pantalán de madera sobre el mar en calma, con veleros fondeados', 'El faro blanco y verde entre las rocas de granito, en Palau'],
+    'poltu-quatu': ["El puerto deportivo de Poltu Quatu en su ensenada entre rocas de granito", "El pueblo de Poltu Quatu con las casas en la colina sobre el puerto"],
     'baja-sardinia': ['El pequeño puerto con barcos y el mar del archipiélago al fondo', 'La playa de Baja Sardinia con agua turquesa y barcos fondeados'],
     'liscia-di-vacca': ['Una playa con pantalanes en el mar turquesa y casas entre el verde', 'Una neumática fondeada en una cala entre rocas de granito'],
     'porto-cervo': ['El puerto deportivo de Porto Cervo desde arriba, con veleros y yates amarrados', 'El pueblo de Porto Cervo y el puerto con los yates, desde arriba'],
