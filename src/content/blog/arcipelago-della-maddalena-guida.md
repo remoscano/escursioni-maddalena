@@ -11,6 +11,24 @@ varianti: ["arcipelago di la maddalena", "cosa vedere alla maddalena", "cosa ved
 pubblicato: 2026-12-31
 aggiornato: 2026-12-31
 risposta: "L'Arcipelago della Maddalena si raggiunge in traghetto da Palau, in 15-20 minuti. In auto visiti La Maddalena e Caprera, unite da un ponte; le altre cinque isole si vedono solo in barca. Per un primo viaggio conta 3 giorni: La Maddalena, Caprera e una giornata in mare. (Fonti: Maddalena Lines e SardegnaTurismo, verificato a dicembre 2026)"
+immagine: ../../assets/foto/blog/arcipelago-della-maddalena-guida-1.jpg
+immagineAlt: "Cala di sabbia chiara e acqua turchese sull'isola di Spargi, tra rocce di granito e macchia"
+crediti:
+  - titolo: "Isola di Spargi"
+    autore: "Daniela Porta"
+    licenza: "CC BY-SA 4.0"
+    licenzaUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+    url: "https://commons.wikimedia.org/wiki/File:La_Maddalena.jpg2.jpg"
+  - titolo: "Cala Napoletana, Caprera"
+    autore: "Cannonau 72"
+    licenza: "CC BY-SA 3.0"
+    licenzaUrl: "https://creativecommons.org/licenses/by-sa/3.0/deed.it"
+    url: "https://commons.wikimedia.org/wiki/File:Arcipelago_della_Maddalena,_Caprera_Cala_Napoletana_01.JPG"
+  - titolo: "Spiaggia Rosa, Budelli"
+    autore: "Esetto"
+    licenza: "CC BY-SA 4.0"
+    licenzaUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+    url: "https://commons.wikimedia.org/wiki/File:Spiaggia_di_Budelli.jpg"
 domande:
   - domanda: "Come si arriva all'Arcipelago della Maddalena?"
     risposta: "Si arriva in traghetto da Palau, nel nord della Sardegna: la traversata dura 15-20 minuti. Sull'isola di La Maddalena non c'è un aeroporto. Dall'aeroporto di Olbia al porto di Palau c'è un autobus che impiega 50 minuti."
@@ -179,6 +197,8 @@ Tra Budelli, Razzoli e Santa Maria c'è Porto della Madonna. Non è un porto: è
 
 A settembre 2026 [un incendio ha colpito l'isola di Santa Maria](https://www.lamaddalenapark.it/area_letturaNotizia/637858/pagsistema.html), come riporta il Parco Nazionale. Se vuoi sbarcare lì, controlla gli avvisi sul sito del Parco prima di partire.
 
+![Cala Napoletana, a Caprera, vista dall'alto: acqua chiara chiusa tra rocce di granito](../../assets/foto/blog/arcipelago-della-maddalena-guida-2.jpg)
+
 ## In barca: quale escursione scegliere
 
 Se hai una giornata intera scegli il giro delle sette isole; se hai poche ore scegli la mezza giornata. Sono due gite diverse, non una la versione corta dell'altra.
@@ -209,6 +229,8 @@ Nel Parco Nazionale dell'Arcipelago di La Maddalena le regole che toccano di pi�
 - se guidi una barca, non gettare l'ancora sulla Posidonia, la pianta marina che forma praterie sul fondale.
 
 **Se guidi tu la barca.** Per le estati 2026 e 2027 vale l'[ordinanza 33/2026 della Capitaneria di Porto](https://www.lamaddalenapark.it/area_letturaNotizia/633940/pagsistema.html). Dal 1° giugno al 30 settembre il limite è 7 nodi entro 500 metri dalla costa e 10 nodi tra 500 e 1.000 metri. Si getta l'ancora solo su sabbia o fango.
+
+![La Spiaggia Rosa di Budelli, con le boe che segnano il limite in mare](../../assets/foto/blog/arcipelago-della-maddalena-guida-3.jpg)
 
 ## Quanto costa un viaggio nell'Arcipelago di La Maddalena
 

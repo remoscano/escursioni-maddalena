@@ -28,6 +28,8 @@ const blog = defineCollection({
     escursione: z.enum(['tour-7-isole', 'mezza-giornata', 'tramonto', 'tour-privato', 'corsica']).optional(),
     immagine: image().optional(),
     immagineAlt: z.string().optional(),
+    // Autore e licenza delle foto non nostre (Creative Commons: il credito è obbligatorio). In fondo all'articolo, in piccolo.
+    crediti: z.array(z.object({ titolo: z.string(), autore: z.string(), licenza: z.string(), licenzaUrl: z.string().url(), url: z.string().url() })).default([]),
     domande: z.array(z.object({ domanda: z.string(), risposta: z.string() })).default([]),
     fonti: z.array(z.object({ nome: z.string(), url: z.string().url(), verificato: z.coerce.date() })).default([]),
     verificaAnnuale: z.boolean().default(false),

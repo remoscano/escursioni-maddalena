@@ -11,6 +11,19 @@ varianti: ["come arrivare alla maddalena", "olbia la maddalena", "traghetto olbi
 pubblicato: 2026-12-31
 aggiornato: 2026-12-31
 risposta: "Per arrivare a La Maddalena si passa da Palau, dove il traghetto impiega 15-20 minuti. L'aeroporto più vicino è Olbia, a circa 40 km da Palau: l'autobus diretto arriva in 50 minuti. Se viaggi in nave, i porti più vicini sono Olbia e Golfo Aranci. (Fonti: Maddalena Lines, Turmo Travel e Comune di Palau, verificato a dicembre 2026)"
+immagine: ../../assets/foto/blog/come-arrivare-a-la-maddalena-1.jpg
+immagineAlt: "Una baia dell'isola di Spargi con barche all'ancora e la costa sullo sfondo"
+crediti:
+  - titolo: "Isola di Spargi"
+    autore: "Daniela Porta"
+    licenza: "CC BY-SA 4.0"
+    licenzaUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+    url: "https://commons.wikimedia.org/wiki/File:La_Maddalena.jpg1.jpg"
+  - titolo: "Il mare dell'Arcipelago"
+    autore: "MARIAPIAD"
+    licenza: "CC BY-SA 3.0"
+    licenzaUrl: "https://creativecommons.org/licenses/by-sa/3.0/deed.it"
+    url: "https://commons.wikimedia.org/wiki/File:Lo_splendido_mare_turchese_dell'Arcipelago_della_Maddalena.JPG"
 domande:
   - domanda: "C'è un aeroporto a La Maddalena?"
     risposta: "No, sull'isola di La Maddalena non c'è un aeroporto. Il più vicino è quello di Olbia, a circa 40 km da Palau. Da Palau si continua in traghetto."
@@ -131,6 +144,8 @@ Chiedi il prezzo e accordati prima di salire.
 
 In auto segui la strada statale 125 in direzione Arzachena e Palau. Da Olbia ci vogliono circa 40 minuti, secondo [la compagnia di navigazione GNV](https://viedelmare.gnv.it/itinerari/visitare-arcipelago-della-maddalena/). In estate parti con un margine, soprattutto se hai già il biglietto del traghetto.
 
+![Spiaggia di sabbia chiara e scogli di granito, con sentieri tra la macchia, nell'Arcipelago di La Maddalena](../../assets/foto/blog/spiaggia-macchia.jpg)
+
 ## In nave: scegli Olbia o Golfo Aranci
 
 I porti più vicini a Palau sono Olbia e Golfo Aranci, secondo il [Comune di Palau](https://palauturismo.com/contenuti/62111/nave). Porto Torres è un po' più lontano, ma da Genova ci arrivi tutto l'anno.
@@ -183,6 +198,8 @@ Dall'aeroporto di Olbia al porto di La Maddalena calcola circa due ore, attesa c
 
 1. **In agosto.** Autobus alle 12:00, arrivo a Palau alle 12:50, traghetto Maddalena Lines alle 13:15. Sei a La Maddalena verso le 13:35.
 2. **In inverno.** Autobus alle 11:00, arrivo a Palau alle 11:50, traghetto Delcomar alle 12:30. Sei a La Maddalena verso le 12:50.
+
+![Acqua turchese e trasparente davanti alla costa di granito dell'Arcipelago di La Maddalena](../../assets/foto/blog/come-arrivare-a-la-maddalena-2.jpg)
 
 ## Se arrivi la sera, controlla prima l'ultimo traghetto
 

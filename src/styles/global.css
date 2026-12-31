@@ -713,6 +713,7 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .articolo__blocco { display: flex; flex-direction: column; gap: 16px; }
 .articolo__h2 { font-size: 26px; line-height: 1.2; font-weight: 800; }
 .articolo__firma { font-size: 15px; color: var(--testo-2); padding-top: 24px; border-top: 1px solid #E6E6E6; }
+.articolo__crediti { font-size: 13px; line-height: 1.6; color: var(--testo-2); }
 .invito-articolo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--acqua); }
 .articoli-vicini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
 .articoli-vicini a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 20px; border: 1px solid #E6E6E6; border-radius: 16px; color: var(--mare); text-decoration: none; }

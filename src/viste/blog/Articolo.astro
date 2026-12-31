@@ -104,6 +104,9 @@ const dati = [
           </section>
         )}
         <p class="articolo__firma">{T.autore}. {T.autoreChi}</p>
+        {d.crediti.length > 0 && (
+          <p class="articolo__crediti">{T.foto}: {d.crediti.map((c: any, i: number) => <Fragment>{i > 0 && '; '}<a href={c.url} rel="noopener">{c.titolo}</a>, {c.autore}, <a href={c.licenzaUrl} rel="noopener license">{c.licenza}</a></Fragment>)}. {T.fotoRidotte}</p>
+        )}
       </div>
 
       <aside class="articolo__lato" aria-label={T.ctaOcchiello}>
