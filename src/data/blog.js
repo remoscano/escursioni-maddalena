@@ -47,7 +47,6 @@ export const dataIt = (d) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', 
 // `credito`: autore e licenza come chiesti dalla licenza (CC BY-SA vuole il nome dell'autore e la licenza accanto alla foto).
 // Vuoto = da chiedere a Remo prima di pubblicare.
 export const fotoBlog = [
-  { file: 'porto-la-maddalena', alt: 'Il porto di La Maddalena con barche, gommoni e le case colorate sul lungomare', credito: 'Foto: Gianni Careddu, CC BY-SA 3.0' },
   { file: 'cala-granito', alt: "Una cala di acqua turchese tra rocce di granito e macchia mediterranea nell'Arcipelago", credito: '' },
   { file: 'centro-storico', alt: 'Una via lastricata del centro storico, con case rosa, persiane verdi e scalini di granito', credito: '' },
   { file: 'spiaggia-macchia', alt: 'Spiaggia di sabbia chiara e scogli di granito, con sentieri tra la macchia', credito: '' },
