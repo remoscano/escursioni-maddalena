@@ -689,3 +689,4 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 .griglia-foto-blog img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
 .griglia-foto-blog figcaption { font-size: 12px; color: var(--testo-2); }
 @media (max-width: 760px) { .griglia-foto-blog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crediti-foto { margin-top: 8px; font-size: 12px; color: var(--testo-2); }

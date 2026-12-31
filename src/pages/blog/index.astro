@@ -29,10 +29,10 @@ const conArticoli = pilastri.filter((p) => articoli.some((a) => a.data.pilastro 
         {foto.map((f, i) => (
           <figure>
             <Image src={f.src} alt={f.alt} widths={[400, 800]} sizes="(max-width: 760px) 50vw, 25vw" loading={i < 2 ? 'eager' : 'lazy'} />
-            {f.credito && <figcaption>{f.credito}</figcaption>}
           </figure>
         ))}
       </div>
+      {foto.some((f) => f.credito) && <p class="contenitore crediti-foto">Crediti delle foto: {foto.filter((f) => f.credito).map((f) => f.credito.replace(/^Foto: /, '')).join('; ')}.</p>}
     </section>
   )}
   <section class="sezione" style="padding-top:32px" aria-label="Articoli">
