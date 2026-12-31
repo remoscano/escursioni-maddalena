@@ -1,0 +1,29 @@
+# Fa uscire da soli gli articoli programmati del blog: se oggi è la data di un articolo (campo "pubblicato"),
+# un commit vuoto su main fa ripartire la pubblicazione di Cloudflare Pages. Negli altri giorni non fa niente.
+name: Articoli programmati
+on:
+  schedule:
+    - cron: '17 5 * * *' # ogni mattina, 6:17 in Italia (7:17 con l'ora legale)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pubblica se oggi esce un articolo
+        run: |
+          oggi=$(TZ=Europe/Rome date +%F)
+          usciti=$(grep -lE "^pubblicato: *\"?$oggi" src/content/blog/[!_]*.md | xargs -r grep -LE '^bozza: *true' || true)
+          if [ -z "$usciti" ]; then
+            echo "Nessun articolo in uscita il $oggi"
+            exit 0
+          fi
+          echo "In uscita: $usciti"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --allow-empty -m "Blog: esce l'articolo del $oggi"
+          git push origin main

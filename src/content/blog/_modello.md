@@ -15,6 +15,9 @@ varianti: ["cala coticcio", "escursione cala coticcio"]
 pubblicato: 2027-02-04  # l'articolo compare dalla prima pubblicazione del sito dopo questa data
 aggiornato: 2027-02-04  # facoltativo
 risposta: "Il riquadro in alto: 40-60 parole che rispondono al titolo, con il dato e la fonte."
+# Tre foto per articolo, date da Remo (30 dicembre 2026), in src/assets/foto/blog/ con nome <indirizzo>-1.jpg, -2.jpg, -3.jpg.
+# La 1 è la foto in alto (qui sotto); la 2 e la 3 vanno nel testo, su una riga loro: ![descrizione](../../assets/foto/blog/<indirizzo>-2.jpg)
+# Finché la 1 manca si vede la foto dell'argomento.
 # immagine: ../../assets/foto/blog/cala-coticcio.jpg  # facoltativa, solo foto con diritti
 # immagineAlt: "Cala Coticcio vista dal mare, acqua trasparente tra le rocce di granito"
 domande:
