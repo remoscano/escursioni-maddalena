@@ -1,0 +1,163 @@
+---
+
+// Pagina di un articolo del blog (vista comune alle 5 lingue). Testo a sinistra; a destra (su computer) indice e riquadro dell'escursione da proporre,
+// che resta fermo mentre si scorre. In fondo: invito all'escursione, "Leggi anche", articolo precedente e successivo,
+// modulo WhatsApp. Dati per Google: Article, FAQPage e BreadcrumbList.
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icona from '../../components/Icona.astro';
+import SchedaArticolo from '../../components/SchedaArticolo.astro';
+import SchedaEscursione from '../../components/SchedaEscursione.astro';
+import SezioneRichiesta from '../../components/SezioneRichiesta.astro';
+import { datiLingua } from '../../data/lingua.js';
+import { testiBlogIn, pilastroDi, dataIn, minutiLettura, correlati, urlBlog, urlArgomento, urlArticolo } from '../../data/blog.js';
+import { fotoArticolo } from '../../scripts/foto-blog';
+
+interface Props { a: any; tutti: any[]; piuNuovo: any; piuVecchio: any }
+const { a, tutti, piuNuovo, piuVecchio } = Astro.props;
+const L = datiLingua(Astro.url);
+const lingua = L.lingua;
+const T = testiBlogIn[lingua];
+const dataIt = (x: Date) => dataIn(x, lingua);
+const { sito } = L;
+const d = a.data;
+const { Content, headings } = await render(a);
+const indice = headings.filter((h: any) => h.depth === 2);
+const p = pilastroDi(d.pilastro, lingua);
+const slugEscursione = d.escursione ?? p?.escursione ?? 'tour-7-isole';
+const escursione = L.trovaEscursione(slugEscursione);
+const leggiAnche = correlati(a, tutti, 3);
+const foto = fotoArticolo(a);
+const base = sito.url.replace(/\/$/, '');
+const url = `${base}${urlArticolo(a)}`;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const dati = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.titolo,
+    description: d.descrizione,
+    datePublished: iso(d.pubblicato),
+    dateModified: iso(d.aggiornato ?? d.pubblicato),
+    inLanguage: lingua,
+    mainEntityOfPage: url,
+    ...(d.immagine ? { image: `${base}${d.immagine.src}` } : {}),
+    author: { '@type': 'Organization', name: T.autore, url: `${base}/` },
+    publisher: { '@type': 'Organization', name: sito.nome, url: `${base}/` },
+    ...(d.fonti.length ? { citation: d.fonti.map((f: any) => f.url) } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}${L.link('/')}` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${base}${urlBlog(lingua)}` },
+      { '@type': 'ListItem', position: 3, name: p?.nome, item: `${base}${urlArgomento(d.pilastro, lingua)}` },
+      { '@type': 'ListItem', position: 4, name: d.titolo, item: url },
+    ],
+  },
+  ...(d.domande.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.domande.map((q: any) => ({ '@type': 'Question', name: q.domanda, acceptedAnswer: { '@type': 'Answer', text: q.risposta } })),
+  }] : []),
+];
+---
+<Base titolo={d.titoloSeo ?? d.titolo} descrizione={d.descrizione}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(dati)} />
+  <article>
+    <header class="testa-pagina articolo__testa">
+      <div class="contenitore">
+        <nav class="briciole" aria-label={T.seiQui}>
+          <ol><li><a href={L.link('/')}>Home</a></li><li aria-hidden="true">›</li><li><a href={urlBlog(lingua)}>Blog</a></li><li aria-hidden="true">›</li><li><a href={urlArgomento(d.pilastro, lingua)}>{p?.nome}</a></li></ol>
+        </nav>
+        <p class="occhiello">{p?.nome}</p>
+        <h1>{d.titolo}</h1>
+        <p class="articolo__date">
+          {`${T.autore} · `}<time datetime={iso(d.aggiornato ?? d.pubblicato)}>{`${d.aggiornato && d.aggiornato > d.pubblicato ? `${T.aggiornato} ` : ''}${dataIt(d.aggiornato ?? d.pubblicato)}`}</time>
+          {` · ${T.minuti(minutiLettura(a.body))}`}
+        </p>
+        {foto && <Image src={foto} alt={d.immagine ? (d.immagineAlt ?? '') : ''} widths={[800, 1400, 2000]} sizes="(max-width: 1360px) 100vw, 1280px" class="articolo__foto" loading="eager" />}
+      </div>
+    </header>
+
+    <div class="contenitore articolo__griglia">
+      <div class="articolo__principale">
+        <aside class="in-breve" aria-label={T.inBreve}>
+          <p class="occhiello">{T.inBreve}</p>
+          <p>{d.risposta}</p>
+        </aside>
+        <div class="testo-lungo articolo__testo"><Content /></div>
+
+        {d.domande.length > 0 && (
+          <section class="articolo__blocco" aria-labelledby="faq-titolo">
+            <h2 id="faq-titolo" class="articolo__h2">{T.domande}</h2>
+            <Faq domande={d.domande} />
+          </section>
+        )}
+        {d.fonti.length > 0 && (
+          <section class="articolo__blocco testo-lungo" aria-labelledby="fonti-titolo">
+            <h2 id="fonti-titolo" class="articolo__h2">{T.fonti}</h2>
+            <ul>{d.fonti.map((f: any) => <li><a href={f.url} rel="noopener">{f.nome}</a>, {T.verificato} <time datetime={iso(f.verificato)}>{dataIt(f.verificato)}</time></li>)}</ul>
+          </section>
+        )}
+        <p class="articolo__firma">{T.autore}. {T.autoreChi}</p>
+      </div>
+
+      <aside class="articolo__lato" aria-label={T.ctaOcchiello}>
+        {indice.length > 1 && (
+          <nav class="articolo__indice" aria-label={T.indice}>
+            <p class="occhiello">{T.indice}</p>
+            <ol>{indice.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        {escursione && (
+          <div class="articolo__escursione">
+            <p class="occhiello">{T.ctaOcchiello}</p>
+            <SchedaEscursione e={escursione} />
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  {escursione && (
+    <section class="sezione" aria-labelledby="invito-titolo" style="padding-top:0">
+      <div class="contenitore">
+        <div class="invito-articolo">
+          <div class="pila" style="gap:12px">
+            <p class="occhiello">{T.ctaOcchiello}</p>
+            <h2 id="invito-titolo" class="titolo-medio">{T.ctaTitolo(escursione.titolo)}</h2>
+            <p style="font-size:18px;line-height:1.55;max-width:56ch">{T.ctaTesto}</p>
+          </div>
+          <div class="azioni">
+            <a href={L.urlEscursione(slugEscursione)} class="btn btn--wa">{T.ctaScopri}<Icona nome="destra" /></a>
+            <a href={L.link('/escursioni/')} class="btn btn--bordo">{T.ctaTutte}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {leggiAnche.length > 0 && (
+    <section class="sezione" aria-labelledby="correlati-titolo" style="padding-top:0">
+      <div class="contenitore pila">
+        <div class="intestazione">
+          <h2 id="correlati-titolo" class="titolo-medio">{T.correlati}</h2>
+          <a href={urlBlog(lingua)} class="link-freccia">{T.tuttiArticoli}<Icona nome="destra" size={18} /></a>
+        </div>
+        <div class="griglia-articoli">{leggiAnche.map((x: any) => <SchedaArticolo a={x} titoloLivello="h3" />)}</div>
+        {(piuVecchio || piuNuovo) && (
+          <nav class="articoli-vicini" aria-label={T.vicini}>
+            {piuVecchio ? <a href={urlArticolo(piuVecchio)} class="articoli-vicini__prec"><span>{T.precedente}</span><strong>{piuVecchio.data.titolo}</strong></a> : <span></span>}
+            {piuNuovo && <a href={urlArticolo(piuNuovo)} class="articoli-vicini__succ"><span>{T.successivo}</span><strong>{piuNuovo.data.titolo}</strong></a>}
+          </nav>
+        )}
+      </div>
+    </section>
+  )}
+
+  <SezioneRichiesta escursione={slugEscursione} />
+</Base>

@@ -1,15 +1,28 @@
 ---
-// Scheda di un articolo del blog negli elenchi (pagina Blog, argomenti, "Leggi anche").
+// Scheda di un articolo del blog negli elenchi. `evidenza`: grande, foto a sinistra e testo a destra (l'ultimo articolo).
 import { Image } from 'astro:assets';
-import { pilastroDi, dataIt } from '../data/blog.js';
-interface Props { a: any; titoloLivello?: 'h2' | 'h3' }
-const { a, titoloLivello = 'h2' } = Astro.props;
+import Icona from './Icona.astro';
+import { pilastroDi, dataIn, minutiLettura, testiBlogIn, urlArticolo } from '../data/blog.js';
+import { fotoArticolo } from '../scripts/foto-blog';
+interface Props { a: any; evidenza?: boolean; titoloLivello?: 'h2' | 'h3' }
+const { a, evidenza = false, titoloLivello = 'h2' } = Astro.props;
 const d = a.data;
+const T = testiBlogIn[d.lingua];
 const Titolo = titoloLivello;
+const foto = fotoArticolo(a);
+const quando = d.aggiornato ?? d.pubblicato;
 ---
-<article class="scheda-articolo">
-  {d.immagine && <Image src={d.immagine} alt="" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" class="scheda-articolo__foto" />}
-  <p class="scheda-articolo__meta">{pilastroDi(d.pilastro)?.nome} · <time datetime={(d.aggiornato ?? d.pubblicato).toISOString().slice(0, 10)}>{dataIt(d.aggiornato ?? d.pubblicato)}</time></p>
-  <Titolo class="scheda-articolo__titolo"><a href={`/blog/${d.indirizzo}/`}>{d.titolo}</a></Titolo>
-  <p>{d.descrizione}</p>
+<article class={`scheda-articolo${evidenza ? ' scheda-articolo--evidenza' : ''}`}>
+  {foto && (
+    <div class="scheda-articolo__foto">
+      <Image src={foto} alt="" widths={evidenza ? [600, 1200] : [400, 800]} sizes={evidenza ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 760px) 100vw, 33vw'} loading={evidenza ? 'eager' : 'lazy'} />
+    </div>
+  )}
+  <div class="scheda-articolo__corpo">
+    <p class="scheda-articolo__argomento">{pilastroDi(d.pilastro, d.lingua)?.nome}</p>
+    <Titolo class="scheda-articolo__titolo"><a href={urlArticolo(a)}>{d.titolo}</a></Titolo>
+    <p class="scheda-articolo__testo">{d.descrizione}</p>
+    <p class="scheda-articolo__meta"><time datetime={quando.toISOString().slice(0, 10)}>{dataIn(quando, d.lingua)}</time> · {T.minuti(minutiLettura(a.body))}</p>
+    {evidenza && <span class="link-freccia" aria-hidden="true">{T.leggi}<Icona nome="destra" size={18} /></span>}
+  </div>
 </article>

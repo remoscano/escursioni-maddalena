@@ -6,11 +6,13 @@ export const menu = [
   { href: '/es/barcos/', testo: 'Barcos' },
   { href: '/es/informacion-util/', testo: 'Info útil' },
   { href: '/es/preguntas-frecuentes/', testo: 'Preguntas' },
+  { href: '/es/blog/', testo: 'Blog' },
   { href: '/es/contacto/', testo: 'Contacto' },
 ];
 
 export const pagine = {
   '/': '/es/',
+  '/blog/': '/es/blog/',
   '/escursioni/': '/es/excursiones-en-barco/',
   '/gommone/': '/es/barcos/',
   '/info-utili/': '/es/informacion-util/',

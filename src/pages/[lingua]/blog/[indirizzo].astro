@@ -1,0 +1,14 @@
+---
+// Articoli del blog in inglese, spagnolo, francese e tedesco: /<lingua>/blog/<indirizzo>/.
+import { getCollection } from 'astro:content';
+import Articolo from '../../../viste/blog/Articolo.astro';
+import { pubblicati } from '../../../data/blog.js';
+export async function getStaticPaths() {
+  const tutti = await getCollection('blog');
+  return ['en', 'es', 'fr', 'de'].flatMap((lingua) => {
+    const articoli = pubblicati(tutti, lingua);
+    return articoli.map((a, i) => ({ params: { lingua, indirizzo: a.data.indirizzo }, props: { a, tutti: articoli, piuNuovo: articoli[i - 1] ?? null, piuVecchio: articoli[i + 1] ?? null } }));
+  });
+}
+---
+<Articolo {...Astro.props} />

@@ -1,0 +1,15 @@
+---
+// Argomenti del blog in inglese, spagnolo, francese e tedesco: /<lingua>/blog/<segmento tradotto>/<argomento>/.
+import { getCollection } from 'astro:content';
+import Argomento from '../../../../viste/blog/Argomento.astro';
+import { pilastriIn, pubblicati, segmentoArgomenti } from '../../../../data/blog.js';
+export async function getStaticPaths() {
+  const tutti = await getCollection('blog');
+  return ['en', 'es', 'fr', 'de'].flatMap((lingua) => {
+    const articoli = pubblicati(tutti, lingua);
+    return pilastriIn(lingua).filter((p) => articoli.some((a) => a.data.pilastro === p.id))
+      .map((p) => ({ params: { lingua, segmento: segmentoArgomenti[lingua], argomento: p.slug }, props: { p, articoli: articoli.filter((a) => a.data.pilastro === p.id), tutti: articoli } }));
+  });
+}
+---
+<Argomento {...Astro.props} />

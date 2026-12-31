@@ -4,11 +4,15 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { idPilastri } from './data/blog.js';
+import { idPilastri, lingueBlog } from './data/blog.js';
 
 const blog = defineCollection({
   loader: glob({ pattern: '[^_]*.md', base: './src/content/blog' }),
   schema: ({ image }) => z.object({
+    // Lingua dell'articolo (it, en, es, fr, de): decide l'indirizzo (/blog/... o /en/blog/...). Italiano se manca.
+    lingua: z.enum(lingueBlog).default('it'),
+    // Stessa chiave sugli articoli che sono traduzioni l'uno dell'altro (servirà a collegarli tra le lingue).
+    chiave: z.string().optional(),
     titolo: z.string(),
     titoloSeo: z.string().max(65).optional(),
     descrizione: z.string().max(160),
@@ -20,6 +24,8 @@ const blog = defineCollection({
     pubblicato: z.coerce.date(),
     aggiornato: z.coerce.date().optional(),
     risposta: z.string(),
+    // Escursione da proporre nella pagina (riquadro a lato e modulo in fondo): tour-7-isole, mezza-giornata, tramonto, tour-privato, corsica.
+    escursione: z.enum(['tour-7-isole', 'mezza-giornata', 'tramonto', 'tour-privato', 'corsica']).optional(),
     immagine: image().optional(),
     immagineAlt: z.string().optional(),
     domande: z.array(z.object({ domanda: z.string(), risposta: z.string() })).default([]),

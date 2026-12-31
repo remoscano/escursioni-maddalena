@@ -6,7 +6,7 @@ import { pagineImbarco } from '../data/imbarchi.js';
 import { versioni, pagineTradotte } from '../data/lingua.js';
 import { regole } from '../data/prenotazioni.js';
 import { getCollection } from 'astro:content';
-import { pilastri, pubblicati } from '../data/blog.js';
+import { pilastriIn, pubblicati, lingueBlog, urlBlog, urlArgomento, urlArticolo } from '../data/blog.js';
 
 // Pagine che restano fuori: prenotazione e buono regalo finché la prenotazione online è spenta (4 dicembre 2026),
 // recesso sempre (pagina di servizio, non indicizzata).
@@ -16,9 +16,14 @@ const pagine = ['/', '/escursioni/', ...escursioni.map((e) => `/escursioni/${e.i
   '/info-utili/', '/domande-frequenti/', '/contatti/', '/richiesta/', '/condizioni/', '/privacy/', '/cookie/', ...pagineTradotte.filter((p) => !fuori.has(p.it)).map((p) => p.percorso)];
 
 export async function GET() {
-  // Blog: la pagina e gli argomenti solo quando ci sono articoli pubblicati.
-  const articoli = pubblicati(await getCollection('blog'));
-  const blog = articoli.length ? ['/blog/', ...pilastri.filter((p) => articoli.some((a) => a.data.pilastro === p.id)).map((p) => `/blog/categoria/${p.id}/`), ...articoli.map((a) => `/blog/${a.data.indirizzo}/`)] : [];
+  // Blog: in ogni lingua la pagina, gli argomenti e gli articoli solo quando ci sono articoli pubblicati in quella lingua.
+  const tutti = await getCollection('blog');
+  const blog = lingueBlog.flatMap((l) => {
+    const articoli = pubblicati(tutti, l);
+    if (!articoli.length) return [];
+    return [...(l === 'it' ? [urlBlog(l)] : []), ...pilastriIn(l).filter((p) => articoli.some((a) => a.data.pilastro === p.id)).map((p) => urlArgomento(p.id, l)), ...articoli.map(urlArticolo)];
+  });
+  const blogVuoto = new Set(lingueBlog.filter((l) => !pubblicati(tutti, l).length).map(urlBlog));
   const base = sito.url.replace(/\/$/, '');
   const riga = (p) => {
     const v = versioni(p);
@@ -30,7 +35,7 @@ export async function GET() {
   };
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pagine, ...blog].map(riga).join('\n')}
+${[...pagine.filter((p) => !blogVuoto.has(p)), ...blog].map(riga).join('\n')}
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

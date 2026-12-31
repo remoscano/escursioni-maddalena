@@ -1,0 +1,12 @@
+---
+// Argomenti del blog in italiano: /blog/categoria/<argomento>/ (vista comune in src/viste/blog/Argomento.astro).
+import { getCollection } from 'astro:content';
+import Argomento from '../../../viste/blog/Argomento.astro';
+import { pilastriIn, pubblicati, segmentoArgomenti } from '../../../data/blog.js';
+export async function getStaticPaths() {
+  const tutti = pubblicati(await getCollection('blog'), 'it');
+  return pilastriIn('it').filter((p) => tutti.some((a) => a.data.pilastro === p.id))
+    .map((p) => ({ params: { segmento: segmentoArgomenti.it, argomento: p.slug }, props: { p, articoli: tutti.filter((a) => a.data.pilastro === p.id), tutti } }));
+}
+---
+<Argomento {...Astro.props} />

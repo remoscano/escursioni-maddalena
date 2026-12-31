@@ -4,5 +4,6 @@ export const menu = [
   { href: '/gommone/', testo: 'I gommoni' },
   { href: '/info-utili/', testo: 'Info utili' },
   { href: '/domande-frequenti/', testo: 'Domande' },
+  { href: '/blog/', testo: 'Blog' },
   { href: '/contatti/', testo: 'Contatti' },
 ];

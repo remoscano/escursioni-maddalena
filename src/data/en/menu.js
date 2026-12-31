@@ -6,6 +6,7 @@ export const menu = [
   { href: '/en/boats/', testo: 'Our boats' },
   { href: '/en/useful-info/', testo: 'Useful info' },
   { href: '/en/faq/', testo: 'FAQ' },
+  { href: '/en/blog/', testo: 'Blog' },
   { href: '/en/contact/', testo: 'Contact' },
 ];
 
@@ -13,6 +14,7 @@ export const menu = [
 // in escursioni.js; departure pages: "href" in imbarchi.js.
 export const pagine = {
   '/': '/en/',
+  '/blog/': '/en/blog/',
   '/escursioni/': '/en/boat-tours/',
   '/gommone/': '/en/boats/',
   '/info-utili/': '/en/useful-info/',

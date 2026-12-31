@@ -20,6 +20,7 @@ import Condizioni from '../viste/Condizioni.astro';
 import Buono from '../viste/Buono.astro';
 import BuonoEsito from '../viste/BuonoEsito.astro';
 import Recesso from '../viste/Recesso.astro';
+import BlogElenco from '../viste/blog/Elenco.astro';
 import PrivacyEn from '../viste/legali/PrivacyEn.astro';
 import CookieEn from '../viste/legali/CookieEn.astro';
 import PrivacyEs from '../viste/legali/PrivacyEs.astro';
@@ -52,7 +53,7 @@ const escursione = escursioni.find((e) => it === `/escursioni/${e.indirizzo}/`);
 const imbarco = pagineImbarco.find((p) => p.href === it);
 const viste: Record<string, any> = {
   '/': Home, '/escursioni/': Escursioni, '/gommone/': Gommoni, '/info-utili/': InfoUtili, '/domande-frequenti/': Domande,
-  '/contatti/': Contatti, '/richiesta/': Richiesta, '/404/': NonTrovata, '/prenota/': Prenota, '/prenota/esito/': Esito, '/prenota/paga/': Paga, '/condizioni/': Condizioni, '/buono-regalo/': Buono, '/buono-regalo/esito/': BuonoEsito, '/recesso/': Recesso,
+  '/contatti/': Contatti, '/richiesta/': Richiesta, '/404/': NonTrovata, '/prenota/': Prenota, '/prenota/esito/': Esito, '/prenota/paga/': Paga, '/condizioni/': Condizioni, '/buono-regalo/': Buono, '/buono-regalo/esito/': BuonoEsito, '/recesso/': Recesso, '/blog/': BlogElenco,
   '/privacy/': legali[lingua][0], '/cookie/': legali[lingua][1],
 };
 const Vista = viste[it];
