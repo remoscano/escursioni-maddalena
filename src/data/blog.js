@@ -45,7 +45,7 @@ export const dataIt = (d) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', 
 
 // Foto della pagina Blog (Remo, 30 dicembre 2026), file in src/assets/foto/blog/. Usabili anche come immagine degli articoli.
 // `credito`: autore e licenza come chiesti dalla licenza (CC BY-SA vuole il nome dell'autore e la licenza accanto alla foto).
-// Vuoto = da chiedere a Remo prima di pubblicare.
+// Vuoto = nessun credito da scrivere: le tre foto di oggi sono di Remo o del cliente (Remo, 30 dicembre 2026).
 export const fotoBlog = [
   { file: 'cala-granito', alt: "Una cala di acqua turchese tra rocce di granito e macchia mediterranea nell'Arcipelago", credito: '' },
   { file: 'centro-storico', alt: 'Una via lastricata del centro storico, con case rosa, persiane verdi e scalini di granito', credito: '' },
