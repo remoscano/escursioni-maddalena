@@ -1,5 +1,6 @@
 ---
-// Scheda di un articolo del blog negli elenchi. `evidenza`: grande, foto a sinistra e testo a destra (l'ultimo articolo).
+// Scheda di un articolo del blog negli elenchi: la foto sta sotto il titolo (Remo, 30 dicembre 2026).
+// `evidenza`: grande (l'ultimo articolo); su computer la foto è a sinistra e il testo a destra.
 import { Image } from 'astro:assets';
 import Icona from './Icona.astro';
 import { pilastroDi, dataIn, minutiLettura, testiBlogIn, urlArticolo } from '../data/blog.js';
@@ -13,14 +14,16 @@ const foto = fotoArticolo(a);
 const quando = d.aggiornato ?? d.pubblicato;
 ---
 <article class={`scheda-articolo${evidenza ? ' scheda-articolo--evidenza' : ''}`}>
+  <div class="scheda-articolo__testa">
+    <p class="scheda-articolo__argomento">{pilastroDi(d.pilastro, d.lingua)?.nome}</p>
+    <Titolo class="scheda-articolo__titolo"><a href={urlArticolo(a)}>{d.titolo}</a></Titolo>
+  </div>
   {foto && (
     <div class="scheda-articolo__foto">
       <Image src={foto} alt="" widths={evidenza ? [600, 1200] : [400, 800]} sizes={evidenza ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 760px) 100vw, 33vw'} loading={evidenza ? 'eager' : 'lazy'} />
     </div>
   )}
   <div class="scheda-articolo__corpo">
-    <p class="scheda-articolo__argomento">{pilastroDi(d.pilastro, d.lingua)?.nome}</p>
-    <Titolo class="scheda-articolo__titolo"><a href={urlArticolo(a)}>{d.titolo}</a></Titolo>
     <p class="scheda-articolo__testo">{d.descrizione}</p>
     <p class="scheda-articolo__meta"><time datetime={quando.toISOString().slice(0, 10)}>{dataIn(quando, d.lingua)}</time> · {T.minuti(minutiLettura(a.body))}</p>
     {evidenza && <span class="link-freccia" aria-hidden="true">{T.leggi}<Icona nome="destra" size={18} /></span>}
